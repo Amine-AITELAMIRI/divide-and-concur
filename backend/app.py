@@ -1,4 +1,5 @@
 """The HTTP layer: one FastAPI app, one project per URL."""
+import asyncio
 import os
 import uuid
 from pathlib import Path
@@ -7,9 +8,9 @@ from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.responses import FileResponse, Response, JSONResponse
 
 from .models import (Revision, Source, Requirement, SourceRange, Member, COLORS, Edit,
-                     Approval, Split, Merge, ProjectRecord)
+                     Approval, Split, Merge, ProjectRecord, Version, ExportRecord)
 from .store import Store, Conflict
-from .pdf import extract, PDFError, preview
+from .pdf import extract, PDFError, preview, export_zip
 from .validation import validate, metrics
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -256,5 +257,23 @@ def create_app(data_dir=None):
             raise HTTPException(422, errors)
         store.approve(pid, body.expected_revision)
         return project(pid)
+
+    @app.post("/api/projects/{pid}/exports", response_model=ExportRecord)
+    async def export(pid: str, body: Version):
+        source, rev = store.snapshot(pid, body.expected_revision)
+        # Building the ZIP is CPU work, so it goes to a thread.
+        data = await asyncio.to_thread(
+            export_zip, store.original(pid), source, rev, body.expected_revision)
+        eid = store.add_export(pid, body.expected_revision, data)
+        return {
+            "id": eid,
+            "revision": body.expected_revision,
+            "url": f"/api/projects/{pid}/exports/{eid}.zip",
+        }
+
+    @app.get("/api/projects/{pid}/exports/{eid}.zip")
+    def download(pid: str, eid: str):
+        return FileResponse(store.download(pid, eid), media_type="application/zip",
+                            filename="project-allocation.zip")
 
     return app

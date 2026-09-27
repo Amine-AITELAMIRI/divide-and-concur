@@ -32,6 +32,9 @@ class Store:
             CREATE TABLE IF NOT EXISTS revisions (
                 project TEXT NOT NULL, number INTEGER NOT NULL, created TEXT NOT NULL,
                 data TEXT NOT NULL, PRIMARY KEY(project,number));
+            CREATE TABLE IF NOT EXISTS exports (
+                id TEXT PRIMARY KEY, project TEXT NOT NULL,
+                revision INTEGER NOT NULL, created TEXT NOT NULL);
             ''')
 
     @contextmanager
@@ -100,6 +103,47 @@ class Store:
                 "UPDATE projects SET approved=current WHERE id=? AND current=?", (pid, expected))
             if not result.rowcount:
                 raise Conflict("Revision changed before approval. Reload and review it.")
+
+    def snapshot(self, pid, expected):
+        """The approved revision, or an error explaining what is missing."""
+        project = self.get(pid)
+        if project["current_revision"] != expected or project["approved_revision"] != expected:
+            raise Conflict(
+                "Export requires the current approved revision. Review and approve this "
+                "revision first.")
+        return Source.model_validate(project["source"]), Revision.model_validate(project["revision"])
+
+    def add_export(self, pid, expected, data):
+        eid = uuid.uuid4().hex
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            project = conn.execute(
+                "SELECT current,approved FROM projects WHERE id=?", (pid,)).fetchone()
+            if not project:
+                raise KeyError("Project deleted or expired.")
+            if project["current"] != expected or project["approved"] != expected:
+                raise Conflict(
+                    "Project changed during export. Approve the new revision and export again.")
+            (self.root / pid / f'{eid}.zip').write_bytes(data)
+            conn.execute("INSERT INTO exports VALUES (?,?,?,?)",
+                         (eid, pid, expected, now()))
+        return eid
+
+    def download(self, pid, eid):
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT e.revision,p.current,p.approved FROM exports e "
+                "JOIN projects p ON p.id=e.project WHERE e.id=? AND e.project=?",
+                (eid, pid)).fetchone()
+            if row is None:
+                raise KeyError("Export not found.")
+            # An old ZIP is not wrong, but handing someone a brief from a
+            # revision they already edited is confusing.
+            if row["revision"] != row["current"] or row["revision"] != row["approved"]:
+                raise Conflict(
+                    "This export belongs to an earlier revision. Approve and export the "
+                    "current revision.")
+        return self.root / pid / f'{eid}.zip'
 
     def original(self, pid):
         with self.connect() as conn:

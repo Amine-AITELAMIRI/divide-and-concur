@@ -171,3 +171,9 @@ class Split(Record):
 class Merge(Record):
     expected_revision: int
     requirement_ids: list[str]
+
+
+class ExportRecord(Record):
+    id: str
+    revision: int
+    url: str
