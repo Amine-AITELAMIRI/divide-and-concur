@@ -1,0 +1,43 @@
+[
+  {
+    "id": "dependent-packages",
+    "members": [{"name":"Amine","target":60},{"name":"Jordan","target":40}],
+    "lines": [
+      {"text":"Data Pipeline Assignment","category":"context"},
+      {"text":"Submit one PDF. Cite all external sources.","category":"shared"},
+      {"text":"1. Design the collection protocol and inclusion criteria.","category":"assignable","effort":3,"owner":0,"inseparable":true},
+      {"text":"2. Implement and test preprocessing.","category":"assignable","effort":2,"owner":1,"inseparable":true},
+      {"text":"3. Evaluate the pipeline using the protocol from requirement 1.","category":"assignable","effort":5,"owner":0,"inseparable":true},
+      {"text":"4. Write the discussion and limitations.","category":"assignable","effort":2,"owner":1,"inseparable":true}
+    ],
+    "dependencies": [{"source_line":2,"target_line":4,"kind":"stated","explanation":"Evaluation uses the source-specified protocol."}],
+    "human_checks":["Protocol and evaluation remain together when possible.","Shared submission rule appears in every brief without workload inflation.","Weights reflect difficulty rather than character count."]
+  },
+  {
+    "id": "inseparable-distribution",
+    "members": [{"name":"A","target":34},{"name":"B","target":33},{"name":"C","target":33}],
+    "lines": [
+      {"text":"Integrated Proof Assignment","category":"context"},
+      {"text":"Each team submits one proof as a single PDF.","category":"shared"},
+      {"text":"Prove the stated theorem in one integrated argument; do not divide the proof.","category":"assignable","effort":10,"owner":0,"inseparable":true}
+    ],
+    "dependencies": [],
+    "human_checks":["No invented subrequirements or extra deliverables.","Flag the inability to give all three members independent source work.","Leave the broad proof passage intact."]
+  },
+  {
+    "id": "repeated-occurrences-unequal",
+    "members": [{"name":"A","target":80},{"name":"B","target":20}],
+    "lines": [
+      {"text":"Model Evaluation Assignment","category":"context"},
+      {"text":"Use only the supplied dataset.","category":"shared"},
+      {"text":"Section A: Nonlinear model","category":"context"},
+      {"text":"Implement the nonlinear model and tune hyperparameters.","category":"assignable","effort":8,"owner":0,"inseparable":true},
+      {"text":"Evaluate the model.","category":"assignable","effort":2,"owner":0,"context_lines":[2]},
+      {"text":"Section B: Linear baseline","category":"context"},
+      {"text":"Implement the baseline.","category":"assignable","effort":1,"owner":1},
+      {"text":"Evaluate the model.","category":"assignable","effort":1,"owner":1,"context_lines":[5]}
+    ],
+    "dependencies": [{"source_line":3,"target_line":4,"kind":"inferred","explanation":"Evaluation requires the nonlinear implementation."},{"source_line":6,"target_line":7,"kind":"inferred","explanation":"Evaluation requires the baseline implementation."}],
+    "human_checks":["Repeated evaluation passages refer to their distinct sections.","Keep nonlinear and baseline packages coherent despite unequal targets.","Include source section headings as context in briefs."]
+  }
+]
