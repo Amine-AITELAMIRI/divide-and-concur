@@ -631,6 +631,9 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         return FileResponse(store.download(pid, eid), media_type="application/zip",
                             filename="project-allocation.zip")
 
+    from .sharing import install_sharing
+    install_sharing(app, store)
+
     # ---- the job runner --------------------------------------------------
 
     async def run_job(pid, jid, base_number, source, base, provider, details, operation, checkpoint):

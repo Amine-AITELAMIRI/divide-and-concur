@@ -129,3 +129,33 @@ def test_ocr_excerpt_keeps_ink_beyond_approximate_character_boxes(tmp_path):
         image,clip=region_group_image(scan,source,[ref])
         assert clip.x1>=text.bbox[2]+3
         assert len(image)>100
+
+
+def test_deadline_validation_and_immutable_publication(tmp_path):
+    with TestClient(create_app(tmp_path,auth_required=False)) as c:
+        p=c.post('/api/projects',files={'file':('test.pdf',assignment_pdf())}).json()
+        p=approved(c,p)
+        base='/api/projects/'+p['id']
+        rev=p['revision']
+        rev['project_deadline']='2026-11-20'
+        p=edit(c,p,rev).json()
+        assert p['approved_revision'] is None
+        assert c.post(base+'/publish',json={'expected_revision':p['current_revision']}).status_code==409
+        assert c.post(base+'/approve',json={'expected_revision':p['current_revision']}).status_code==200
+        token=c.post(base+'/publish',json={'expected_revision':p['current_revision']}).json()['url'].split('/')[-1]
+        public='/api/shared/'+token
+        assert c.get(public).json()['project_deadline']=='2026-11-20'
+        p['revision']['project_deadline']='2026-12-01'
+        p=edit(c,p,p['revision']).json()
+        assert p['approved_revision'] is None
+        assert c.get(public).json()['project_deadline']=='2026-11-20'
+        invalid=p['revision'].copy()
+        invalid['project_deadline']='2026-02-30'
+        assert edit(c,p,invalid).status_code==422
+        p['revision']['project_deadline']=None
+        p=edit(c,p,p['revision']).json()
+        assert p['revision']['project_deadline'] is None
+        pid=p['id']
+    with TestClient(create_app(tmp_path,auth_required=False)) as c:
+        assert c.get('/api/projects/'+pid).json()['revision']['project_deadline'] is None
+        assert c.get(public).json()['project_deadline']=='2026-11-20'
