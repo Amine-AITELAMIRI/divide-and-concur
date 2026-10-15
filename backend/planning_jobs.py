@@ -34,6 +34,10 @@ async def run_planning(*, pid, source, base, provider, details, operation, check
         # Verification repeats the same paragraph many times. Reuse the block
         # selectors the plan already has instead of resending the text.
         if 'plan' in data:
+            from .source_interpretation import questions as wording_questions
+            review_rev, _ = resolve(Plan.model_validate(data['plan']), source, base, assign=False)
+            data = {**data, 'wording_questions': wording_questions(review_rev, source)}
+
             from .planning import compact_source_selectors
             compacted = compact_source_selectors(Plan.model_validate(data['plan']), source)
             data = {**data, 'plan': compacted.model_dump()}
@@ -131,7 +135,17 @@ async def run_planning(*, pid, source, base, provider, details, operation, check
 
     def check(plan):
         """Local checks that have to pass before the plan is worth anything."""
+        from .source_review import source_checks
+        from .models import issue_blocks
+
         rev, errors = resolve(plan, source, base, assign=False)
+
+        # Source completeness belongs to generation, not to a surprise after
+        # saving. Both kinds of error come back together so a structural
+        # defect cannot hide the semantic findings until the repair is spent.
+        for issue in source_checks(rev, source):
+            if issue_blocks(issue):
+                errors.append(issue.message)
 
         if getattr(provider, 'source_ledger_protocol', False):
             from .source_ledger import completion_errors
@@ -182,10 +196,35 @@ async def run_planning(*, pid, source, base, provider, details, operation, check
         return rev, list(dict.fromkeys(errors))
 
     def wording_targets(plan, errors):
-        return []
+        """Only treat the dataset-wording findings as wording targets.
+
+        If the error list contains anything else, a wording repair would not
+        be enough and the full patch path is the right one.
+        """
+        from .source_review import source_checks
+
+        rev, _ = resolve(plan, source, base, assign=False)
+        findings = [i for i in source_checks(rev, source) if i.id.startswith('local-dataset-')]
+        if not errors or set(errors) != set(i.message for i in findings):
+            return []
+
+        targets = set()
+        for issue in findings:
+            for task_id in issue.task_ids:
+                targets.add(task_id)
+        return sorted(targets)
 
     def only_handoffs(plan, errors):
-        return False
+        from .source_ledger import completion_errors
+
+        if not errors:
+            return False
+        if set(errors) != set(completion_errors(plan)):
+            return False
+        for error in errors:
+            if 'blocking artifact dependency is missing' not in error:
+                return False
+        return True
 
     async def repair_handoffs(plan, errors, stage):
         repair = await call(

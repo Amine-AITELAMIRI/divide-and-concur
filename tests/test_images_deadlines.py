@@ -103,34 +103,6 @@ def test_partial_ocr_preserves_native_text_and_adds_image_evidence():
     assert any(p.source_kind=='visual' for p in source.passages)
 
 
-def test_native_formula_layout_is_preserved_and_sent_for_visual_review(tmp_path):
-    from tests.fixtures import geometry_pdf
-    from backend.layout import source_layout
-    data=geometry_pdf()
-    source=extract(data)
-    layout=source_layout(source)
-    formula={p.id for p in source.passages if p.text in ('E = mc','2')}
-    assert formula <= set(layout['formatted_passage_ids'])
-    assert any(f['kind']=='formula' for f in layout['findings'])
-    path=tmp_path/'formula.pdf'
-    path.write_bytes(data)
-    assert 1 in [p['page'] for p in visual_pages(source,path)]
-
-
-def test_ocr_excerpt_keeps_ink_beyond_approximate_character_boxes(tmp_path):
-    from backend.pdf import region_group_image
-    from tests.fixtures import self_contained_assignment_pdf
-    with fitz.open(stream=self_contained_assignment_pdf(),filetype='pdf') as original,fitz.open() as scan:
-        p=scan.new_page()
-        p.insert_image(p.rect,stream=original[0].get_pixmap(matrix=fitz.Matrix(2,2)).tobytes('png'))
-        source=extract(scan.tobytes())
-        text=next(p for p in source.passages if p.text.startswith('Either'))
-        ref=SourceRange(passage_id=text.id,start=0,end=len(text.text))
-        image,clip=region_group_image(scan,source,[ref])
-        assert clip.x1>=text.bbox[2]+3
-        assert len(image)>100
-
-
 def test_deadline_validation_and_immutable_publication(tmp_path):
     with TestClient(create_app(tmp_path,auth_required=False)) as c:
         p=c.post('/api/projects',files={'file':('test.pdf',assignment_pdf())}).json()
@@ -159,3 +131,31 @@ def test_deadline_validation_and_immutable_publication(tmp_path):
     with TestClient(create_app(tmp_path,auth_required=False)) as c:
         assert c.get('/api/projects/'+pid).json()['revision']['project_deadline'] is None
         assert c.get(public).json()['project_deadline']=='2026-11-20'
+
+
+def test_native_formula_layout_is_preserved_and_sent_for_visual_review(tmp_path):
+    from tests.fixtures import geometry_pdf
+    from backend.layout import source_layout
+    data=geometry_pdf()
+    source=extract(data)
+    layout=source_layout(source)
+    formula={p.id for p in source.passages if p.text in ('E = mc','2')}
+    assert formula <= set(layout['formatted_passage_ids'])
+    assert any(f['kind']=='formula' for f in layout['findings'])
+    path=tmp_path/'formula.pdf'
+    path.write_bytes(data)
+    assert 1 in [p['page'] for p in visual_pages(source,path)]
+
+
+def test_ocr_excerpt_keeps_ink_beyond_approximate_character_boxes(tmp_path):
+    from backend.pdf import region_group_image
+    from tests.fixtures import self_contained_assignment_pdf
+    with fitz.open(stream=self_contained_assignment_pdf(),filetype='pdf') as original,fitz.open() as scan:
+        p=scan.new_page()
+        p.insert_image(p.rect,stream=original[0].get_pixmap(matrix=fitz.Matrix(2,2)).tobytes('png'))
+        source=extract(scan.tobytes())
+        text=next(p for p in source.passages if p.text.startswith('Either'))
+        ref=SourceRange(passage_id=text.id,start=0,end=len(text.text))
+        image,clip=region_group_image(scan,source,[ref])
+        assert clip.x1>=text.bbox[2]+3
+        assert len(image)>100

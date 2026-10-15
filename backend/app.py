@@ -206,6 +206,9 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         revision = Revision.model_validate(record["revision"])
         source = Source.model_validate(record["source"])
 
+        from .source_review import source_checks
+        record["source_checks"] = source_checks(revision, source)
+
         from .layout import reviewed_layout
         record["layout"] = reviewed_layout(revision, source)
         record["metrics"] = metrics(revision)

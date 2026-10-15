@@ -303,6 +303,11 @@ def validate_plan(rev, source, final=False, require_review=True):
             errors.append(f'{issue.id}: {issue.message}')
 
     if final and require_review:
+        from .source_review import source_checks
+        for issue in source_checks(rev, source):
+            if issue_blocks(issue):
+                errors.append(issue.message)
+
         if rev.planning_check_stale:
             errors.append('Review the changed plan before approval.')
 
