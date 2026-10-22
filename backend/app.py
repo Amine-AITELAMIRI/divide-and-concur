@@ -51,6 +51,9 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         operation_timeout = request_timeout()
 
     store = Store(Path(data_dir or os.environ.get("ORGANIZER_DATA_DIR", ROOT / ".data")))
+    from .budget import Budget
+    budget = Budget(store)
+
     # Every in-flight generation task, plus a job-id lookup so cancel can
     # reach the right task.
     tasks = set()
@@ -74,8 +77,10 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
 
         # The purge touches files, so keep it off the event loop.
         await asyncio.to_thread(store.purge, pid)
+        access.requests.pop("analysis:" + pid, None)
 
     async def cleanup():
+        await asyncio.to_thread(store.heartbeat)
         with store.connect() as conn:
             rows = conn.execute(
                 'SELECT id FROM projects WHERE expires_at<=?', (now(),)).fetchall()
@@ -109,6 +114,9 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
 
     app = FastAPI(title="Project Organizer", lifespan=lifespan)
 
+    from .capabilities import Capabilities, COOKIE, expiry
+    access = Capabilities(store, enabled=auth_required)
+    app.state.access = access
     app.state.store = store
     app.state.cleanup = cleanup
 
@@ -136,6 +144,42 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
             same_host = parsed.netloc == request.headers.get("host")
             if parsed.scheme not in ("http", "https") or (not same_host and origin not in public_origins):
                 return JSONResponse({"detail": "Cross-origin access is disabled."}, status_code=403)
+
+        path = request.url.path
+        private = re.match(r'^/api/projects/([^/]+)(?:/|$)', path)
+        shared = re.match(r'^/api/shared/([^/]+)(?:/|$)', path)
+
+        pid = private[1] if private else None
+        if shared:
+            # A public token resolves to its project, but only grants the
+            # read-only routes below.
+            with store.connect() as conn:
+                row = conn.execute(
+                    'SELECT project FROM shares WHERE token=? AND active=1', (shared[1],)).fetchone()
+            pid = row[0] if row else None
+
+        if pid:
+            with store.connect() as conn:
+                row = conn.execute('SELECT expires_at FROM projects WHERE id=?', (pid,)).fetchone()
+            if row and row[0] <= now():
+                await erase(pid)
+                return JSONResponse(
+                    {'detail': 'This project expired and its data was deleted.'},
+                    status_code=410, headers={'Cache-Control': 'no-store'})
+
+        if private and not access.authorized(request, private[1]):
+            return JSONResponse(
+                {'detail': 'Open the private management link to edit this project.'},
+                status_code=401, headers={'Cache-Control': 'no-store'})
+
+        if path == '/api/projects' and request.method == 'GET' and auth_required:
+            return JSONResponse(
+                {'detail': 'Projects are private. Use your management link.'}, status_code=401)
+
+        if path.startswith('/api/auth/'):
+            return JSONResponse(
+                {'detail': 'Accounts are no longer used. Open your private management link.'},
+                status_code=404)
 
         if request.method not in ('GET', 'HEAD', 'OPTIONS'):
             if request.headers.get('sec-fetch-site') == 'cross-site':
@@ -170,6 +214,54 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
             raise HTTPException(404, 'Not found.')
         await cleanup()
         return {'ok': True}
+
+    from pydantic import BaseModel, Field
+
+    class ManagementLink(BaseModel):
+        project_id: str = Field(pattern=r'^[0-9a-f]{32}$')
+        token: str = Field(min_length=20, max_length=128)
+
+    @app.post('/api/manage/open')
+    async def open_management(body: ManagementLink, request: Request):
+        """Exchange the fragment token for a project-scoped cookie."""
+        access.limit('open:' + (request.client.host if request.client else 'unknown'), 60, 60)
+
+        with store.connect() as conn:
+            row = conn.execute(
+                'SELECT expires_at FROM projects WHERE id=?', (body.project_id,)).fetchone()
+        if row and row[0] <= now():
+            await erase(body.project_id)
+
+        if not access.valid(body.project_id, body.token):
+            raise HTTPException(404, 'This management link is invalid, expired or deleted.')
+
+        result = JSONResponse({'id': body.project_id})
+        access.cookie(result, body.project_id, body.token)
+        return result
+
+    @app.delete('/api/projects/{pid}')
+    async def delete_project(pid: str):
+        await erase(pid)
+        result = JSONResponse({'deleted': True})
+        result.delete_cookie(COOKIE, path='/api/projects/' + pid)
+        return result
+
+    @app.post('/api/projects/{pid}/extend')
+    def extend_project(pid: str, request: Request):
+        # Renewal is explicit. If public reads renewed the project, a link
+        # shared once would never expire.
+        with store.connect() as conn:
+            updated = conn.execute(
+                'UPDATE projects SET expires_at=? WHERE id=? AND expires_at>?',
+                (expiry(), pid, now()))
+            if not updated.rowcount:
+                raise HTTPException(410, 'This project expired or was deleted.')
+        result = JSONResponse({'expires_at': store.get(pid)['expires_at']})
+        access.cookie(result, pid, request.cookies.get(COOKIE, ''))
+        return result
+
+    from .sharing import install_sharing
+    install_sharing(app, store)
 
     # ---- error shapes ----------------------------------------------------
 
@@ -237,6 +329,10 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
     @app.post("/api/projects", status_code=201, response_model=ProjectRecord)
     async def upload(request: Request, response: Response,
                      file: UploadFile = File(...), name: str = Form("Untitled assignment")):
+        access.limit(
+            "upload:" + (request.client.host if request.client else "unknown"),
+            int(os.environ.get("ORGANIZER_UPLOADS_PER_HOUR", "10")))
+
         # Read in bounded chunks. A multipart body is not size-limited by
         # anything we control.
         data = bytearray()
@@ -275,7 +371,12 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
             # Keep the original image too; the wrapped PDF is a derived copy.
             store.put_file(pid, 'uploaded-image', bytes(data))
 
-        return project(pid)
+        token = access.issue(pid)
+        access.cookie(response, pid, token)
+
+        result = project(pid)
+        result['management_url'] = f'/#/manage/{pid}/{token}'
+        return result
 
     @app.get("/api/projects/{pid}", response_model=ProjectRecord)
     def get_project(pid: str):
@@ -634,9 +735,6 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         return FileResponse(store.download(pid, eid), media_type="application/zip",
                             filename="project-allocation.zip")
 
-    from .sharing import install_sharing
-    install_sharing(app, store)
-
     # ---- the job runner --------------------------------------------------
 
     async def run_job(pid, jid, base_number, source, base, provider, details, operation, checkpoint):
@@ -662,7 +760,15 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         async def parse(schema, instruction, data):
             # Budget is reserved before the call and settled from the usage
             # the provider reports, whatever happens in between.
-            return await invoke_provider(schema, instruction, data)
+            if provider_factory is None:
+                reservation = budget.reserve(details['provider']['id'], details['provider']['model'])
+            else:
+                reservation = None
+            provider.last_usage = None
+            try:
+                return await invoke_provider(schema, instruction, data)
+            finally:
+                budget.settle(reservation, getattr(provider, 'last_usage', None))
 
         def finish(status, stage, error=None, revision=None):
             details['elapsed_seconds'] = round(time.monotonic() - started, 2)
@@ -812,6 +918,10 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
                     'prompt version. Generate a new draft.')
         elif body.checkpoint_id:
             raise HTTPException(422, 'Checkpoint IDs are only valid for repair or resume.')
+
+        access.limit('analysis:' + pid, int(os.environ.get('ORGANIZER_GENERATIONS_PER_HOUR', '5')))
+        access.limit('analysis:global',
+                     int(os.environ.get('ORGANIZER_GENERATIONS_PER_DAY', '100')), 86400)
 
         if len(tasks) >= int(os.environ.get('ORGANIZER_MAX_CONCURRENT_JOBS', '4')):
             raise HTTPException(429, 'The service is busy. Please try again shortly.')

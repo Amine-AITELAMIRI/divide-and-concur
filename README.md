@@ -3,7 +3,8 @@
 Upload an assignment PDF, and get a split you can hand to a team. Every task points
 at the exact passage it came from.
 
-The AI proposes work packages; a small local allocator decides who does what.
+The AI proposes work packages; a small local allocator decides who does what. Then you
+publish a read-only link the team can actually use.
 
 ## What works
 
@@ -15,13 +16,16 @@ The AI proposes work packages; a small local allocator decides who does what.
   no dependency cycles, effort totals that add up.
 - Assign by fixed scores, minimising handoffs and staying inside a 5-point tolerance.
 - Review the split on a board, move tasks between members, approve.
-- Export a ZIP with a highlighted PDF, a brief per member, and a manifest.
+- Publish a snapshot: a read-only link, one brief per member, and a highlighted PDF.
 
 ## The bit I actually care about
 
 The model is not allowed to decide who does what. It scores the work before it knows
 the team, and the allocator assigns those fixed scores. That way a proposal cannot be
 quietly shaped to hit a nice-looking percentage split.
+
+Publishing is a copy, not a pointer. Editing the project afterwards cannot change what
+a link someone already has shows.
 
 ## Run locally
 

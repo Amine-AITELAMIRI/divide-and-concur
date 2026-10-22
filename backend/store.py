@@ -9,6 +9,7 @@ exported ZIPs) because deleting a project has to delete both halves or the
 janitor ends up hunting orphans forever.
 """
 import json
+import os
 import sqlite3
 import threading
 import time
@@ -23,10 +24,6 @@ from .models import Revision, Source
 
 def now():
     return datetime.now(timezone.utc).isoformat()
-
-
-def _expiry():
-    return (datetime.now(timezone.utc) + timedelta(days=30)).isoformat()
 
 
 class Conflict(ValueError):
@@ -48,8 +45,20 @@ class Store:
         self.root = root
         root.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.db = root / "organizer.sqlite3"
-        self.database_url = None
-        self.objects = None
+        self.database_url = os.environ.get('ORGANIZER_DATABASE_URL')
+
+        # Identifies this process in the job lease table, so a dead worker's
+        # jobs can be reclaimed without touching a live one.
+        self.worker_id = uuid.uuid4().hex
+
+        from .object_storage import from_environment
+        if self.database_url:
+            self.objects = from_environment()
+        else:
+            self.objects = None
+
+        if self.database_url and self.objects is None:
+            raise ValueError('Hosted PostgreSQL requires durable private file storage.')
 
         with self.connect() as conn:
             if not self.database_url:
@@ -57,8 +66,7 @@ class Store:
             conn.executescript('''
             CREATE TABLE IF NOT EXISTS projects (
                 id TEXT PRIMARY KEY, name TEXT NOT NULL, created TEXT NOT NULL,
-                source TEXT NOT NULL, current INTEGER NOT NULL, approved INTEGER,
-                expires_at TEXT);
+                source TEXT NOT NULL, current INTEGER NOT NULL, approved INTEGER);
             CREATE TABLE IF NOT EXISTS revisions (
                 project TEXT NOT NULL, number INTEGER NOT NULL, created TEXT NOT NULL,
                 data TEXT NOT NULL, PRIMARY KEY(project,number));
@@ -84,15 +92,50 @@ class Store:
                 id TEXT PRIMARY KEY, bucket TEXT NOT NULL, created TEXT NOT NULL);
             ''')
 
-            # One process, so anything still "running" at startup died with
-            # the previous process.
+            if self.database_url:
+                conn.execute('INSERT INTO workers VALUES (?,?)', (self.worker_id, now()))
+            else:
+                # Local mode has one process, so anything still "running" at
+                # startup died with the previous process.
+                conn.execute(
+                    "UPDATE jobs SET status='interrupted',stage='Retry available',"
+                    "error='Server restarted during analysis. Your saved revision is intact.',"
+                    "updated=? WHERE status='running'", (now(),))
+
+    def heartbeat(self):
+        """Hosted only: prove this worker is alive, reclaim dead workers' jobs."""
+        if not self.database_url:
+            return
+        cutoff = (datetime.now(timezone.utc) - timedelta(minutes=3)).isoformat()
+        with self.connect() as conn:
+            conn.execute('UPDATE workers SET heartbeat=? WHERE id=?', (now(), self.worker_id))
             conn.execute(
                 "UPDATE jobs SET status='interrupted',stage='Retry available',"
                 "error='Server restarted during analysis. Your saved revision is intact.',"
-                "updated=? WHERE status='running'", (now(),))
+                "updated=? WHERE status='running' AND id IN ("
+                "SELECT l.job FROM job_leases l LEFT JOIN workers w ON l.worker=w.id "
+                "WHERE w.heartbeat<? OR w.id IS NULL)",
+                (now(), cutoff))
+            conn.execute('DELETE FROM workers WHERE heartbeat<?', (cutoff,))
 
     @contextmanager
     def connect(self):
+        if self.database_url:
+            import psycopg
+            from .database import PostgresConnection, row_factory
+            from urllib.parse import parse_qs, urlsplit
+
+            # A pooler URL without TLS would send credentials in the clear.
+            sslmode = parse_qs(urlsplit(self.database_url).query).get('sslmode', [''])[0]
+            if sslmode not in ('require', 'verify-ca', 'verify-full'):
+                raise ValueError('Hosted database connections must require TLS.')
+
+            with psycopg.connect(self.database_url, connect_timeout=15,
+                                 prepare_threshold=None, row_factory=row_factory) as pg:
+                pg.execute('SET LOCAL search_path TO organizer')
+                yield PostgresConnection(pg)
+            return
+
         conn = sqlite3.connect(self.db, timeout=20)
         conn.row_factory = sqlite3.Row
         # Overwrite deleted rows instead of leaving them in free pages. The
@@ -108,9 +151,13 @@ class Store:
             conn.close()
 
     def columns(self, conn, table):
+        if self.database_url:
+            return conn.columns(table)
         return {row['name'] for row in conn.execute(f'PRAGMA table_info({table})')}
 
     def table_exists(self, conn, table):
+        if self.database_url:
+            return conn.table_exists(table)
         row = conn.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone()
         return bool(row)
@@ -156,9 +203,9 @@ class Store:
             conn.execute('BEGIN IMMEDIATE')
             self._write_file(pid, 'original.pdf', data)
             conn.execute(
-                "INSERT INTO projects (id,name,created,source,current,approved,expires_at) "
-                "VALUES (?,?,?,?,1,NULL,?)",
-                (pid, name, now(), source.model_dump_json(), _expiry()))
+                "INSERT INTO projects (id,name,created,source,current,approved) "
+                "VALUES (?,?,?,?,1,NULL)",
+                (pid, name, now(), source.model_dump_json()))
             conn.execute("INSERT INTO revisions VALUES (?,1,?,?)",
                          (pid, now(), revision.model_dump_json()))
             conn.execute('DELETE FROM artifact_intents WHERE project=?', (pid,))
@@ -192,15 +239,9 @@ class Store:
         else:
             expires_at = None
 
-        if "expires_at" in project.keys():
-            expires_at = project["expires_at"]
-        else:
-            expires_at = None
-
         return {
             "id": pid,
             "name": project["name"],
-            "expires_at": expires_at,
             "expires_at": expires_at,
             "created": project["created"],
             "current_revision": project["current"],
@@ -251,6 +292,8 @@ class Store:
             conn.execute(
                 "INSERT INTO jobs VALUES (?,?,?,'running','Starting',NULL,?,?, '{}')",
                 (jid, pid, expected, now(), now()))
+            if self.database_url:
+                conn.execute('INSERT INTO job_leases VALUES (?,?)', (jid, self.worker_id))
         return jid
 
     def job(self, jid, status="running", stage="", error=None, details=None):
@@ -430,8 +473,9 @@ class Store:
 
         # Reclaim the WAL pages that still hold the deleted rows, but only
         # when nothing else is reading.
-        with self.connect() as conn:
-            conn.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+        if not self.database_url:
+            with self.connect() as conn:
+                conn.execute('PRAGMA wal_checkpoint(TRUNCATE)')
 
     @filesystem_operation
     def orphan_cleanup(self):
