@@ -1,0 +1,21 @@
+import {useEffect,useState} from 'react';
+import {api} from './api';
+import {Project} from './types';
+type Publication={published:boolean;revision:number|null;created:string|null;url:string|null};
+export function PublishPanel({project,compact=false}:{project:Project;compact?:boolean}){
+ const [p,setP]=useState<Publication|null>(null),[note,setNote]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[copied,setCopied]=useState(false),[confirm,setConfirm]=useState('');
+ useEffect(()=>{api<Publication>(`/projects/${project.id}/publication`).then(setP).catch(e=>setError(e.message));},[project.id,project.current_revision]);
+ async function act(action:string){setBusy(true);setError('');try{setP(await api<Publication>(`/projects/${project.id}/${action}`,{method:'POST',body:JSON.stringify({expected_revision:project.current_revision,note})}));setConfirm('');}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+ async function copy(){try{await navigator.clipboard.writeText(new URL(p!.url!,location.origin).href);setCopied(true);}catch{setError('Copy the team link from the field below.');}}
+ if(compact)return <section className="flow-share" aria-label="Share approved project">
+  <h2>Invite your team</h2><p>Send the link. Everyone picks their name to see their tasks.</p>
+  {error&&<p className="flow-error" role="alert">{error}</p>}
+  {p?.url&&p.revision===project.current_revision?<>
+   <button className="primary flow-primary" onClick={copy}>{copied?'✓ Team link copied':'Copy team link'}</button>
+   <a href={p.url} target="_blank" rel="noreferrer">Preview team view ↗</a>
+   {error&&<label className="flow-link">Read-only team link<input readOnly value={new URL(p.url,location.origin).href} onFocus={e=>e.target.select()}/></label>}
+  </>:<button className="primary flow-primary" disabled={busy||!p||project.approved_revision!==project.current_revision} onClick={()=>act('publish')}>{busy?'Creating link…':p?.published?'Publish update':'Create team link'}</button>}
+  <p className="flow-expiry">Anyone with the link can view the split.<br/>Automatically deleted {project.expires_at?new Date(project.expires_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'after 30 days'}.</p>
+ </section>;
+ return <details className="publish-panel"><summary>Publish & sharing settings</summary><div><span className="eyebrow">03 · PUBLISH</span><h3>{p?.published?`Team is viewing revision ${p.revision}`:'Your draft stays private.'}</h3><p>{p?.published&&p.revision!==project.current_revision?'You have private changes. Publish an update when you’re ready.':'Review and approve before sharing. Anyone with the link can read every member’s brief.'}</p></div><div className="publish-settings">{error&&<p role="alert">{error}</p>}<label>Note for the team (optional)<textarea maxLength={1000} value={note} onChange={e=>setNote(e.target.value)} placeholder="Explain a published change or relevant limitation."/></label><button className="primary" disabled={busy||project.approved_revision!==project.current_revision} onClick={()=>act('publish')}>{p?.published?'Publish update':'Publish & create link'}</button>{project.approved_revision!==project.current_revision&&<p className="small-note">Resolve review findings and approve this revision first.</p>}{p?.url&&<><label>Read-only team link<input readOnly value={new URL(p.url,location.origin).href} onFocus={e=>e.target.select()}/></label><button className="secondary" onClick={async()=>{try{await navigator.clipboard.writeText(new URL(p.url!,location.origin).href);setCopied(true);}catch{setError('Select and copy the link above.');}}}>{copied?'Copied':'Copy link'}</button><a className="secondary" href={p.url} target="_blank" rel="noreferrer">Open shared brief</a><button className="text-button" onClick={()=>setConfirm('rotate-share')}>Replace link</button><button className="text-button" onClick={()=>setConfirm('revoke-share')}>Revoke link</button>{confirm&&<div role="alert"><p>The current link will stop working, including open snapshots.</p><button className="secondary" onClick={()=>act(confirm)}>Confirm {confirm==='revoke-share'?'revoke':'replacement'}</button><button onClick={()=>setConfirm('')}>Cancel</button></div>}</>}</div></details>;
+}

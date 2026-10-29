@@ -1,0 +1,85 @@
+import {openAllocationEditor} from './board';
+import {test,expect} from '@playwright/test';
+import path from 'node:path';
+import fs from 'node:fs';
+import {organizerLogin} from './auth';
+test('organizer publishes immutable read-only member briefs and working highlighted downloads',async({page,browser})=>{
+ await organizerLogin(page);
+ await page.goto('/');
+ await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByLabel('Member 1 name').fill('Amine');await page.getByLabel('Member 2 name').fill('Maya');
+ 
+ await page.getByRole('button',{name:'Make our split →'}).click();
+ await expect(page.getByRole('button',{name:'Confirm split →'})).toBeVisible();
+ await openAllocationEditor(page);
+ await page.getByRole('button',{name:/Extraction (review|details)/}).click();
+ await page.getByLabel('I reviewed the original and extraction warnings').check();
+ await page.getByRole('button',{name:'Close management',exact:true}).click();
+ await page.getByRole('button',{name:'Confirm split →'}).click();
+ await expect(page.getByRole('button',{name:'Copy team link'})).toBeVisible();
+ const pid=new URL(page.url()).hash.split('/')[2];
+ const raw=await (await page.request.get('/api/projects/'+pid)).json();
+ 
+ await expect(page.getByText('Link options',{exact:true})).toHaveCount(0);await expect(page.getByLabel('Note for the team (optional)')).toHaveCount(0);
+ 
+ await expect(page.getByRole('button',{name:'Copy team link'})).toBeVisible();
+ const shareUrl=new URL((await page.getByRole('link',{name:'Preview team view ↗'}).getAttribute('href'))!,page.url()).href;
+ await page.getByRole('button',{name:'Back to tasks'}).click();await expect(page.getByRole('heading',{name:'Your team. Your split.'})).toBeVisible();
+ await page.screenshot({path:path.resolve('../output/qa/soft-organizer-publish.png'),fullPage:true,animations:'disabled'});
+ const guest=await browser.newContext();const member=await guest.newPage();await member.clock.install();
+ expect((await guest.request.get('http://127.0.0.1:8766/api/projects')).status()).toBe(401);
+ await member.goto(shareUrl);
+ await expect(member.getByRole('heading',{name:/Find your name/})).toBeVisible();
+ await member.clock.runFor(1000);await member.screenshot({path:path.resolve('../output/qa/soft-name-selector.png'),fullPage:true,animations:'disabled'});
+ await member.getByRole('button',{name:/View brief/}).filter({has:member.getByRole('heading',{name:'Amine'})}).click();
+ await expect(member.getByText('Amine’s workspace',{exact:true})).toBeVisible();
+ await expect(member.getByRole('article',{name:'Shared instructions'})).toBeVisible();
+ await member.locator('.index-desktop-tasks button').nth(1).click();
+ await expect(member.getByRole('article',{name:'Selected task'})).toBeVisible();
+ const originalText=await member.getByRole('article',{name:'Selected task'}).innerText();
+ const taskButtons=member.getByRole('navigation',{name:'Member tasks'}).locator('.index-desktop-tasks button');
+ if(await taskButtons.count()>1){await taskButtons.nth(2).click();await expect(member.getByRole('article',{name:'Selected task'})).not.toHaveText(originalText);}
+ await expect(member.getByRole('button',{name:'Make our split →'})).toHaveCount(0);
+ await member.clock.runFor(1000);await member.screenshot({path:path.resolve('../output/qa/soft-member-desktop.png'),fullPage:true,animations:'disabled'});
+ await member.getByRole('button',{name:'Expand highlighted PDF'}).click();
+ await expect(member.getByRole('img',{name:'Original assignment page 1'})).toBeVisible();
+ await expect.poll(()=>member.getByRole('dialog').locator('.member-pdf-scroll').evaluate(el=>el.clientHeight)).toBeGreaterThan(300);
+ await member.getByLabel('PDF zoom').selectOption('150');
+ await member.locator('svg g[role=button]').first().click();
+ await member.getByRole('button',{name:'Close PDF',exact:true}).click();
+ const download=member.waitForEvent('download');await member.getByRole('button',{name:'Download highlighted PDF'}).click();
+ const file=await download;await file.saveAs(path.resolve('../output/qa/member-highlighted.pdf'));
+ expect(fs.readFileSync(path.resolve('../output/qa/member-highlighted.pdf')).subarray(0,5).toString()).toBe('%PDF-');
+ await member.getByRole('button',{name:'Expand highlighted PDF'}).click();
+ await member.getByLabel('PDF zoom').selectOption('fit');
+ await member.clock.runFor(1000);await member.screenshot({path:path.resolve('../output/qa/soft-member-pdf-desktop.png'),fullPage:true,animations:'disabled'});
+ await member.getByRole('dialog').getByLabel('View another member').selectOption({label:'Maya'});
+ await expect(member.locator('.highlight-legend')).toContainText('Maya');
+ await member.setViewportSize({width:390,height:844});
+ await expect.poll(()=>member.getByRole('dialog').locator('.member-pdf-scroll').evaluate(el=>el.clientHeight)).toBeGreaterThan(160);
+ await member.clock.runFor(1000);await member.screenshot({path:path.resolve('../output/qa/soft-member-pdf-mobile.png'),fullPage:true,animations:'disabled'});
+ await member.getByRole('button',{name:'Back to Maya’s tasks'}).click();
+ await expect(member.getByText('Maya’s workspace',{exact:true})).toBeVisible();
+ await expect(member.getByRole('button',{name:'View highlighted PDF'})).toBeVisible();
+ expect(await member.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await member.getByRole('button',{name:'View highlighted PDF'}).click();
+ await member.keyboard.press('Escape');
+ await expect(member.getByRole('dialog')).toHaveCount(0);
+ await member.clock.runFor(1000);await member.screenshot({path:path.resolve('../output/qa/soft-member-mobile.png'),fullPage:true,animations:'disabled'});
+ await member.emulateMedia({reducedMotion:'reduce'});
+ expect(await member.getByRole('article',{name:'Selected task'}).evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+ // A stable link detects a newer publication without mixing the open snapshot.
+ const update=await page.request.post('/api/projects/'+pid+'/publish',{data:{expected_revision:raw.current_revision,note:'Updated published fixture'}});expect(update.ok()).toBeTruthy();
+ await member.clock.fastForward(31000);
+ await expect(member.getByRole('button',{name:'Load published update'})).toBeVisible();
+ await expect(member.getByText('Organizer’s note: Updated published fixture')).toHaveCount(0);
+ await member.getByRole('button',{name:'Load published update'}).click();
+ await expect(member.getByText('Organizer’s note: Updated published fixture')).toBeVisible();
+ // Saved drafts cannot bleed into existing publication, including exact-source APIs.
+ raw.revision.requirements[0].description='UNPUBLISHED SENTINEL';
+ const saved=await page.request.put('/api/projects/'+pid+'/revision',{data:{expected_revision:raw.current_revision,revision:raw.revision}});expect(saved.ok()).toBeTruthy();
+ await member.reload();await expect(member.getByText('UNPUBLISHED SENTINEL')).toHaveCount(0);
+ await page.request.post('/api/projects/'+pid+'/revoke-share');
+ await member.reload();await expect(member.getByRole('heading',{name:'This brief is unavailable.'})).toBeVisible();
+ await guest.close();
+});

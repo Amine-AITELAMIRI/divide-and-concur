@@ -1,79 +1,24 @@
-export type SourceRange = { passage_id: string; start: number; end: number };
+export type Ref={passage_id:string;start:number;end:number};
+export type Member={id:string;name:string;target:number;color:string};
+export type Deliverable={text:string;refs:Ref[]};
+export type Estimate={low:number;likely:number;high:number;rationale:string};
+export type Scores=Record<'implementation'|'experiment_preparation'|'analysis_writing'|'verification'|'integration',Estimate>;
+export type PlannedTask={id:string;title:string;origin:'stated'|'inferred';necessity:string;refs:Ref[];criteria:Deliverable[];scores:Scores;compute_count_confirmed?:boolean;compute:{factors:{label:string;value:number|null}[];unit:string;dimensions:string;sequential:string;reuse:string;assumptions:string}};
+export type PlanningIssue={allocation_impact?:'advisory'|'blocking'|null;impact_reason?:string;id:string;kind:string;severity:'info'|'review'|'blocking';message:string;task_ids:string[];refs:Ref[];resolution:string};
+export type Classification={id:string;category:'required'|'optional'|'shared'|'context';refs:Ref[];task_ids:string[];summary:string};
+export type Allocation={method?:string;optimal?:boolean;within_tolerance?:boolean;handoffs?:number;max_incoming_handoffs?:number;explanation?:string;stale?:boolean};
+export type Requirement={tasks?:PlannedTask[];scope?:'required'|'optional';selected?:boolean;alternative_group?:string|null;owner_locked?:boolean;estimate_stale?:boolean;title?:string;description?:string;deliverables?:Deliverable[];id:string;refs:Ref[];context_refs:Ref[];category:'assignable'|'shared'|'context';owner:string|null;effort:number;rationale:string;inseparable:boolean;needs_review:boolean};
+export type Dependency={blocking?:boolean;source:string;target:string;kind:'stated'|'inferred';explanation:string;refs:Ref[];artifact?:string};
+export type Revision={source_interpretations?:{finding_id:string;source_sha256:string;plan_fingerprint:string;outcome:'covered'|'not_requirement'|'uncertain'|'missing';reason:string;evidence:Ref[];requirement_refs?:Ref[]}[];project_deadline?:string|null;review_decisions?:Record<string,string>;format_version?:1|2|3;classifications?:Classification[];planning_issues?:PlanningIssue[];rubric_version?:string;prompt_version?:string;planning_check_stale?:boolean;allocation?:Allocation;assumptions?:string[];members:Member[];requirements:Requirement[];dependencies:Dependency[];notes:string[];extraction_acknowledged:boolean};
+export type Passage={source_kind?:'text'|'ocr'|'visual';id:string;page:number;block:number;order:number;text:string;analysis_text:string;bbox:number[];display_bbox:number[];chars:{id:string;text:string;bbox:number[];quad:number[][]}[];words:{id:string;text:string;start:number;end:number;bbox:number[]}[];unreliable:boolean};
+export type Job={base?:number;created?:string;updated?:string;id:string;status:string;stage:string;error:string|null;details:string};
+export type Project={expires_at?:string|null;management_url?:string|null;layout?:{passage_order:string[];rows?:{page:number;passage_ids:string[]}[]};id:string;name:string;created:string;current_revision:number;approved_revision:number|null;source:{upload_kind?:'pdf'|'image';sha256:string;pages:{number:number;width:number;height:number;rotation:number;cropbox:number[];warnings:string[]}[];passages:Passage[];warnings:string[]};revision:Revision;jobs:Job[];history:{number:number;created:string}[];metrics:{workloads:{member_id:string;target:number;estimated:number;count:number;points?:number;low?:number;high?:number;optional_points?:number}[];handoffs:Dependency[];unassigned:string[];unresolved:string[];compromises:string[]};validation:string[];source_checks?:PlanningIssue[]};
+export type Summary={id:string;name:string;created:string;current:number;approved:number|null};
+export const hasAllocation=(revision:Revision)=>revision.format_version===2||revision.format_version===3||revision.requirements.some(r=>r.category!=='assignable'||r.owner!==null||!r.needs_review);
+export const COLORS=['#6254CC','#256B57','#80591E','#9262AB','#B34764','#6E7C30','#087F9C','#7B6558'];
+export const quote=(p:Passage,ref:Ref)=>Array.from(p.text).slice(ref.start,ref.end).join('');
+export type ProviderId='openai'|'gemini';
+export type ProviderInfo={id:ProviderId;label:string;model:string;key_env:string;key_configured:boolean};
+export type AIStatus={provider:ProviderId;provider_label:string;model:string;key_configured:boolean;providers:ProviderInfo[];test_provider:boolean;input_token_limit:number};
 
-export type Character = { id: string; text: string; bbox: number[]; quad: number[][] };
-
-export type Passage = {
-  id: string;
-  page: number;
-  block: number;
-  order: number;
-  text: string;
-  bbox: number[];
-  display_bbox: number[];
-  chars: Character[];
-  unreliable: boolean;
-};
-
-export type Source = {
-  sha256: string;
-  pages: { number: number; width: number; height: number; rotation: number; cropbox: number[]; warnings: string[] }[];
-  passages: Passage[];
-  warnings: string[];
-};
-
-export type Deliverable = { text: string; refs: SourceRange[] };
-
-export type Requirement = {
-  id: string;
-  title: string;
-  description: string;
-  deliverables: Deliverable[];
-  refs: SourceRange[];
-  context_refs: SourceRange[];
-  category: 'assignable' | 'shared' | 'context';
-  owner: string | null;
-  effort: number;
-  inseparable: boolean;
-  needs_review: boolean;
-};
-
-export type Member = { id: string; name: string; target: number; color: string };
-
-export type Dependency = {
-  source: string;
-  target: string;
-  kind: 'stated' | 'inferred';
-  explanation: string;
-  refs: SourceRange[];
-};
-
-export type Revision = {
-  members: Member[];
-  requirements: Requirement[];
-  dependencies: Dependency[];
-  project_deadline: string | null;
-  notes: string[];
-  extraction_acknowledged: boolean;
-};
-
-export type Workload = { member_id: string; target: number; estimated: number; count: number };
-
-export type Metrics = {
-  workloads: Workload[];
-  handoffs: Dependency[];
-  unassigned: string[];
-  unresolved: string[];
-  compromises: string[];
-};
-
-export type Project = {
-  id: string;
-  name: string;
-  created: string;
-  current_revision: number;
-  approved_revision: number | null;
-  source: Source;
-  revision: Revision;
-  metrics: Metrics;
-  validation: string[];
-};
+export const issueBlocks=(i:PlanningIssue)=>!i.resolution&&(i.allocation_impact==='blocking'||i.severity==='blocking'||(i.severity!=='info'&&!(i.allocation_impact==='advisory'&&!!i.impact_reason?.trim())));

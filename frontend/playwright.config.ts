@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'e2e',timeout:60000,workers:1,expect:{timeout:15000},fullyParallel:false,use:{baseURL:'http://127.0.0.1:8766',headless:true,viewport:{width:1440,height:1050},trace:'retain-on-failure'},webServer:{command:'cd .. && uv run python -m scripts.make_fixtures && ORGANIZER_UPLOADS_PER_HOUR=100 ORGANIZER_DATA_DIR=output/e2e-data uv run uvicorn tests.e2e_server:app --host 127.0.0.1 --port 8766',url:'http://127.0.0.1:8766/api/health',reuseExistingServer:false},reporter:'list'});

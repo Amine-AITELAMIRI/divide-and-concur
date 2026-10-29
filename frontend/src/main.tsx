@@ -1,122 +1,152 @@
-import { StrictMode, useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { api, ApiError } from './api';
-import type { Project, Requirement } from './types';
+import {Brand} from './Brand';
+import {savedProjects,rememberProject,managementParts} from './management';
+import {ProjectAccess} from './ProjectAccess';
+import React,{useEffect,useRef,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Check,CheckCheck,ChevronLeft,ChevronRight,FileText,Layers3,Link2,LoaderCircle,Plus,Scissors,Search,ShieldCheck,Sparkles,Users,X,Download,AlertCircle} from 'lucide-react';
+import {api} from './api';
+import {ErrorNotice} from './ErrorNotice';
+import {proposalRecovery} from './ProposalGuidance';
+import {Project,Summary,Requirement,Revision,Member,Ref,Dependency,COLORS,quote,hasAllocation} from './types';
 import './style.css';
+import './soft.css';
+import '@fontsource-variable/geist';
+import './index.css';
+import './flow.css';
+import {FlowFrame,FileSummary,TeamSetup} from './EvolvingFlow';
+import {withHighlightRefs,taskSourceComparator} from './IndexWorkspace';
+import {TeamBoard} from './TeamBoard';
 
-function App() {
-  const [project, setProject] = useState<Project | null>(null);
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
+import {Shared} from './Shared';
+import {PublishPanel} from './PublishPanel';
+import {SourceReview} from './SourceReview';
+import {PlanningPanel,ScoreDetails,ScoreEditor} from './Planning';
+import type {AIStatus} from './types';
 
-  async function upload(file: File) {
-    setBusy(true);
-    setError('');
-    try {
-      const form = new FormData();
-      form.append('file', file);
-      setProject(await api<Project>('/projects', { method: 'POST', body: form }));
-    } catch (exc) {
-      setError(exc instanceof ApiError ? exc.message : 'Upload failed.');
-    } finally {
-      setBusy(false);
-    }
-  }
+function App(){
+ const [projects,setProjects]=useState<Summary[]>([]),[project,setProject]=useState<Project|null>(null),[status,setStatus]=useState<AIStatus|null>(null);
+ const [busy,setBusy]=useState(false),[error,setError]=useState<Error|null>(null),[selected,setSelected]=useState<string|null>(null),[filter,setFilter]=useState('all'),[tab,setTab]=useState('allocation'),[page,setPage]=useState(1),[inspector,setInspector]=useState(false),[query,setQuery]=useState(''),[merge,setMerge]=useState<string[]>([]),[zoom,setZoom]=useState(100),[showWarnings,setShowWarnings]=useState(false),[compromise,setCompromise]=useState(false),[showAllSource,setShowAllSource]=useState(false);
+ const [editTeam,setEditTeam]=useState(false),[sharing,setSharing]=useState(false);
+ const [showRaw,setShowRaw]=useState(false),[manage,setManage]=useState(false);
+ const chosenProvider=status?.provider||'openai';
+ const providerLabel=status?.providers.find(p=>p.id===chosenProvider)?.label||'the selected provider';
+ const file=useRef<HTMLInputElement>(null);
+ const sourceScroll=useRef<HTMLDivElement>(null);
+ useEffect(()=>{if(!selected)return;const frame=requestAnimationFrame(()=>{const container=sourceScroll.current;const target=container?.querySelector(`[data-source-id="${CSS.escape(selected)}"]`);if(!container||!target)return;const outer=container.getBoundingClientRect(),inner=target.getBoundingClientRect();if(inner.top<outer.top||inner.bottom>outer.bottom)container.scrollTo({top:container.scrollTop+inner.top-outer.top-container.clientHeight/2+inner.height/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});return()=>cancelAnimationFrame(frame);},[selected,page,zoom]);
+ const refreshList=()=>{setProjects(savedProjects().map(p=>({...p,created:'',current:0,approved:null})));return Promise.resolve();};
+ useEffect(()=>{refreshList().catch(e=>setError(e));api<AIStatus>('/status').then(setStatus).catch(e=>setError(e));const parts=managementParts();if(parts)open(parts.project_id);else{const id=location.hash.slice(1);if(id&&!id.startsWith('/'))open(id);}},[]);
+ const running=project?.jobs.find(j=>j.status==='running');
+ useEffect(()=>setCompromise(false),[project?.id,project?.current_revision]);
+ useEffect(()=>{if(!running||!project)return;let disposed=false,pending=false;const pid=project.id,jid=running.id;const t=setInterval(async()=>{if(pending)return;pending=true;try{const job=await api<Project['jobs'][number]>(`/projects/${pid}/jobs/${jid}`);if(disposed)return;if(job.status==='running')setProject(current=>current?.id===pid?{...current,jobs:current.jobs.map(j=>j.id===jid?job:j)}:current);else{const updated=await api<Project>('/projects/'+pid);if(!disposed){setProject(updated);if(job.status==='completed'&&updated.current_revision>(job.base??updated.current_revision)){setTab('allocation');setFilter('all');}}}}catch(e){if(!disposed)setError(e as Error);}finally{pending=false;}},1500);return()=>{disposed=true;clearInterval(t);};},[running?.id,project?.id]);
+ async function action(work:()=>Promise<void>){setBusy(true);setError(null);try{await work();}catch(e){setError(e as Error);}finally{setBusy(false);}}
+ async function open(id:string){await action(async()=>{const saved=savedProjects().find(p=>p.id===id),current=managementParts(),parts=current?.project_id===id?current:managementParts(saved?.url||location.href);if(parts){await api('/manage/open',{method:'POST',body:JSON.stringify(parts)});}else{throw new Error('Open the private management link for this project.');}const p=await api<Project>('/projects/'+id);const url=current?.project_id===id?location.href:saved?.url||location.href;rememberProject({id:p.id,name:p.name,url,expires_at:p.expires_at||null});setProject(p);setEditTeam(false);setSharing(false);if(!hasAllocation(p.revision))setTab('team');setSelected(null);setManage(false);setShowRaw(false);setInspector(false);setPage(1);setFilter('all');setMerge([]);location.hash=new URL(url,location.origin).hash;window.scrollTo(0,0);});}
+ function home(){window.scrollTo(0,0);setProject(null);location.hash='';refreshList();}
+ async function upload(f:File){await action(async()=>{const body=new FormData();body.append('file',f);body.append('name',f.name.replace(/\.(pdf|png|jpe?g)$/i,''));const p=await api<Project>('/projects',{method:'POST',body});setProject(p);setManage(false);setTab('team');setShowRaw(false);const url=p.management_url!;rememberProject({id:p.id,name:p.name,url,expires_at:p.expires_at||null});location.hash=new URL(url,location.origin).hash;window.scrollTo(0,0);setSelected(p.revision.requirements[0]?.id);setShowWarnings(false);refreshList();});}
+ async function save(revision:Revision){if(!project)return;const updated=await api<Project>(`/projects/${project.id}/revision`,{method:'PUT',body:JSON.stringify({expected_revision:project.current_revision,revision})});setProject(updated);return updated;}
+ function focus(r:Requirement,edit=false){setShowRaw(true);setTab('allocation');if(r.category==='context')setShowAllSource(true);setSelected(r.id);setPage(project!.source.passages.find(p=>p.id===r.refs[0].passage_id)!.page);setInspector(edit);requestAnimationFrame(()=>document.getElementById('req-'+r.id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'}));}
+ const req=project?.revision.requirements.find(r=>r.id===selected);
+ const activeMembers=project?.revision.members||[];
+ const owned=project?withHighlightRefs(project.revision).sort(taskSourceComparator(project.source,project.layout?.passage_order)).filter(r=>(filter==='all'||filter==='unresolved'?(filter==='all'||r.needs_review||r.estimate_stale||project.revision.planning_issues?.some(i=>!i.resolution&&i.severity!=='info'&&(!i.task_ids.length||i.task_ids.some(id=>r.tasks?.some(t=>t.id===id))))||(r.category==='assignable'&&!r.owner&&r.selected!==false)):filter==='shared'?r.category==='shared':r.owner===filter)&&((r.title+' '+r.description+' '+(r.deliverables||[]).map(d=>d.text).join(' ')).toLowerCase().includes(query.toLowerCase())||r.refs.some(ref=>quote(project.source.passages.find(p=>p.id===ref.passage_id)!,ref).toLowerCase().includes(query.toLowerCase())))):[];
+ const hasDraft=!!project&&hasAllocation(project.revision);
+ const unresolved=new Set([...(project?.metrics.unassigned||[]),...(project?.metrics.unresolved||[])]).size;
+ async function generate(p:Project){await api(`/projects/${p.id}/analysis`,{method:'POST',body:JSON.stringify({expected_revision:p.current_revision,provider:chosenProvider})});setProject(await api<Project>('/projects/'+p.id));setEditTeam(false);setManage(false);setSharing(false);}
+ async function submitTeam(members:Member[],project_deadline:string|null){await action(async()=>{if(!project)return;const valid=new Set(members.map(m=>m.id));const updated=await save({...project.revision,members,project_deadline,requirements:project.revision.requirements.map(r=>({...r,owner:r.owner&&valid.has(r.owner)?r.owner:null}))});if(!updated)return;if(hasDraft){setEditTeam(false);setSharing(false);}else await generate(updated);});}
+ async function approveAndShare(){await action(async()=>{if(!project)return;let p=project;if(p.approved_revision!==p.current_revision){p=await api<Project>(`/projects/${p.id}/approve`,{method:'POST',body:JSON.stringify({expected_revision:p.current_revision,acknowledge_imbalance:compromise})});setProject(p);}try{await api(`/projects/${p.id}/publish`,{method:'POST',body:JSON.stringify({expected_revision:p.current_revision,note:''})});}finally{setSharing(true);}});}
+ async function exportZip(){await action(async()=>{if(!project)return;const e=await api<{url:string}>(`/projects/${project.id}/exports`,{method:'POST',body:JSON.stringify({expected_revision:project.current_revision})});const a=document.createElement('a');a.href=e.url;a.download='project-allocation.zip';a.click();});}
+ const stage=!project?'upload':running?'generating':editTeam||!hasDraft?'team':sharing&&project.approved_revision===project.current_revision?'share':'review';
+ return <div className={'app index-app flow-app'+(!manage&&(stage==='review'||stage==='share')?' board-app':'')}>
 
-  if (!project) {
-    return (
-      <main className="landing">
-        <h1>Project Organizer</h1>
-        <p>Split an assignment into tasks, linked to the exact source passage.</p>
-        <label className="upload">
-          <input
-            type="file"
-            accept="application/pdf"
-            disabled={busy}
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) upload(file);
-            }}
-          />
-          {busy ? 'Reading the PDF…' : 'Choose an assignment PDF'}
-        </label>
-        {error && <p className="error">{error}</p>}
-      </main>
-    );
-  }
-
-  return <Workspace project={project} onChange={setProject} />;
+  <header className="topbar"><button className="brand" onClick={home}><Brand/></button>{project&&!manage&&stage==='review'&&<button className="board-edit-team" disabled={busy} onClick={()=>setEditTeam(true)}>Edit team</button>}</header>
+  {error&&<ErrorNotice error={error} dismiss={()=>setError(null)} reload={project?()=>open(project.id):undefined}/>}
+  {status?.test_provider&&<div className="test-banner">TEST ENVIRONMENT · Mock provider responses · AI quality is not verified</div>}
+  {!project?<><FlowFrame stage="upload" onFileDrop={upload} dropDisabled={busy} title={<>Less organizing.<br/>More doing.</>} subtitle="Turn your assignment into clear roles."><p className="flow-kicker">01 / Your assignment</p><h2>Start with the brief.</h2><button className="primary flow-primary flow-upload" disabled={busy} onClick={()=>file.current?.click()}>{busy?<><LoaderCircle className="spin" size={16}/> Reading your assignment…</>:'Choose a file'}</button><input ref={file} className="hidden" type="file" accept="application/pdf,image/png,image/jpeg" aria-label="Upload assignment PDF" onChange={e=>e.target.files?.[0]&&upload(e.target.files[0])}/><p className="flow-muted">Or drop a PDF or image here · Up to 30 MB</p><p className="flow-muted">Deleted automatically after 30 days.</p><details className="flow-disclosure"><summary>How your assignment is used</summary><p>Private until you share. AI analysis sends text and relevant page images to {providerLabel} when you make the split. Your private link lets you edit, extend or delete the project.</p></details></FlowFrame>{projects.length>0&&<details className="flow-recent"><summary>Your workspace · {projects.length} saved projects</summary><div className="project-grid">{projects.map(p=><button className="project-tile" key={p.id} onClick={()=>open(p.id)}><strong>{p.name}</strong><small>Saved in this browser</small><ArrowUpRight size={18}/></button>)}</div></details>}</>:<>
+   {!manage&&(stage==='team'||stage==='generating')&&<FlowFrame stage={stage} title={stage==='generating'?<>A little order.<br/>A lot less back-and-forth.</>:<>Bring your<br/>team together.</>} subtitle={stage==='team'?'One page. Just the next decision.':undefined}><FileSummary name={project.name}/>{stage==='generating'?<><p>{activeMembers.map(m=>m.name).join(' & ')} · {activeMembers.every(m=>Math.abs(m.target-100/activeMembers.length)<.02)?'Equal split':'Custom shares'}</p><hr/><h2 role="status">Putting your split together…</h2><p className="flow-progress-copy">Checking each task against the original assignment.</p><div className="flow-progress" aria-label="Preparing allocation"><span/></div></>:<><hr/><TeamSetup key={project.id+':'+editTeam} members={activeMembers} deadline={project.revision.project_deadline} busy={busy||!status} editing={hasDraft} onSubmit={submitTeam} onCancel={hasDraft?()=>setEditTeam(false):undefined}/>{proposalRecovery(project).job?.status==='failed'&&<><p className="flow-error" role="status">The split needs another attempt. Your assignment and team are saved.</p></>}</>}</FlowFrame>}
+   {!manage&&stage==='share'&&<main className="share-stage"><section className="share-card"><p className="share-project-name">{project.name}</p><PublishPanel project={project} compact/><details className="share-project-tools"><summary>Manage project</summary><ProjectAccess embedded project={project} onDelete={home} onExpiry={expires_at=>setProject({...project,expires_at})}/><button className="flow-text" disabled={busy} onClick={exportZip}>Export ZIP</button></details><button className="flow-text share-back" onClick={()=>setSharing(false)}>← Back to tasks</button></section></main>}
+   {manage&&<>
+   <div className={"project-heading "+(hasDraft?"index-has-draft":"")}><div><button className="back" onClick={home}><ArrowLeft size={14}/> Workspace</button>{!hasDraft&&<h1>{project.name}</h1>}<div className="project-meta"><span><FileText size={13}/> {project.source.pages.length} source pages</span><span aria-label="Current revision">r{project.current_revision}</span><span className={project.approved_revision===project.current_revision?'approved-label':'review-label'}>{project.approved_revision===project.current_revision?<CheckCheck size={13}/>:<span className="tiny-dot"/>}{project.approved_revision===project.current_revision?'Approved':'In review'}</span></div></div><div className="header-actions"><button className={hasDraft?"secondary":"primary"} disabled={busy||!!running||!status} onClick={()=>action(async()=>{await api(`/projects/${project.id}/analysis`,{method:'POST',body:JSON.stringify({expected_revision:project.current_revision,provider:chosenProvider})});setProject(await api<Project>('/projects/'+project.id));})}>{running?<LoaderCircle className="spin" size={16}/>:<Sparkles size={16}/>} {running?'Analyzing…':'Generate proposal'}</button><button className={hasDraft?"primary":"secondary"} disabled={busy||!!running||!hasDraft} title={!hasDraft?"Generate a proposal or manually review and assign passages first.":undefined} onClick={()=>action(async()=>{if(project.approved_revision!==project.current_revision){setProject(await api<Project>(`/projects/${project.id}/approve`,{method:'POST',body:JSON.stringify({expected_revision:project.current_revision,acknowledge_imbalance:compromise})}));}else{const e=await api<{url:string}>(`/projects/${project.id}/exports`,{method:'POST',body:JSON.stringify({expected_revision:project.current_revision})});const a=document.createElement('a');a.href=e.url;a.download='project-allocation.zip';a.click();}})}>{project.approved_revision===project.current_revision?<Download size={16}/>:<Check size={16}/>} {project.approved_revision===project.current_revision?'Export ZIP':'Approve revision'}</button></div></div>
+   <div className="index-organizer-tools"><ProjectAccess project={project} onDelete={home} onExpiry={expires_at=>setProject({...project,expires_at})}/><PublishPanel project={project}/><button className="secondary" onClick={()=>setManage(false)}>Close management</button></div>
+   </>}
+   {!manage&&stage==='review'&&<TeamBoard key={project.id} project={project} busy={busy||!!running}
+    onMove={async(id,owner,owner_locked)=>{setBusy(true);setError(null);try{const updated=await save({...project.revision,requirements:project.revision.requirements.map(r=>r.id===id?{...r,owner,owner_locked}:r)});if(!updated)throw new Error('Project could not be saved.');return updated.current_revision;}finally{setBusy(false);}}}
+    onConfirm={()=>project.approved_revision===project.current_revision?setSharing(true):approveAndShare()}
+    onReview={()=>{setManage(true);setShowWarnings(false);}}
+    acknowledged={!project.metrics.compromises.length||compromise}
+    confirmationNote={project.metrics.compromises.length>0?<details className="flow-compromises"><summary>Distribution differs from your targets</summary>{project.metrics.compromises.map((s,i)=><p key={i}>{s}</p>)}<label className="ack"><input type="checkbox" checked={compromise} onChange={e=>setCompromise(e.target.checked)}/> Approve with this distribution compromise</label></details>:undefined}/>}
+   {manage&&<div className="workspace"><section className="source-pane"><div className="pane-header"><div><span className="eyebrow">THE ORIGINAL</span><h2>Source document</h2></div><a className="icon-button" href={`/api/projects/${project.id}/source.pdf`} target="_blank" rel="noreferrer" title="Open unchanged original PDF"><ArrowUpRight size={18}/></a></div>
+    <div className="source-tools"><div className="pager"><button aria-label="Previous page" disabled={page===1} onClick={()=>setPage(page-1)}><ChevronLeft size={16}/></button><span>Page <b>{page}</b> of {project.source.pages.length}</span><button aria-label="Next page" disabled={page===project.source.pages.length} onClick={()=>setPage(page+1)}><ChevronRight size={16}/></button></div><select aria-label="Source zoom" value={zoom} onChange={e=>setZoom(+e.target.value)}>{[75,100,125,150,200].map(z=><option key={z} value={z}>{z}%</option>)}</select></div>
+    <div className="pdf-scroll" ref={sourceScroll}><div className="pdf-page" style={{width:`${zoom}%`,aspectRatio:`${project.source.pages[page-1].width} / ${project.source.pages[page-1].height}`}}><img src={`/api/projects/${project.id}/pages/${page}.png`} alt={`Original assignment page ${page}`}/><svg viewBox={`0 0 ${project.source.pages[page-1].width} ${project.source.pages[page-1].height}`} aria-label="Source passage highlights">{project.revision.requirements.flatMap(r=>r.refs.map((ref,i)=>{const passage=project.source.passages.find(p=>p.id===ref.passage_id)!;if(passage.page!==page)return null;const b=displayBox(passage.chars.slice(ref.start,ref.end).map(c=>c.bbox),project.source.pages[page-1]);const member=activeMembers.find(m=>m.id===r.owner);return <rect data-source-id={r.id} key={r.id+'-'+i} x={b[0]} y={b[1]} width={b[2]-b[0]} height={b[3]-b[1]} fill={member?.color||(r.category==='shared'?'#727D84':'#9AA8AB')} fillOpacity={selected===r.id?.38:r.category==='context'?.04:.16} stroke={selected===r.id?'#193e37':'transparent'} strokeWidth={1.2} className="source-highlight" role="button" tabIndex={0} aria-label={`${r.id}: ${member?.name||r.category} - ${quote(passage,ref)}`} onClick={()=>{setFilter('all');setQuery('');focus(r);}} onKeyDown={e=>e.key==='Enter'&&focus(r)}><title>{member?.name||r.category} · {r.id}</title></rect>;}))}</svg></div></div>
+    <div className="source-footer"><span><span className="tiny-dot"/> Click a passage to find its allocation</span><button onClick={()=>setShowWarnings(!showWarnings)}>{project.source.warnings.length?'Extraction review':'Extraction details'} <AlertCircle size={14}/></button></div>
+    {showWarnings&&<div className="warnings"><SourceReview project={project} busy={busy} jump={setPage} save={r=>new Promise((resolve,reject)=>action(async()=>{try{resolve(await save(r));}catch(e){reject(e);throw e;}}))}/></div>}
+   </section>
+   <section className="allocation-pane"><div className="pane-header"><div><span className="eyebrow">THE DIVISION</span><h2>Your team’s tasks</h2></div><span className="count-pill">{project.revision.members.length} members</span></div><div className="tabs"><button className={tab==='allocation'?'active':''} onClick={()=>setTab('allocation')}><Layers3 size={15}/> Allocation</button><button className={tab==='team'?'active':''} onClick={()=>setTab('team')}><Users size={15}/> Team & shares</button><button className={tab==='dependencies'?'active':''} onClick={()=>setTab('dependencies')}><Link2 size={15}/> Dependencies <span>{project.metrics.handoffs.length}</span></button></div>
+    {tab==='team'?<Team key={project.current_revision} members={activeMembers} deadline={project.revision.project_deadline} busy={busy} onSave={(members,project_deadline)=>action(async()=>{const valid=new Set(members.map(m=>m.id));await save({...project.revision,members,project_deadline,requirements:project.revision.requirements.map(r=>({...r,owner:r.owner&&valid.has(r.owner)?r.owner:null}))});setTab('allocation');})}/>:tab==='dependencies'?<Dependencies project={project} busy={busy} save={deps=>action(async()=>{await save({...project.revision,dependencies:deps});})}/>:<>
+     {hasDraft&&<><div className="workloads">{activeMembers.map(m=>{const w=project.metrics.workloads.find(w=>w.member_id===m.id)!;return <button key={m.id} aria-pressed={filter===m.id} className={'workload '+(filter===m.id?'chosen':'')} onClick={()=>setFilter(filter===m.id?'all':m.id)}><span className="member-name"><span className="member-dot" style={{background:m.color}}/>{m.name}</span><span className="share"><b>{w.estimated}%</b><small> / {m.target}% target</small></span><span className="task-count">View {w.count} assigned packages</span><span className="track"><span style={{width:Math.min(100,w.estimated)+'%',background:m.color}}/><i style={{left:m.target+'%'}}/></span></button>})}</div>
+     <div className="effort-caption">Estimated relative effort · Coherence takes priority over exact shares</div></>}
+     <div className="allocation-controls"><div className="filters"><button className={filter==='all'?'active':''} onClick={()=>setFilter('all')}>All work</button><button className={filter==='unresolved'?'active':''} onClick={()=>setFilter('unresolved')}>Needs review {hasDraft&&<span>{unresolved}</span>}</button><button className={filter==='shared'?'active':''} onClick={()=>setFilter('shared')}>Shared</button></div><div className="search"><Search size={14}/><input aria-label="Search source excerpts" placeholder="Find a task or source excerpt" value={query} onChange={e=>setQuery(e.target.value)}/></div></div>
+     {merge.length>0&&<div className="merge-bar">{merge.length} selected<button disabled={busy||merge.length<2} onClick={()=>action(async()=>{setProject(await api<Project>(`/projects/${project.id}/merge`,{method:'POST',body:JSON.stringify({expected_revision:project.current_revision,requirement_ids:merge})}));setMerge([]);setInspector(false);})}>Merge source passages</button><button onClick={()=>setMerge([])}>Clear</button></div>}
+     <div className="requirement-scroll" role="region" aria-label="Assigned task cards" tabIndex={0}><PlanningPanel project={project} busy={busy||!!running} action={action} save={save} refresh={async()=>setProject(await api<Project>('/projects/'+project.id))}/>{!hasDraft&&<div className="draft-empty"><h3>Your work packages will appear here.</h3><p>Set your team and shares, then generate one draft from the assignment.</p><button className="secondary" onClick={()=>setShowRaw(!showRaw)}>{showRaw?'Hide':'Inspect'} unclassified source passages</button></div>}{(hasDraft||showRaw)&&[...activeMembers.map(m=>({id:m.id,name:m.name})),{id:'unassigned',name:'Unassigned'},{id:'shared',name:'Shared instructions'},{id:'context',name:'Supporting context'}].map(group=>{const rows=owned.filter(r=>(r.category==='assignable'?(r.owner||'unassigned'):r.category)===group.id&&(showAllSource||filter==='unresolved'||r.category!=='context'));return rows.length?<section key={group.id} className="package-group"><h3>{group.name}</h3>{rows.map(r=><RequirementCard key={r.id} project={project} requirement={r} selected={selected===r.id} checked={merge.includes(r.id)} onCheck={()=>setMerge(merge.includes(r.id)?merge.filter(id=>id!==r.id):[...merge,r.id])} onSelect={()=>focus(r)} onEdit={()=>focus(r,true)}/>)}</section>:null;})}{!owned.length&&<div className="empty">No excerpts match this view.</div>}<button className="context-toggle" onClick={()=>setShowAllSource(!showAllSource)}>{showAllSource?'Hide':'Show'} supporting context ({project.revision.requirements.filter(r=>r.category==='context').length})</button>
+      {project.revision.notes.length>0&&<details className="review-notes"><summary>Allocation rationale & compromises</summary>{project.revision.notes.map((n,i)=><p key={i}>{n}</p>)}</details>}
+      {hasDraft&&project.metrics.compromises.map((s,i)=><div className="compromise" key={i}>{s}</div>)}{hasDraft&&project.metrics.compromises.length>0&&<label className="ack"><input type="checkbox" checked={compromise} onChange={e=>setCompromise(e.target.checked)}/> Approve with this distribution compromise</label>}
+     </div>
+    </>}
+    <div className="allocation-footer"><ShieldCheck size={15}/><span>Briefs contain task descriptions, exact excerpts and shared instructions.</span></div>
+   </section></div>}
+   {inspector&&req&&<div className="inspector-backdrop" onClick={()=>setInspector(false)}><aside className="inspector" onClick={e=>e.stopPropagation()}><div className="inspector-title"><div><span className="eyebrow">SOURCE-BOUND EDIT</span><h2>Review excerpt</h2></div><button className="icon-button" aria-label="Close editor" onClick={()=>setInspector(false)}><X size={20}/></button></div><Inspector key={req.id+'-'+project.current_revision} project={project} requirement={req} busy={busy} onSave={r=>action(async()=>{await save({...project.revision,requirements:project.revision.requirements.map(x=>x.id===r.id?r:x)});setInspector(false);})} onSplit={(ref_index,offset)=>action(async()=>{setProject(await api<Project>(`/projects/${project.id}/split`,{method:'POST',body:JSON.stringify({expected_revision:project.current_revision,requirement_id:req.id,ref_index,offset,confirm_independent:true})}));setInspector(false);})}/></aside></div>}
+  </>}
+ </div>;
 }
 
-function Workspace({ project, onChange }: { project: Project; onChange: (p: Project) => void }) {
-  const [selected, setSelected] = useState<string | null>(null);
-  const requirement = project.revision.requirements.find((r) => r.id === selected) ?? null;
-
-  return (
-    <main className="workspace">
-      <header>
-        <h1>{project.name}</h1>
-        <span className="revision">revision {project.current_revision}</span>
-      </header>
-
-      <section className="passages">
-        {project.source.passages.map((passage) => (
-          <p key={passage.id} className="passage">
-            {passage.text}
-          </p>
-        ))}
-      </section>
-
-      <aside className="tasks">
-        {project.revision.requirements.map((item) => (
-          <button
-            key={item.id}
-            className={item.id === selected ? 'task active' : 'task'}
-            onClick={() => setSelected(item.id)}
-          >
-            {item.title || item.id}
-          </button>
-        ))}
-        {requirement && (
-          <RequirementPanel project={project} requirement={requirement} onChange={onChange} />
-        )}
-      </aside>
-    </main>
-  );
+export function displayBox(boxes:number[][],page:{width:number;height:number;rotation:number}){
+ const b=[Math.min(...boxes.map(b=>b[0])),Math.min(...boxes.map(b=>b[1])),Math.max(...boxes.map(b=>b[2])),Math.max(...boxes.map(b=>b[3]))];
+ if(page.rotation===90)return [page.width-b[3],b[0],page.width-b[1],b[2]];
+ if(page.rotation===180)return [page.width-b[2],page.height-b[3],page.width-b[0],page.height-b[1]];
+ if(page.rotation===270)return [b[1],page.height-b[2],b[3],page.height-b[0]];
+ return b;
 }
 
-function RequirementPanel({ project, requirement, onChange }: {
-  project: Project;
-  requirement: Requirement;
-  onChange: (p: Project) => void;
-}) {
-  const [title, setTitle] = useState(requirement.title);
-
-  async function save() {
-    const revision = structuredClone(project.revision);
-    const target = revision.requirements.find((r) => r.id === requirement.id);
-    if (!target) return;
-    target.title = title;
-    const updated = await api<Project>(`/projects/${project.id}/revision`, {
-      method: 'PUT',
-      body: JSON.stringify({ expected_revision: project.current_revision, revision }),
-    });
-    onChange(updated);
-  }
-
-  return (
-    <div className="panel">
-      <label>
-        Title
-        <input value={title} onChange={(event) => setTitle(event.target.value)} />
-      </label>
-      <button onClick={save}>Save</button>
-    </div>
-  );
+export function RequirementCard({project,requirement:r,selected,checked,onCheck,onSelect,onEdit}:{project:Project;requirement:Requirement;selected:boolean;checked:boolean;onCheck:()=>void;onSelect:()=>void;onEdit:()=>void}){
+ const member=project.revision.members.find(m=>m.id===r.owner);const pages=[...new Set(r.refs.map(ref=>project.source.passages.find(p=>p.id===ref.passage_id)!.page))];
+ return <article id={'req-'+r.id} className={'requirement '+(selected?'selected':'')} style={{borderLeftColor:member?.color||'#A4AFAD'}} onClick={onSelect}>
+ <div className="card-top"><label onClick={e=>e.stopPropagation()}>{project.revision.format_version!==3&&<input type="checkbox" aria-label={'Select '+r.id+' for merge'} checked={checked} onChange={onCheck}/>}</label><span className="source-ref">P. {pages.join(', ')} <span>· {r.id}</span></span><span className="owner-badge" style={{color:member?.color}}>{member?<><span className="tiny-dot" style={{background:member.color}}/>{member.name}</>:r.category==='shared'?'Everyone · shared':r.category==='context'?'Supporting context':r.scope==='optional'&&r.selected===false?'Optional · not selected':'Unassigned'}</span></div>
+ {r.title&&<div className="package-summary"><h3>{r.title}</h3><details><summary>Generated brief & deliverables</summary><p>{r.description}</p>{!!r.deliverables?.length&&<ul>{r.deliverables.map((d,i)=><li key={i}>{d.text}</li>)}</ul>}<small>Generated description · verify against the source</small></details></div>}
+ <ScoreDetails r={r} project={project}/><details className="package-source" open={true} onClick={e=>e.stopPropagation()}><summary onClick={onSelect}>View source · {r.refs.length} excerpts</summary><div className="exact-quote" onClick={onSelect}>{[...r.refs].sort((a,b)=>(project.layout?.passage_order.indexOf(a.passage_id)??0)-(project.layout?.passage_order.indexOf(b.passage_id)??0)||a.start-b.start).map((ref,i)=><p key={i}>{quote(project.source.passages.find(p=>p.id===ref.passage_id)!,ref)}</p>)}</div></details>
+ <div className="card-bottom"><span>{(r.needs_review||r.estimate_stale||project.revision.planning_issues?.some(i=>!i.resolution&&i.severity!=='info'&&(!i.task_ids.length||i.task_ids.some(id=>r.tasks?.some(t=>t.id===id)))))?<><span className="amber-dot"/> Needs review</>:<><Check size={12}/> No open flags</>}{r.inseparable&&' · Inseparable'}{r.context_refs.length>0&&` · ${r.context_refs.length} context references`}</span><button onClick={e=>{e.stopPropagation();onEdit();}}>Review & edit <ArrowRight size={13}/></button></div></article>;
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+function Team({members,deadline,busy,onSave}:{members:Member[];deadline?:string|null;busy:boolean;onSave:(m:Member[],deadline:string|null)=>void}){
+ const [due,setDue]=useState(deadline||'');
+ const [draft,setDraft]=useState(members.map(m=>({...m}))),[advanced,setAdvanced]=useState(false);const total=draft.reduce((sum,m)=>sum+m.target,0);
+ function update(i:number,patch:Partial<Member>){setDraft(draft.map((m,j)=>i===j?{...m,...patch}:m));}
+ return <div className="form-panel"><h3>Your team</h3><p>Enter the member count and names. Equal workload shares are the default.</p><label>Number of members<select aria-label="Number of members" value={draft.length} onChange={e=>{const n=+e.target.value;setDraft(Array.from({length:n},(_,i)=>({...draft[i],id:draft[i]?.id||'member-'+crypto.randomUUID().slice(0,8),name:draft[i]?.name||`Member ${i+1}`,color:draft[i]?.color||COLORS[i],target:i===n-1?100-Math.round(10000/n)/100*(n-1):Math.round(10000/n)/100})));}}>{Array.from({length:8},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select></label><button className="text-button" onClick={()=>setAdvanced(!advanced)}>Advanced · custom shares {advanced?'−':'+'}</button>{draft.map((m,i)=><div className="member-row" key={m.id}><span className="avatar" style={{background:m.color}}>{i+1}</span><label>Member name<input aria-label={`Member ${i+1} name`} value={m.name} maxLength={80} onChange={e=>update(i,{name:e.target.value})}/></label><label className={"target-input "+(!advanced?"hidden":"")}>Target %<input type="number" aria-label={`Member ${i+1} target`} min={0} max={100} value={m.target} onChange={e=>update(i,{target:+e.target.value})}/></label><button className="icon-button" aria-label={`Remove ${m.name}`} disabled={draft.length===1} onClick={()=>setDraft(draft.filter((_,j)=>j!==i))}><X size={16}/></button></div>)}<div className="team-tools"><button disabled={draft.length>=8} onClick={()=>{const id='member-'+crypto.randomUUID().slice(0,8);setDraft([...draft,{id,name:`Member ${draft.length+1}`,target:0,color:COLORS.find(c=>!draft.some(m=>m.color===c))||COLORS[0]}]);}}><Plus size={15}/> Add member</button><button onClick={()=>setDraft(draft.map((m,i)=>({...m,target:i===draft.length-1?100-Math.round(100/draft.length)* (draft.length-1):Math.round(100/draft.length)})))}>Equal shares</button><span className={Math.abs(total-100)<.01?'total-ok':'total-error'}>{total.toFixed(1)} / 100%</span></div><label className="project-deadline-input">Project deadline <span className="small-note">(optional)</span><input type="date" aria-label="Project deadline" value={due} onChange={e=>setDue(e.target.value)}/></label><button className="primary" disabled={busy||Math.abs(total-100)>.01} onClick={()=>onSave(draft,due||null)}>Save team & shares <Check size={16}/></button><p className="small-note">Saving changes invalidates approval. Removed members' work becomes unassigned.</p></div>;
+}
+
+function Inspector({project,requirement,busy,onSave,onSplit}:{project:Project;requirement:Requirement;busy:boolean;onSave:(r:Requirement)=>void;onSplit:(i:number,n:number)=>void}){
+ const [r,setR]=useState({...requirement}),[refIndex,setRefIndex]=useState(0),[offset,setOffset]=useState(-1),[independent,setIndependent]=useState(false);
+ const ref=r.refs[refIndex],passage=project.source.passages.find(p=>p.id===ref.passage_id)!;
+ const contextIds=new Set(r.context_refs.map(ref=>ref.passage_id));
+ return <div className="editor-form"><div className="editor-quotes">{r.refs.map((ref,i)=><div key={i}><small>Source page {project.source.passages.find(p=>p.id===ref.passage_id)!.page}</small><blockquote>{quote(project.source.passages.find(p=>p.id===ref.passage_id)!,ref)}</blockquote></div>)}</div>
+ <label>Task title<input aria-label="Task title" value={r.title||''} maxLength={160} onChange={e=>setR({...r,title:e.target.value})}/></label>
+ <label>Description<textarea aria-label="Task description" value={r.description||''} maxLength={2500} onChange={e=>setR({...r,description:e.target.value})}/></label>
+ {project.revision.format_version!==3&&<fieldset className="deliverable-editor"><legend>Deliverables and source evidence</legend>{(r.deliverables||[]).map((d,i)=><div key={i}><label>Deliverable {i+1}<textarea value={d.text} maxLength={1500} onChange={e=>setR({...r,deliverables:r.deliverables!.map((x,j)=>j===i?{...x,text:e.target.value}:x)})}/></label><details><summary>Source evidence ({d.refs.length})</summary>{[...r.refs,...r.context_refs].map((ref,j)=><label key={j}><input type="checkbox" checked={d.refs.some(x=>JSON.stringify(x)===JSON.stringify(ref))} onChange={e=>setR({...r,deliverables:r.deliverables!.map((x,k)=>k===i?{...x,refs:e.target.checked?[...x.refs,ref]:x.refs.filter(y=>JSON.stringify(y)!==JSON.stringify(ref))}:x)})}/>{ref.passage_id}: {quote(project.source.passages.find(p=>p.id===ref.passage_id)!,ref)}</label>)}</details><button onClick={()=>setR({...r,deliverables:r.deliverables!.filter((_,j)=>i!==j)})}>Remove deliverable</button></div>)}<button onClick={()=>setR({...r,deliverables:[...(r.deliverables||[]),{text:'',refs:[...r.refs]}]})}>Add deliverable</button></fieldset>}
+ {project.revision.format_version!==3&&<label>Category<select value={r.category} onChange={e=>setR({...r,category:e.target.value as Requirement['category'],owner:e.target.value==='assignable'?r.owner:null})}><option value="assignable">Assignable requirement</option><option value="shared">Shared instructions (all members)</option><option value="context">Supporting context</option></select></label>}
+ {r.category==='assignable'&&<><label>Owner<select aria-label="Requirement owner" value={r.owner||''} onChange={e=>setR({...r,owner:e.target.value||null})}><option value="">Unassigned</option>{project.revision.members.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>{project.revision.format_version!==3&&<label>Relative effort<input type="number" min={.01} max={1000} step={.25} value={r.effort} onChange={e=>setR({...r,effort:+e.target.value})}/></label>}<p className="small-note">Difficulty and integration effort, independent of passage length.</p></>}
+ {project.revision.format_version===3&&r.tasks?.length&&<ScoreEditor r={r} onChange={setR}/>}
+ <label className="check-label"><input type="checkbox" checked={r.inseparable} onChange={e=>setR({...r,inseparable:e.target.checked})}/> Inseparable source requirement</label>
+ <label className="check-label"><input aria-label="Classification reviewed" type="checkbox" checked={!r.needs_review} onChange={e=>setR({...r,needs_review:!e.target.checked})}/> I reviewed the category, source boundaries, context and ownership</label>
+ <details><summary>Relevant source context ({r.context_refs.length})</summary><p className="small-note">Selected passages accompany this requirement in the brief.</p><div className="context-options">{project.source.passages.filter(p=>!r.refs.some(ref=>ref.passage_id===p.id)).map(p=><label key={p.id}><input type="checkbox" checked={contextIds.has(p.id)} onChange={e=>setR({...r,context_refs:e.target.checked?[...r.context_refs,{passage_id:p.id,start:0,end:Array.from(p.text).length}]:r.context_refs.filter(ref=>ref.passage_id!==p.id)})}/><span>P. {p.page} · {p.text}</span></label>)}</div></details>
+ <button className="primary full" disabled={busy} onClick={()=>onSave(r)}>Save excerpt <Check size={16}/></button>
+ {project.revision.format_version!==3&&<details className="split-section"><summary><Scissors size={15}/> Split at a source boundary</summary><p>Split only if both excerpts describe independent source requirements. Both will need review.</p><label>Source range<select value={refIndex} onChange={e=>{setRefIndex(+e.target.value);setOffset(-1);}}>{r.refs.map((ref,i)=><option key={i} value={i}>{ref.passage_id} [{ref.start}:{ref.end}]</option>)}</select></label><label>Boundary<select aria-label="Split boundary" value={offset} onChange={e=>setOffset(+e.target.value)}><option value={-1}>Choose a source boundary</option>{refIndex>0&&<option value={ref.start}>Before this source range</option>}{refIndex<r.refs.length-1&&<option value={ref.end}>After this source range</option>}{passage.words.filter(w=>w.start>ref.start&&w.start<ref.end).map(w=><option key={w.id} value={w.start}>Before “{w.text}” (offset {w.start})</option>)}</select></label><label className="check-label"><input type="checkbox" checked={independent} onChange={e=>setIndependent(e.target.checked)}/> These are independent requirements stated in the source</label><button className="secondary" disabled={busy||r.inseparable||!independent||offset<0} onClick={()=>onSplit(refIndex,offset)}>Split saved excerpt</button><p className="small-note">Save category or inseparability changes first.</p></details>}
+ </div>;
+}
+
+function Dependencies({project,busy,save}:{project:Project;busy:boolean;save:(d:Dependency[])=>void}){
+ const [source,setSource]=useState(''),[target,setTarget]=useState(''),[kind,setKind]=useState<'inferred'|'stated'>('inferred'),[explanation,setExplanation]=useState(''),[evidence,setEvidence]=useState(''),[artifact,setArtifact]=useState('');
+ const reqs=project.revision.requirements.filter(r=>r.category==='assignable');
+ const label=(id:string)=>{const r=reqs.find(r=>r.id===id);return `${id} · ${project.revision.members.find(m=>m.id===r?.owner)?.name||'Unassigned'}`;};
+ return <div className="form-panel dependency-panel"><h3>Keep handoffs intentional.</h3><p>{project.metrics.handoffs.length} cross-member dependencies. Includes {project.metrics.handoffs.filter(d=>d.blocking===false).length} potential reuse links; these do not block work. Stated links carry source evidence; inferred links remain visibly labeled.</p>{project.revision.dependencies.map((d,i)=><div className="dependency" key={i}><div><span className={'kind '+d.kind}>{d.kind}{d.blocking===false?' · optional reuse':''}</span><button aria-label="Remove dependency" onClick={()=>save(project.revision.dependencies.filter((_,j)=>i!==j))} disabled={busy}><X size={14}/></button></div><strong>{label(d.source)} <ArrowRight size={12}/> {label(d.target)}</strong><p>{d.explanation}</p>{d.artifact&&<p><strong>Handoff:</strong> {d.artifact}</p>}{d.refs.map((ref,i)=><blockquote key={i}>{quote(project.source.passages.find(p=>p.id===ref.passage_id)!,ref)}</blockquote>)}</div>)}
+ <details><summary>Add a dependency</summary><label>Prerequisite<select aria-label="Dependency prerequisite" value={source} onChange={e=>setSource(e.target.value)}><option value="">Choose requirement</option>{reqs.map(r=><option key={r.id} value={r.id}>{label(r.id)}</option>)}</select></label><label>Dependent requirement<select aria-label="Dependent requirement" value={target} onChange={e=>setTarget(e.target.value)}><option value="">Choose requirement</option>{reqs.map(r=><option key={r.id} value={r.id}>{label(r.id)}</option>)}</select></label><label>Evidence type<select value={kind} onChange={e=>setKind(e.target.value as typeof kind)}><option value="inferred">Inferred</option><option value="stated">Stated in source</option></select></label><label>Explanation<textarea value={explanation} onChange={e=>setExplanation(e.target.value)} maxLength={1500}/></label>{project.revision.format_version===3&&<label>Handoff artifact<input value={artifact} onChange={e=>setArtifact(e.target.value)}/></label>}{kind==='stated'&&<label>Source evidence<select value={evidence} onChange={e=>setEvidence(e.target.value)}><option value="">Choose source passage</option>{project.source.passages.map(p=><option key={p.id} value={p.id}>P. {p.page} · {p.text}</option>)}</select></label>}<button className="secondary" disabled={busy||!source||!target||source===target||!explanation||(project.revision.format_version===3&&!artifact)||(kind==='stated'&&!evidence)} onClick={()=>{const p=project.source.passages.find(p=>p.id===evidence);save([...project.revision.dependencies,{source,target,kind,explanation,artifact,refs:kind==='stated'&&p?[{passage_id:p.id,start:0,end:Array.from(p.text).length}]:[]}]);}}>Add dependency</button></details></div>;
+}
+
+function Router(){const [hash,setHash]=useState(location.hash);useEffect(()=>{const change=()=>setHash(location.hash);addEventListener('hashchange',change);return()=>removeEventListener('hashchange',change);},[]);return <>{hash.startsWith('#/share/')?<Shared key={hash.slice(8)} token={hash.slice(8)}/>:<App key={hash||"home"}/>}<footer className="source-code-footer"><a href="https://github.com/Amine-AITELAMIRI/project-organizer" target="_blank" rel="noopener noreferrer">Source code · AGPL-3.0</a></footer></>;}
+const root=document.getElementById('root');
+if(root)createRoot(root).render(<React.StrictMode><Router/></React.StrictMode>);
