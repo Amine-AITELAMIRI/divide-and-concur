@@ -1,0 +1,36 @@
+# Free compute; durable data lives in Supabase, never on Render's ephemeral disk.
+services:
+  - type: web
+    name: project-organizer
+    runtime: docker
+    plan: free
+    numInstances: 1
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: ORGANIZER_DATA_DIR
+        value: /data
+      - key: ORGANIZER_SECURE_COOKIES
+        value: "1"
+      - key: ORGANIZER_PROVIDER
+        value: openai
+      - key: ORGANIZER_MODEL
+        value: gpt-6-luna
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ORGANIZER_DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: ORGANIZER_PUBLIC_ORIGIN
+        sync: false
+      - key: ORGANIZER_CLEANUP_SECRET
+        sync: false
+      - key: ORGANIZER_AI_MONTHLY_BUDGET_USD
+        value: "5"
+      - key: ORGANIZER_MAX_CONCURRENT_JOBS
+        value: "1"
+      - key: ORGANIZER_GENERATIONS_PER_DAY
+        value: "20"

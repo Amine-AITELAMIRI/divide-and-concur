@@ -1,0 +1,15 @@
+**/.env*
+.data
+.secrets
+.vercel
+outputs
+output
+tmp
+.venv
+.git
+frontend/node_modules
+frontend/dist
+**/__pycache__
+.pytest_cache
+.playwright-cli
+frontend/test-results
