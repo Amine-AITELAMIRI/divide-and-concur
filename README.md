@@ -1,52 +1,61 @@
-# Project Organizer
+# Divide & Concur
 
-Upload an assignment PDF, and get a split you can hand to a team. Every task points
-at the exact passage it came from.
+Turn an assignment PDF or image into a balanced team split, with every task linked to the original document.
 
-The AI proposes work packages; a small local allocator decides who does what. Then you
-publish a read-only link the team can actually use.
+**[Try the hosted app](https://organizer.amineaitelamiri.dev)** · Free public pilot; no account required. The backend may take a moment to wake after inactivity.
 
-## What works
+Upload → name your team → review the split → approve and share. Move tasks between members by dragging them. Team members open a read-only link, select their name and see their tasks beside the highlighted original.
 
-- Upload a PDF (up to 30 MB, 100 pages).
-- Every line of text becomes a source passage with its own coordinates.
-- Generate a plan: work packages, source-backed acceptance criteria, and five-part
-  effort scores per task.
-- Local validation before you see it: full source coverage, resolved references,
-  no dependency cycles, effort totals that add up.
-- Assign by fixed scores, minimising handoffs and staying inside a 5-point tolerance.
-- Review the split on a board, move tasks between members, approve.
-- Publish a snapshot: a read-only link, one brief per member, and a highlighted PDF.
+## Features
 
-## The bit I actually care about
+- Source-linked tasks in assignment order, preserving the original numbering and wording.
+- Shared instructions shown first, without adding to anyone's workload.
+- Equal or custom effort shares, dependencies, and an optional project deadline.
+- PDF, image, OCR, table and formula support, with original-region excerpts where needed.
+- Continuous PDF scrolling, accurate highlights, individual briefs and ZIP export.
+- No accounts: separate private management and public read-only links.
+- Revision-specific approval and immutable published snapshots.
+- Projects expire after 30 days. Organizers can delete sooner or explicitly renew.
 
-The model is not allowed to decide who does what. It scores the work before it knows
-the team, and the allocator assigns those fixed scores. That way a proposal cannot be
-quietly shaped to hit a nice-looking percentage split.
-
-Publishing is a copy, not a pointer. Editing the project afterwards cannot change what
-a link someone already has shows.
+AI proposals are estimates: review the tasks against the original before publishing. Uploaded content is sent to the configured AI provider during generation. Do not upload documents you are not permitted to share with that service.
 
 ## Run locally
 
+Requires Python 3.12, uv, Node.js 22+, and Tesseract for scanned documents.
+
 ```sh
-cp .env.example .env.local   # add your API key
-uv run python -m scripts.serve
+cp .env.example .env.local
+# Add a backend API key to .env.local.
+./launch.sh
 ```
 
-Open http://127.0.0.1:8765.
+Open http://127.0.0.1:8765. Local projects stay in `.data/`, which is excluded from Git. The launch command builds the React frontend and runs one loopback server. A project management link grants edit/delete access; keep it private.
 
-## Notes
+## Stack
 
-- A revision is immutable once saved: editing creates the next numbered revision, and
-  any edit clears the approval.
-- Highlighting uses the character ranges extracted from the PDF, not a text search, so
-  repeated sentences still highlight in the right place.
-- Local data lives in `.data/`.
+React/TypeScript/Vite, FastAPI/Pydantic, PyMuPDF, OpenAI Responses API or Gemini. Local storage uses SQLite and files. Hosted mode uses a private PostgreSQL schema and private Supabase Storage, with the backend enforcing capability access.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the Vercel + Render + Supabase + Cloudflare setup and its free-tier limitations.
 
 ## Tests
 
 ```sh
 uv run pytest -q
-cd frontend && npm ci && npm test
+cd frontend
+npm ci
+npm test
+npm run build
+npm run test:e2e
 ```
+
+Browser tests inject a fixture provider and use synthetic documents. They do not make paid API calls. The opt-in cloud integration test requires a separate configured cloud project and `ORGANIZER_CLOUD_TEST=1`; it checks cloud persistence, publication, restart recovery, exports, concurrency and expiry. Live AI quality must be assessed separately.
+
+## Privacy and retention
+
+Only the backend receives provider and storage secrets. Public links expose the approved assignment and member split to anyone who has the link; they are not indexed by a project directory. Private links are bearer credentials, not account authentication.
+
+Expired links stop working immediately. Hosted cleanup runs hourly as well as on access/startup; physical deletion can be delayed by service outages. Downloaded copies, provider retention and infrastructure backups are outside the app's deletion scope.
+
+## License
+
+AGPL-3.0-only. See [LICENSE](LICENSE). This project uses PyMuPDF, which is available under the AGPL or a separate commercial license. Font licenses are included with the font assets.

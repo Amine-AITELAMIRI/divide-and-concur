@@ -6,5 +6,25 @@ __pycache__/
 .pytest_cache/
 node_modules/
 frontend/dist/
+output/
+test-results/
+playwright-report/
 .DS_Store
 *.tsbuildinfo
+.data-e2e/
+.secrets/
+.vercel/
+outputs/
+tmp/
+.playwright-cli/
+supabase/.temp/
+# Private historical audits; synthetic regression tests remain in tests/.
+QA.md
+scripts/audit_final_luna.py
+scripts/compare_gemini_live.py
+scripts/compare_gemini_requests.py
+scripts/compare_scoring_trial.py
+scripts/diagnose_gemini.py
+scripts/refine_assignment_compute.py
+scripts/repair_current_assignment.py
+scripts/review_luna_assignment.py
