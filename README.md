@@ -6,6 +6,16 @@ sentence it came from.
 **[Try it](https://organizer.amineaitelamiri.dev)** — free pilot, no account. The
 backend sleeps when idle, so the first load can take a few seconds.
 
+## Demo
+
+[![Watch the Divide & Concur demo](docs/demo/preview.gif)](https://amineaitelamiri.dev/projects/divide-and-concur/#project-film)
+
+[Watch the 30-second walkthrough](https://amineaitelamiri.dev/projects/divide-and-concur/#project-film) · [Download the MP4](docs/demo/divide-and-concur.mp4) · [Sample assignment](docs/demo/statistics-lab.pdf)
+
+Upload a brief, set the team, adjust task owners, check the highlighted source and open a member's read-only brief. This example uses a synthetic assignment and fictional names; processing and idle time are shortened. Effort percentages are estimates.
+
+The [editable video source and credits](docs/demo/README.md) are included.
+
 ## Why I built it
 
 Group projects always start the same way: someone reads the PDF out loud, everyone
