@@ -10,7 +10,7 @@ backend sleeps when idle, so the first load can take a few seconds.
 
 [![Watch the Divide & Concur demo](docs/demo/preview.gif)](https://amineaitelamiri.dev/projects/divide-and-concur/#project-film)
 
-[Watch the 38-second walkthrough](https://amineaitelamiri.dev/projects/divide-and-concur/#project-film) · [Sample assignment](docs/demo/statistics-lab.pdf)
+[Watch the 46-second walkthrough](https://amineaitelamiri.dev/projects/divide-and-concur/#project-film) · [Sample assignment](docs/demo/statistics-lab.pdf)
 
 Drop in a PDF, set up the team, and move a task between teammates. Preview a member's read-only brief beside the full highlighted assignment, then copy the team link. The walkthrough uses a synthetic assignment and fictional names. It shortens processing and waiting time. Effort percentages are estimates.
 

@@ -28,3 +28,7 @@ scripts/diagnose_gemini.py
 scripts/refine_assignment_compute.py
 scripts/repair_current_assignment.py
 scripts/review_luna_assignment.py
+
+# Generated demo preview caches
+docs/demo/source/.thumbnails/
+docs/demo/source/.waveform-cache/
