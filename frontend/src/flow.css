@@ -53,4 +53,10 @@ body:has(.flow-app){background:#f4f1eb}
 .flow-type-context:focus{outline:2px solid var(--green);outline-offset:2px}
 .flow-type-context::placeholder{color:var(--muted)}
 
-.flow-sample{border-top:1px solid var(--line,#dbe3df);padding-top:16px}.flow-sample button{display:inline-flex;align-items:center;gap:8px;padding:0;color:var(--accent,#246c59)}.flow-sample p{font-size:13px;line-height:1.5;color:var(--muted);margin:5px 0 0}
+.flow-sample{border-top:1px solid var(--line,#dbe3df);padding-top:20px}
+.flow-sample button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:14px 18px;border:1px solid #bdd3c8;border-radius:10px;background:#e1ede7;color:#1e5847;font-size:16px;font-weight:600;transition:background 160ms ease,border-color 160ms ease}
+.flow-sample button:hover:not(:disabled){background:#d3e5db;border-color:#81aa96}
+.flow-sample button:focus-visible{outline:3px solid #246c59;outline-offset:3px}
+.flow-sample button:disabled{opacity:.55;cursor:wait}
+.flow-sample p{font-size:13px;line-height:1.5;color:var(--muted);margin:10px 0 0;text-align:center}
+@media(prefers-reduced-motion:reduce){.flow-sample button{transition:none}}
