@@ -52,3 +52,5 @@ body:has(.flow-app){background:#f4f1eb}
 .flow-type-context{grid-column:1/-1;width:100%;box-sizing:border-box;min-height:84px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:8px;background:white;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);resize:vertical}
 .flow-type-context:focus{outline:2px solid var(--green);outline-offset:2px}
 .flow-type-context::placeholder{color:var(--muted)}
+
+.flow-sample{border-top:1px solid var(--line,#dbe3df);padding-top:16px}.flow-sample button{display:inline-flex;align-items:center;gap:8px;padding:0;color:var(--accent,#246c59)}.flow-sample p{font-size:13px;line-height:1.5;color:var(--muted);margin:5px 0 0}
