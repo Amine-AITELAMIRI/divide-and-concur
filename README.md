@@ -2,7 +2,7 @@
 
 Turn a shared brief into a balanced team split, with tasks linked to the original document.
 
-[Try the live app](https://organizer.amineaitelamiri.dev) ·
+[Try the live app](https://divide-concur.amineaitelamiri.dev) ·
 [Watch the demo](https://amineaitelamiri.dev/projects/divide-and-concur/#project-film)
 
 Upload a PDF or image, choose the project type, and enter your teammates and target
