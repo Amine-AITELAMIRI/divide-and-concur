@@ -758,6 +758,10 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
             return await asyncio.to_thread(provider.parse, schema, instruction, data)
 
         async def parse(schema, instruction, data):
+            from .project_types import generation_context
+            context, guidance = generation_context(base.project_type, base.project_description)
+            instruction = instruction + "\n" + guidance
+            data = {**data, "project_context": context}
             # Budget is reserved before the call and settled from the usage
             # the provider reports, whatever happens in between.
             if provider_factory is None:

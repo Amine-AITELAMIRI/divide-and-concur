@@ -235,6 +235,7 @@ def install_sharing(app, store):
             'name': data['name'],
             'expires_at': store.get(publication_row['project'])['expires_at'],
             'project_deadline': rev.project_deadline,
+            'project_type': rev.project_type,
             'source': src.model_dump(),
             'layout': source_layout(src),
             'note': publication_row['note'],

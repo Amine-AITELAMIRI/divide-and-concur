@@ -1,4 +1,5 @@
 from typing import Literal
+from .project_types import ProjectType
 from pydantic import BaseModel, ConfigDict, Field, model_validator, field_validator
 
 COLORS = ["#6254CC", "#256B57", "#80591E", "#9262AB", "#B34764", "#6E7C30", "#087F9C", "#7B6558"]
@@ -193,6 +194,14 @@ class Dependency(Record):
     artifact: str = Field(default="", max_length=1000)
 
 class Revision(Record):
+    project_type: ProjectType | None = None
+    project_description: str = Field(default="", max_length=1000)
+
+    @field_validator("project_description")
+    @classmethod
+    def trim_project_description(cls, value):
+        return value.strip()
+
     project_deadline: str | None = None
 
     @field_validator('project_deadline')

@@ -365,6 +365,8 @@ def normalize_edit(old, new):
     (effort, deliverables) get recomputed, and where editing something real
     invalidates the review and allocation the organizer already did.
     """
+    if (old.project_type != new.project_type or old.project_description != new.project_description) and old.format_version in (2, 3):
+        raise ValueError("The project type and description are fixed for this generated split. Upload a new project to change it.")
     if new.format_version != 3:
         return new
     if old.format_version != 3:

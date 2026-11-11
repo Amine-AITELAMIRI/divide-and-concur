@@ -5,6 +5,7 @@ import {organizerLogin} from './auth';
 test('fresh image upload, automatic proposal, deadline, publication, export and reassignment',async({page,browser})=>{
  await organizerLogin(page);await page.goto('/');
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.png'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await page.getByLabel('Member 1 name').fill('Amine');await page.getByLabel('Member 2 name').fill('Maya');
  await page.getByRole('button',{name:'+ Add a deadline',exact:true}).click();await page.getByLabel('Project deadline').fill('2026-11-20');
  
@@ -34,11 +35,11 @@ test('fresh image upload, automatic proposal, deadline, publication, export and 
  expect((await (await page.request.get(base)).json()).revision).toEqual(generated.revision);
  // A deliberate organizer edit creates a new draft and leaves the shared version intact.
  await page.getByRole('button',{name:'Back to tasks'}).click();await page.locator('.board-task').first().getByRole('button').click();await page.getByRole('combobox',{name:/Move .* to/}).selectOption(generated.revision.members[1].id);
- await expect.poll(async()=>(await (await page.request.get(base)).json()).current_revision).toBe(4);await page.reload();
+ await expect.poll(async()=>(await (await page.request.get(base)).json()).current_revision).toBe(5);await page.reload();
  const edited=await (await page.request.get(base)).json();expect(edited.approved_revision).toBeNull();
  expect(edited.revision.requirements).not.toEqual(generated.revision.requirements);
  await member.reload();const token=new URL(share).hash.split('/').at(-1);
- expect((await (await guest.request.get('/api/shared/'+token)).json()).revision_number).toBe(3);
+ expect((await (await guest.request.get('/api/shared/'+token)).json()).revision_number).toBe(generated.current_revision);
  await openAllocationEditor(page);await page.getByRole('button',{name:'Team & shares',exact:true}).click();
  await page.getByLabel('Project deadline').fill('2026-12-01');await page.getByRole('button',{name:'Save team & shares'}).click();
  await page.reload();expect((await (await page.request.get(base)).json()).revision.project_deadline).toBe('2026-12-01');

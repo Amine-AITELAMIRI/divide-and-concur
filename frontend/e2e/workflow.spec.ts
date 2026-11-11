@@ -8,11 +8,8 @@ import fs from 'node:fs';
 test('upload, configure, mock allocation, review, approve, export, reopen and invalidate',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{name:/Less organizing/})).toBeVisible();
- await page.getByText('Settings',{exact:true}).click();await page.getByText('AI settings',{exact:true}).click();
- await page.getByRole('combobox',{name:'AI provider',exact:true}).selectOption('gemini');
- await expect(page.getByText('gemini-3.8-flash',{exact:true})).toBeVisible();
- await page.getByText('Settings',{exact:true}).click();
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await expect(page.getByText('Your project ···',{exact:true})).toHaveCount(0);
  await expect(page.getByText('Private link saved in this browser ↗',{exact:true})).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Confirm split →'})).toHaveCount(0);
@@ -23,11 +20,11 @@ test('upload, configure, mock allocation, review, approve, export, reopen and in
  await page.getByLabel('Member 2 target').fill('40');
  const generationRequest=page.waitForRequest(r=>r.url().endsWith('/analysis')&&r.method()==='POST');
  await page.getByRole('button',{name:'Make our split →'}).click();
- expect((await generationRequest).postDataJSON().provider).toBe('gemini');
+ expect((await generationRequest).postDataJSON().provider).toBe('openai');
  await expect(page.getByRole('button',{name:'Confirm split →'})).toBeVisible();
  const generated=await (await page.request.get('/api/projects/'+new URL(page.url()).hash.split('/')[2])).json();
- expect(generated.current_revision).toBe(3);
- expect(JSON.parse(generated.jobs[0].details).provider.id).toBe('gemini');
+ expect(generated.current_revision).toBe(4);
+ expect(JSON.parse(generated.jobs[0].details).provider.id).toBe('openai');
  await openAllocationEditor(page);
  await expect(page.getByText('Work plan & estimates',{exact:true})).toBeVisible();
  await page.getByText('Allocation rationale & compromises').click();
@@ -40,7 +37,7 @@ test('upload, configure, mock allocation, review, approve, export, reopen and in
  await expect(page.getByText('Generation & optional AI check',{exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:/Extraction (review|details)/}).click();
  await page.getByLabel('I reviewed the original and extraction warnings').check();
- await expect(page.getByLabel('Current revision').first()).toHaveText('r4');
+ await expect(page.getByLabel('Current revision').first()).toHaveText('r5');
  const first=page.locator('.requirement').filter({hasText:'1. Design the data collection'});
  await first.getByRole('button',{name:'Review & edit'}).click();
  await expect(page.getByRole('heading',{name:'Review excerpt'})).toBeVisible();
@@ -48,7 +45,7 @@ test('upload, configure, mock allocation, review, approve, export, reopen and in
  await page.getByLabel('Task description').fill('Define the protocol and inclusion criteria required by the assignment.');
  await page.getByLabel('Requirement owner').selectOption({label:'Amine'});
  await page.getByRole('button',{name:'Save excerpt'}).click();
- await expect(page.getByLabel('Current revision').first()).toHaveText('r5');
+ await expect(page.getByLabel('Current revision').first()).toHaveText('r6');
 
  // Semantic edits must be reviewed before approval; preview must not save.
  await page.getByText('Work plan & estimates',{exact:true}).click();
@@ -86,6 +83,7 @@ test('upload, configure, mock allocation, review, approve, export, reopen and in
 test('generated source review links both panes and unassigned work blocks approval',async({page})=>{
  await page.goto('/');
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await page.getByRole('button',{name:'Make our split →'}).click();
  await openAllocationEditor(page);
  const card=page.locator('.requirement').filter({hasText:'2. Implement and test'});
@@ -107,6 +105,7 @@ test('generated source review links both panes and unassigned work blocks approv
 test('member task viewport survives long estimates at desktop and narrow sizes',async({page})=>{
  await page.goto('/');
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await page.getByRole('button',{name:'Make our split →'}).click();
  await expect(page.getByRole('button',{name:'Confirm split →'})).toBeVisible();
  const id=new URL(page.url()).hash.split('/')[2];

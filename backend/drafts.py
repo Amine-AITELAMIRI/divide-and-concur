@@ -104,7 +104,7 @@ def resolve(draft, source, base):
             refs=own,context_refs=context,category=p.category,owner=p.owner,effort=p.effort,
             needs_review=p.needs_review or any(passages[ref.passage_id].unreliable for ref in own),inseparable=p.inseparable))
     deps=[Dependency(source=d.source,target=d.target,kind=d.kind,explanation=d.explanation,refs=refs(d.passage_ids)) for d in draft.dependencies]
-    rev=Revision(format_version=2,members=base.members,project_deadline=base.project_deadline,requirements=requirements,dependencies=deps,
+    rev=Revision(format_version=2,members=base.members,project_deadline=base.project_deadline,project_type=base.project_type,project_description=base.project_description,requirements=requirements,dependencies=deps,
                  notes=draft.notes,extraction_acknowledged=base.extraction_acknowledged)
     errors+=validate(rev,source,final=True,require_review=False)+distribution_errors(rev)
     return rev,list(dict.fromkeys(errors))

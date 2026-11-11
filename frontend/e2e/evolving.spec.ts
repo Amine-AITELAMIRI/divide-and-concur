@@ -5,6 +5,7 @@ test('B: fresh upload → team → automatic split → approve and share → rea
  await page.goto('/');await expect(page.getByRole('heading',{name:/Less organizing/})).toBeVisible();
  await page.screenshot({path:path.resolve('../output/qa/flow-b-home.png'),fullPage:true,animations:'disabled'});
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await expect(page.getByRole('heading',{name:/Bring your/})).toBeVisible();
  await expect(page.locator('.flow-stage')).toHaveCSS('animation-name','flow-enter');await expect(page.locator('.flow-stage')).toHaveCSS('animation-duration','0.28s');
  await expect(page.getByRole('button',{name:'Generate proposal'})).toHaveCount(0);
@@ -98,6 +99,7 @@ for(const extension of ['pdf','png']){
   if(extension==='pdf')await page.screenshot({path:path.resolve('../output/qa/flow-b-drag-upload.png'),animations:'disabled'});
   let uploads=0;page.on('request',request=>{if(request.method()==='POST'&&new URL(request.url()).pathname==='/api/projects')uploads++;});
   await heading.dispatchEvent('drop',{dataTransfer:transfer});
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Bring your/})).toBeVisible();
   await expect(page.getByLabel('Member 1 name')).toBeVisible();
   expect(uploads).toBe(1);
@@ -108,6 +110,7 @@ for(const extension of ['pdf','png']){
 test('three member trays reveal together and remain usable on a phone',async({page})=>{
  await page.goto('/');
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await page.getByLabel('Number of members').selectOption('3');
  for(const [i,name] of ['Amine','Fouad','Maya'].entries())await page.getByLabel(`Member ${i+1} name`).fill(name);
  await page.getByRole('button',{name:'Make our split →'}).click();

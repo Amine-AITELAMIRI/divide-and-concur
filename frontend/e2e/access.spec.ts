@@ -6,6 +6,7 @@ test('no accounts: private capability, public read-only publication, renewal and
  await page.goto('/');await expect(page.getByRole('heading',{name:/Less organizing/})).toBeVisible();
  await expect(page.getByLabel('Password',{exact:true})).toHaveCount(0);
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await page.getByLabel('Member 1 name').fill('Amine');await page.getByLabel('Member 2 name').fill('Maya');
  
  await page.getByRole('button',{name:'Make our split →'}).click();await expect(page.getByRole('button',{name:'Confirm split →'})).toBeVisible();
@@ -38,6 +39,7 @@ test('no accounts: private capability, public read-only publication, renewal and
 
 test('expiry invalidates both links and removes stored project data',async({page,browser})=>{
  await page.goto('/');await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await page.getByRole('button',{name:'Make our split →'}).click();
  await expect(page.getByRole('button',{name:'Confirm split →'})).toBeVisible();await page.getByRole('button',{name:'Confirm split →'}).click();
  

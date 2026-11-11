@@ -1,6 +1,6 @@
 # Divide & Concur
 
-Turn an assignment PDF into a team split where every task points at the exact
+Turn a shared brief into a team split where every task points at the exact
 sentence it came from.
 
 **[Try it](https://organizer.amineaitelamiri.dev)** — free pilot, no account. The
@@ -25,9 +25,11 @@ work gets divided, so "I didn't know I had to do that" stops being a valid excus
 
 ## How it works
 
-1. Upload a PDF or a photo of the assignment. Text, positions and images are
-   extracted, with OCR for scans.
-2. Set the team and the effort shares.
+1. Upload a PDF or an image. Text, positions and images are extracted, with OCR for scans.
+2. Choose Academic assignment, Research & analysis, or Other shared project, then
+   set the team and effort shares. The category guides generation and review; it
+   never adds requirements that are absent from the document. Other shared project
+   includes an optional short description, passed to the AI as background context.
 3. The model reads the source and proposes work packages, each with source-backed
    acceptance criteria and a score. It never assigns people.
 4. Code validates the proposal before you see it: every character of the source
@@ -45,6 +47,7 @@ nice-looking split.
 
 ## Features
 
+- Three project types, selected after upload. Existing generated projects keep their interpretation.
 - Source-linked tasks in assignment order, keeping the original numbering and wording.
 - Shared instructions shown first, with no workload attached.
 - Equal or custom effort shares, dependencies, and an optional project deadline.
@@ -96,7 +99,14 @@ npm run test:e2e
 
 The browser tests inject a fake provider and use synthetic PDFs, so they never make
 a paid API call. The cloud integration test is opt-in (`ORGANIZER_CLOUD_TEST=1`)
-and needs a real configured project. Everything else runs offline.
+and needs a real configured project.
+
+For an opt-in paid check against your configured AI provider, run
+`ORGANIZER_LIVE_CATEGORIES=1 uv run python -m scripts.check_categories_live`.
+It uploads three small synthetic documents, one per category, and checks generation,
+approval, public sharing and ZIP exports without changing the generated tasks.
+Results are saved under the git-ignored `output/category-live/`. This is a smoke
+test, not a claim that every document will produce an ideal split.
 
 ## Privacy
 

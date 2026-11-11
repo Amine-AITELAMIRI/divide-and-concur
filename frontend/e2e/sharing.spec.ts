@@ -7,6 +7,7 @@ test('organizer publishes immutable read-only member briefs and working highligh
  await organizerLogin(page);
  await page.goto('/');
  await page.getByLabel('Upload assignment PDF').setInputFiles(path.resolve('../output/fixtures/research-assignment.pdf'));
+ await page.getByRole('button',{name:'Continue →',exact:true}).click();
  await page.getByLabel('Member 1 name').fill('Amine');await page.getByLabel('Member 2 name').fill('Maya');
  
  await page.getByRole('button',{name:'Make our split →'}).click();
