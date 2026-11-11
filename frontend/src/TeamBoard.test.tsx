@@ -1,5 +1,5 @@
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
-import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
+import {act,cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
 import {TeamBoard,taskHeadline} from './TeamBoard';
 import type {Project,Requirement} from './types';
 const task=(id:string,owner:string|null,page:number):Requirement=>({id,title:id==='a'?'4a. AdaBoost':'4b. Sample weights',owner,owner_locked:false,category:'assignable',refs:[{passage_id:'p'+page,start:0,end:19}],context_refs:[],effort:1,rationale:'',inseparable:false,needs_review:false});
@@ -30,6 +30,22 @@ describe('B member board',()=>{
   fireEvent.click(screen.getByRole('button',{name:'Options for 4a. AdaBoost'}));fireEvent.click(screen.getByRole('button',{name:'Unassign task'}));
   expect(await screen.findByRole('alert')).toHaveTextContent('Revision changed');expect(screen.queryByRole('button',{name:'Undo'})).toBeNull();
   expect(within(screen.getByRole('region',{name:'Amine’s tasks'})).getAllByRole('article')).toHaveLength(2);
+ });
+ it('moves immediately during a slow save, updates shares, and rolls back on failure',async()=>{
+  let reject!:(error:Error)=>void;
+  const onMove=vi.fn(()=>new Promise<number>((_,r)=>{reject=r;}));
+  render(<TeamBoard {...props} onMove={onMove}/>);
+  fireEvent.click(screen.getByRole('button',{name:'Options for 4a. AdaBoost'}));
+  fireEvent.change(screen.getByLabelText('Move 4a. AdaBoost to'),{target:{value:'m2'}});
+  expect(within(screen.getByRole('region',{name:'Maya’s tasks'})).getByRole('article')).toHaveTextContent('AdaBoost');
+  expect(within(screen.getByRole('region',{name:'Maya’s tasks'})).getByText('About 50% of the work')).toBeVisible();
+  expect(screen.getByRole('status')).toHaveTextContent('Saving move');
+  expect(screen.getByRole('button',{name:'Saving…'})).toBeDisabled();
+  expect(screen.queryByRole('button',{name:'Undo'})).toBeNull();
+  await act(async()=>reject(new Error('Save failed')));
+  expect(within(screen.getByRole('region',{name:'Amine’s tasks'})).getAllByRole('article')).toHaveLength(2);
+  expect(within(screen.getByRole('region',{name:'Maya’s tasks'})).queryByRole('article')).toBeNull();
+  expect(screen.getByRole('alert')).toHaveTextContent('Save failed');
  });
  it('keeps unassigned work visible and blocks sharing',()=>{
   render(<TeamBoard {...props} project={{...project,revision:{...project.revision,requirements:[task('a',null,1),task('b','m1',2)]}}}/>);

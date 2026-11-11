@@ -22,7 +22,9 @@ export function taskHeadline(task:Requirement,project:Pick<Project,'source'|'lay
 }
 
 export function TeamBoard({project,busy,onMove,onConfirm,onReview,confirmationNote,acknowledged}:Props){
- const requirements=useMemo(()=>withHighlightRefs(project.revision),[project.revision]);
+ const [optimistic,setOptimistic]=useState<{id:string;owner:string|null;base:number}|null>(null);
+ const requirements=useMemo(()=>withHighlightRefs(project.revision).map(r=>optimistic&&project.current_revision===optimistic.base&&r.id===optimistic.id?{...r,owner:optimistic.owner}:r),[project.revision,project.current_revision,optimistic]);
+ useEffect(()=>{if(optimistic&&project.current_revision!==optimistic.base)setOptimistic(null);},[project.current_revision,optimistic]);
  const tasks=useMemo(()=>requirements.filter(r=>r.category==='assignable'&&r.selected!==false).sort(taskSourceComparator(project.source,project.layout?.passage_order)),[requirements,project.source,project.layout]);
  const members=project.revision.members;
  const unassigned=tasks.filter(t=>!members.some(m=>m.id===t.owner));
@@ -36,11 +38,11 @@ export function TeamBoard({project,busy,onMove,onConfirm,onReview,confirmationNo
  useEffect(()=>{if(detail){window.scrollTo({top:0,behavior:'instant'});heading.current?.focus({preventScroll:true});}},[detail]);
  async function move(task:Requirement,owner:string|null,restore?:Undo){
   if(operation.current||saving||(!restore&&task.owner===owner))return;
-  operation.current=true;setPending(true);setError('');setMenu(null);setDrag(null);setOver(null);
+  operation.current=true;setPending(true);setOptimistic({id:task.id,owner,base:project.current_revision});setReveal(false);setError('');setMenu(null);setDrag(null);setOver(null);
   try{const revision=await onMove(task.id,owner,restore?restore.locked:!!owner);
    const name=members.find(m=>m.id===owner)?.name;
    setUndo(restore?null:{id:task.id,owner:task.owner,locked:!!task.owner_locked,revision,message:name?`${task.title||'Task'} moved to ${name}`:`${task.title||'Task'} is now unassigned`});
-  }catch(e){setError((e as Error).message||'The move could not be saved. Try again.');}
+  }catch(e){setOptimistic(null);setError((e as Error).message||'The move could not be saved. Try again.');}
   finally{operation.current=false;setPending(false);}
  }
  function showDetail(id:string){returnTo.current=id;setMenu(null);setDetail(id);}
@@ -66,6 +68,7 @@ export function TeamBoard({project,busy,onMove,onConfirm,onReview,confirmationNo
  }
  return <main className="team-board" data-reveal={reveal&&!detail} aria-busy={saving}>
   {error&&<p className="board-error" role="alert">{error}</p>}
+  {pending&&<span className="sr-only" role="status">Saving move…</span>}
   {detail?<>
    <div className="board-detail-nav"><button onClick={back}><ArrowLeft size={16}/> Back to the split</button><div><button className="board-advanced" onClick={onReview}>Edit allocation</button><span>{detail==='shared'?'Everyone':selectedMember?.name||'Unassigned'}</span></div></div>
    <h1 className="sr-only" ref={heading} tabIndex={-1}>{detail==='shared'?'Shared instructions':selected?.title||'Task instructions'}</h1>
@@ -73,7 +76,7 @@ export function TeamBoard({project,busy,onMove,onConfirm,onReview,confirmationNo
   </>:<>
    <header className="board-intro"><p>{project.name}</p><h1>Your team. Your split.</h1><div><p className="board-desktop-hint">Drag a task to another person. Open ••• for instructions.</p><p className="board-touch-hint">Open ••• to view instructions or move a task.</p><DeadlineBadge value={project.revision.project_deadline}/></div></header>
    <div className="member-board" style={{'--member-count':Math.min(members.length,4)} as CSSProperties} aria-label="Team allocation">
-    {members.map((member,i)=>{const owned=tasks.filter(t=>t.owner===member.id),work=project.metrics.workloads.find(w=>w.member_id===member.id);return <section key={member.id} data-member-id={member.id} aria-label={`${member.name}’s tasks`} className={`board-member ${i<(members.length-1)/2?'reveal-left':i>(members.length-1)/2?'reveal-right':'reveal-center'}${over===member.id?' is-drop-target':''}`} style={{'--member-surface':surfaces[i%surfaces.length]} as CSSProperties}
+    {members.map((member,i)=>{const owned=tasks.filter(t=>t.owner===member.id),work=optimistic?{estimated:100*owned.reduce((n,t)=>n+t.effort,0)/(tasks.reduce((n,t)=>n+t.effort,0)||1)}:project.metrics.workloads.find(w=>w.member_id===member.id);return <section key={member.id} data-member-id={member.id} aria-label={`${member.name}’s tasks`} className={`board-member ${i<(members.length-1)/2?'reveal-left':i>(members.length-1)/2?'reveal-right':'reveal-center'}${over===member.id?' is-drop-target':''}`} style={{'--member-surface':surfaces[i%surfaces.length]} as CSSProperties}
      onDragOver={e=>{if(!saving&&drag&&member.target>0){e.preventDefault();e.dataTransfer.dropEffect='move';setOver(member.id);}}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setOver(null);}}
      onDrop={e=>{e.preventDefault();const id=e.dataTransfer.getData('application/x-organizer-task');const task=tasks.find(t=>t.id===id);if(task&&id===drag&&member.target>0)void move(task,member.id);setDrag(null);setOver(null);}}>
      <header><div><h2><i aria-hidden="true" style={{background:member.color}}/>{member.name}</h2><span>{owned.length} {owned.length===1?'task':'tasks'}</span></div><p title={`Requested share: ${member.target}%`}>{work?`About ${Math.round(work.estimated)}% of the work`:`${member.target}% target`}</p></header>

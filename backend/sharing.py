@@ -14,13 +14,13 @@ import json
 import secrets
 import uuid
 
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 from fastapi.responses import Response, FileResponse
 from pydantic import BaseModel, Field
 
 from .store import now, Conflict
 from .models import Source, Revision
-from .pdf import preview, member_pdf, assigned_ranges
+from .pdf import member_pdf, assigned_ranges
 
 
 class Publish(BaseModel):
@@ -261,13 +261,12 @@ def install_sharing(app, store):
             filename='original-assignment.pdf')
 
     @app.get('/api/shared/{token}/snapshots/{sid}/pages/{page}.png')
-    async def page_image(token: str, sid: str, page: int):
+    def page_image(token: str, sid: str, page: int, request: Request):
         publication_row, data, _ = snapshot(token, sid)
         if not 1 <= page <= len(data['source']['pages']):
             raise HTTPException(404, 'Page not found.')
-        png = await asyncio.to_thread(
-            preview, store.original(publication_row['project']), page)
-        return Response(png, media_type='image/png')
+        from .previews import image_response
+        return image_response(store.page_preview(publication_row['project'], page), request)
 
     @app.get('/api/shared/{token}/snapshots/{sid}/members/{member}/highlighted.pdf')
     async def highlighted(token: str, sid: str, member: str):

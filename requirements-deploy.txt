@@ -49,6 +49,8 @@ psycopg==3.2.13
     # via project-organizer
 psycopg-binary==3.2.13 ; implementation_name != 'pypy'
     # via psycopg
+psycopg-pool==3.3.3
+    # via project-organizer
 pydantic==2.14.2
     # via
     #   fastapi
@@ -81,6 +83,7 @@ typing-extensions==4.16.0
     #   openai
     #   opentelemetry-api
     #   psycopg
+    #   psycopg-pool
     #   pydantic
     #   pydantic-core
     #   starlette

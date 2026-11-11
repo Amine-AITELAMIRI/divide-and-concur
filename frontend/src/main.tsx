@@ -70,7 +70,7 @@ function App(){
    {!manage&&stage==='review'&&<TeamBoard key={project.id} project={project} busy={busy||!!running}
     onMove={async(id,owner,owner_locked)=>{setBusy(true);setError(null);try{const updated=await save({...project.revision,requirements:project.revision.requirements.map(r=>r.id===id?{...r,owner,owner_locked}:r)});if(!updated)throw new Error('Project could not be saved.');return updated.current_revision;}finally{setBusy(false);}}}
     onConfirm={()=>project.approved_revision===project.current_revision?setSharing(true):approveAndShare()}
-    onReview={()=>{setManage(true);setShowWarnings(false);}}
+    onReview={()=>{setManage(true);setTab('allocation');setShowWarnings(false);}}
     acknowledged={!project.metrics.compromises.length||compromise}
     confirmationNote={project.metrics.compromises.length>0?<details className="flow-compromises"><summary>Distribution differs from your targets</summary>{project.metrics.compromises.map((s,i)=><p key={i}>{s}</p>)}<label className="ack"><input type="checkbox" checked={compromise} onChange={e=>setCompromise(e.target.checked)}/> Approve with this distribution compromise</label></details>:undefined}/>}
    {manage&&<div className="workspace"><section className="source-pane"><div className="pane-header"><div><span className="eyebrow">THE ORIGINAL</span><h2>Source document</h2></div><a className="icon-button" href={`/api/projects/${project.id}/source.pdf`} target="_blank" rel="noreferrer" title="Open unchanged original PDF"><ArrowUpRight size={18}/></a></div>

@@ -60,6 +60,8 @@ class Store:
         if self.database_url and self.objects is None:
             raise ValueError('Hosted PostgreSQL requires durable private file storage.')
 
+        self._pool = self._create_pool() if self.database_url else None
+
         with self.connect() as conn:
             if not self.database_url:
                 conn.execute('PRAGMA journal_mode=WAL')
@@ -118,20 +120,32 @@ class Store:
                 (now(), cutoff))
             conn.execute('DELETE FROM workers WHERE heartbeat<?', (cutoff,))
 
+    def _create_pool(self):
+        from psycopg_pool import ConnectionPool
+        from .database import row_factory
+        from urllib.parse import parse_qs, urlsplit
+
+        sslmode = parse_qs(urlsplit(self.database_url).query).get('sslmode', [''])[0]
+        if sslmode not in ('require', 'verify-ca', 'verify-full'):
+            raise ValueError('Hosted database connections must require TLS.')
+        return ConnectionPool(
+            self.database_url, min_size=0, max_size=4, timeout=15,
+            max_idle=300, max_lifetime=1800, open=True,
+            kwargs={'connect_timeout': 15, 'prepare_threshold': None, 'row_factory': row_factory},
+            check=ConnectionPool.check_connection,
+        )
+
+    def close(self):
+        if self._pool:
+            self._pool.close()
+
     @contextmanager
     def connect(self):
         if self.database_url:
-            import psycopg
-            from .database import PostgresConnection, row_factory
-            from urllib.parse import parse_qs, urlsplit
-
-            # A pooler URL without TLS would send credentials in the clear.
-            sslmode = parse_qs(urlsplit(self.database_url).query).get('sslmode', [''])[0]
-            if sslmode not in ('require', 'verify-ca', 'verify-full'):
-                raise ValueError('Hosted database connections must require TLS.')
-
-            with psycopg.connect(self.database_url, connect_timeout=15,
-                                 prepare_threshold=None, row_factory=row_factory) as pg:
+            from .database import PostgresConnection
+            # The pool commits/rolls back before returning each connection.
+            # SET LOCAL cannot leak schema state between transactions.
+            with self._pool.connection() as pg:
                 pg.execute('SET LOCAL search_path TO organizer')
                 yield PostgresConnection(pg)
             return
@@ -391,6 +405,29 @@ class Store:
             if not conn.execute("SELECT 1 FROM projects WHERE id=?", (pid,)).fetchone():
                 raise KeyError("Project not found.")
         return self.file(pid, 'original.pdf')
+
+    @filesystem_operation
+    def page_preview(self, pid, number):
+        """Cache derived pixels locally, under the project's deletion boundary.
+
+        Originals are immutable. These files are never uploaded to object storage;
+        a restart can rebuild them. The lock prevents duplicate renders and races
+        with deletion. Access checks still run on every HTTP request.
+        """
+        from .pdf import preview
+        original = self.original(pid)
+        if number < 1:
+            raise ValueError('Page not found.')
+        folder = original.parent / 'previews-v1'
+        path = folder / f'{number}.png'
+        if path.is_file():
+            return path.read_bytes()
+        data = preview(original, number)
+        folder.mkdir(exist_ok=True, mode=0o700)
+        temporary = path.with_suffix('.tmp')
+        temporary.write_bytes(data)
+        temporary.replace(path)
+        return data
 
     def snapshot(self, pid, expected):
         project = self.get(pid)

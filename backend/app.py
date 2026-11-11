@@ -28,7 +28,7 @@ from .models import (Revision, Source, Requirement, SourceRange, Member, COLORS,
                      Version, Approval, Split, Merge, ProjectRecord, ProjectSummary,
                      ExportRecord, AnalysisRequest, Rebalance)
 from .store import Store, Conflict, now
-from .pdf import prepare_upload, extract, PDFError, preview, export_zip, MAX_BYTES
+from .pdf import prepare_upload, extract, PDFError, export_zip, MAX_BYTES
 from .validation import validate, metrics, distribution_errors, is_unclassified
 from .ai import provider_info, PROVIDERS, AnalysisError, request_timeout
 from .async_provider import AsyncProvider
@@ -61,10 +61,11 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
 
     async def erase(pid):
         """Cancel whatever is running, then delete the project for real."""
-        with store.connect() as conn:
-            rows = conn.execute(
-                "SELECT id FROM jobs WHERE project=? AND status='running'", (pid,)).fetchall()
-        running_ids = [row[0] for row in rows]
+        def running_jobs():
+            with store.connect() as conn:
+                return [row[0] for row in conn.execute(
+                    "SELECT id FROM jobs WHERE project=? AND status='running'", (pid,))]
+        running_ids = await asyncio.to_thread(running_jobs)
 
         pending = []
         for job_id in running_ids:
@@ -81,10 +82,10 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
 
     async def cleanup():
         await asyncio.to_thread(store.heartbeat)
-        with store.connect() as conn:
-            rows = conn.execute(
-                'SELECT id FROM projects WHERE expires_at<=?', (now(),)).fetchall()
-        for row in rows:
+        def expired_projects():
+            with store.connect() as conn:
+                return conn.execute('SELECT id FROM projects WHERE expires_at<=?', (now(),)).fetchall()
+        for row in await asyncio.to_thread(expired_projects):
             await erase(row[0])
         await asyncio.to_thread(store.orphan_cleanup)
 
@@ -111,6 +112,7 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         for task in pending:
             task.cancel()
         await asyncio.gather(*pending, return_exceptions=True)
+        await asyncio.to_thread(store.close)
 
     app = FastAPI(title="Project Organizer", lifespan=lifespan)
 
@@ -149,28 +151,33 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         private = re.match(r'^/api/projects/([^/]+)(?:/|$)', path)
         shared = re.match(r'^/api/shared/([^/]+)(?:/|$)', path)
 
-        pid = private[1] if private else None
-        if shared:
-            # A public token resolves to its project, but only grants the
-            # read-only routes below.
-            with store.connect() as conn:
-                row = conn.execute(
-                    'SELECT project FROM shares WHERE token=? AND active=1', (shared[1],)).fetchone()
-            pid = row[0] if row else None
+        def check_access():
+            # Database network I/O must not block unrelated requests on the
+            # ASGI event loop. Keep all capability and expiry checks uncached.
+            pid = private[1] if private else None
+            if shared:
+                with store.connect() as conn:
+                    row = conn.execute(
+                        'SELECT project FROM shares WHERE token=? AND active=1', (shared[1],)).fetchone()
+                pid = row[0] if row else None
+            if pid:
+                with store.connect() as conn:
+                    row = conn.execute('SELECT expires_at FROM projects WHERE id=?', (pid,)).fetchone()
+                if row and row[0] <= now():
+                    return pid, False
+            return None, not private or access.authorized(request, private[1])
 
-        if pid:
-            with store.connect() as conn:
-                row = conn.execute('SELECT expires_at FROM projects WHERE id=?', (pid,)).fetchone()
-            if row and row[0] <= now():
-                await erase(pid)
+        if private or shared:
+            expired_pid, authorized = await asyncio.to_thread(check_access)
+            if expired_pid:
+                await erase(expired_pid)
                 return JSONResponse(
                     {'detail': 'This project expired and its data was deleted.'},
                     status_code=410, headers={'Cache-Control': 'no-store'})
-
-        if private and not access.authorized(request, private[1]):
-            return JSONResponse(
-                {'detail': 'Open the private management link to edit this project.'},
-                status_code=401, headers={'Cache-Control': 'no-store'})
+            if not authorized:
+                return JSONResponse(
+                    {'detail': 'Open the private management link to edit this project.'},
+                    status_code=401, headers={'Cache-Control': 'no-store'})
 
         if path == '/api/projects' and request.method == 'GET' and auth_required:
             return JSONResponse(
@@ -188,7 +195,7 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
-        response.headers["Cache-Control"] = "no-store"
+        response.headers.setdefault("Cache-Control", "no-store")
         response.headers['X-Frame-Options'] = 'DENY'
         if os.environ.get('ORGANIZER_SECURE_COOKIES') == '1':
             response.headers['Strict-Transport-Security'] = 'max-age=31536000'
@@ -400,11 +407,13 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
             filename="original-assignment.png" if is_png else "original-assignment.jpg")
 
     @app.get("/api/projects/{pid}/pages/{number}.png")
-    def page_preview(pid: str, number: int):
-        record = store.get(pid)
-        if not 1 <= number <= len(record["source"]["pages"]):
+    def page_preview(pid: str, number: int, request: Request):
+        from .previews import image_response
+        try:
+            png = store.page_preview(pid, number)
+        except (ValueError, IndexError):
             raise HTTPException(404, "Page not found.")
-        return Response(preview(store.original(pid), number), media_type="image/png")
+        return image_response(png, request)
 
     # ---- edits -----------------------------------------------------------
 

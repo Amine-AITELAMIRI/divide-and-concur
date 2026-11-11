@@ -13,6 +13,7 @@ dependencies = [
     "tiktoken>=0.9,<1",
     "httpx>=0.28,<1",
     "psycopg[binary]==3.2.13",
+    "psycopg-pool>=3.2,<4",
 ]
 [dependency-groups]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1"]
