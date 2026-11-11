@@ -4,7 +4,7 @@ export default {
     const started = Date.now();
     const response = await fetch('https://project-organizer-uld7.onrender.com/api/health', {
       headers: {'User-Agent': 'DivideAndConcur-HealthCheck/1.0', 'Cache-Control': 'no-cache'},
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(90000),
     });
     if (!response.ok || (await response.json()).ok !== true) {
