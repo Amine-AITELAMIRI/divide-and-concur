@@ -168,7 +168,9 @@ def test_source_encoding_is_lossless_including_repeated_occurrences_and_images(s
     for block in compact['source_blocks']:
         assert block['label'] == registry(source)[0][block['source']]
         for line in block['lines']:
-            row = dict(zip(compact['source_columns'], line))
+            row = {**compact['source_defaults'], **dict(zip(compact['source_columns'], line))}
+            row['section_role'] = block['role']
+            row.update(block.get('line_overrides', {}).get(str(row['id']), {}))
             row['page'] = block['page']
             row['unit_id'] = block['source']
             restored.append(row)
@@ -243,3 +245,42 @@ def test_visual_confirmation_keeps_evidence_and_updates_only_selected_page(sourc
     d['visual_reviews'].pop(page)
     with pytest.raises(ValueError):
         s.model_validate(d)
+
+
+@pytest.mark.parametrize('category', ['academic', 'research', 'shared_project', 'sample'])
+def test_compaction_preserves_every_source_field_for_document_types(category):
+    from pathlib import Path
+    from backend.pdf import extract
+    from tests.category_fixtures import category_pdf
+    pdf = (Path('frontend/public/samples/midnight-shuttle.pdf').read_bytes()
+           if category == 'sample' else category_pdf(category))
+    source = extract(pdf)
+    original = request_data(payload(source), source)
+    # Mixed extraction metadata must survive, even within the same source block.
+    original['passages'][0].update(source_kind='ocr', unreliable=True, section_role='background')
+    original['passages'][1].update(source_kind='visual')
+    original['_page_images'] = [{'page': 1, 'data_url': 'unchanged-image'}]
+    before = copy.deepcopy(original)
+    compact = compact_request(original, source)
+    restored = {}
+    for block in compact['source_blocks']:
+        for line in block['lines']:
+            row = {**compact['source_defaults'], **dict(zip(compact['source_columns'], line)),
+                   'page': block['page'], 'unit_id': block['source'], 'section_role': block['role']}
+            row.update(block.get('line_overrides', {}).get(str(row['id']), {}))
+            restored[row['id']] = row
+    assert [restored[i] for i in compact['source_order']] == original['passages']
+    assert original == before
+    for key in ('geometric_rows', 'layout_findings', 'extraction_warnings', '_page_images'):
+        assert compact[key] == original[key]
+
+
+def test_shared_work_policy_is_sent_once_without_removing_review_rules():
+    from backend.planning import SYSTEM, SHARED_WORK_INSTRUCTION
+    from backend.semantic_plan import INSTRUCTION as GENERATION
+    from backend.semantic_review import INSTRUCTION as REVIEW
+    for instruction in (GENERATION, REVIEW):
+        assert (SYSTEM + instruction).count(SHARED_WORK_INSTRUCTION) == 1
+    assert 'ENTIRE assignment' in REVIEW
+    assert 'every attached original page' in REVIEW
+    assert 'Every question needs an explicit decision' in REVIEW

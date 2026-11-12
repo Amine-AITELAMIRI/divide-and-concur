@@ -16,13 +16,13 @@ Two reasons I did it this way:
 Source references are integer selectors into a registry we send with the
 request, so the model cannot invent a passage ID or an offset either.
 """
+from collections import Counter
 from typing import Literal, Annotated
 from pydantic import Field, create_model
 
 from .models import Record, Scores, Estimate, ComputeDemand
 from .planning import (Plan, PlanPatch, Task, WorkPackage, Classification, Edge,
-                       CompletionReview, Issue, VisualReview, expand_source_selectors,
-                       SHARED_WORK_INSTRUCTION)
+                       CompletionReview, Issue, VisualReview, expand_source_selectors)
 from .drafts import DraftDeliverable
 from .source_context import reading_units
 
@@ -45,13 +45,13 @@ class BriefScores(Scores):
     integration: BriefEstimate
 
 
-INSTRUCTION = '''OUTPUT CONTRACT: return a COMPLETE semantic plan using this response schema, not patches or generated IDs. Source references are integer selectors from the supplied source registry. Never write quotations or offsets. packages and their tasks are arrays with distinct, meaningful group titles. Each prerequisite work_group names the exact title of another returned work group; do not count array positions or create reference IDs. Code resolves the names to its own IDs. Category decisions classify each source block exactly once through source_categories. Code generates IDs and derives accountability from task/criterion source selections. Required/optional source must be cited by matching required/optional work; shared constraints may be cited by either. Each package lists prerequisites needed to FINISH, with concrete handoff artifacts, plus an independence explanation when none are needed. Code builds both completion checks and dependency edges from that single declaration; do not emit duplicate graph representations. Optional reuse has blocking=false. During review independently check the full source for omissions and missing handoffs, preserving correct work and scores; return the full corrected semantic plan. Do not invent work for balance. Visual reviews are keyed by the attached page and its fixed finding fields; fill each assessment without adding IDs. Effort rationales must be short phrases (at most 100 characters each), including zero components. Preserve all actual assignment settings and criteria.'''
+INSTRUCTION = '''OUTPUT CONTRACT: return a COMPLETE semantic plan using this response schema, not patches or generated IDs. Source references are integer selectors from the supplied source registry. Never write quotations or offsets. packages and their tasks are arrays with distinct, meaningful group titles. Each prerequisite work_group names the exact title of another returned work group; do not count array positions or create reference IDs. Code resolves the names to its own IDs. Category decisions classify each source block exactly once through source_categories. Code generates IDs and derives accountability from task/criterion source selections. Required/optional source must be cited by matching required/optional work; shared constraints may be cited by either. Each package lists prerequisites needed to FINISH, with concrete handoff artifacts, plus an independence explanation when none are needed. Code builds both completion checks and dependency edges from that single declaration; do not emit duplicate graph representations. Optional reuse has blocking=false. Do not invent work for balance. Visual reviews are keyed by the attached page and its fixed finding fields; fill each assessment without adding IDs. Effort rationales must be short phrases (at most 100 characters each), including zero components. Preserve all actual assignment settings and criteria.'''
 
 INSTRUCTION += ''' SOURCE CATEGORIES: required/optional means the block itself requests work or a deliverable, not merely that its subject is important. Headings, descriptive overviews, examples, supplied implementation, and descriptive table labels/values are supporting context, not extra tasks. Rubric, learning objectives, deadlines, software constraints and common experiment rules are shared. Context and shared sources may still be cited by tasks where needed. Do not hide an imperative obligation in context. Every required/optional block must be selected in at least one matching-scope task or acceptance criterion. Prefer the whole source-block selector for wrapped instructions, preserving all continuations. Classifications are decisions about the supplied wording, not new requirements.'''
 
 CHOICE_INSTRUCTION = ''' MANDATORY CHOICES: When the assignment requires choosing one prompt, method or implementation, represent that as one required task/package, cite the choice instruction and all available option sources, and classify those operative option sources as required evidence of that choice. Preserve choose-one wording in criteria and count only one option in effort; never require every option. Optional means the entire extension may be skipped, not that a student may choose a different option within mandatory work. When consolidating optional option packages into a required choice, update their source categories in the same correction. Do not create extra tasks merely to match an outdated category.'''
 
-INSTRUCTION += CHOICE_INSTRUCTION + SHARED_WORK_INSTRUCTION
+INSTRUCTION += CHOICE_INSTRUCTION
 
 
 def registry(source):
@@ -221,10 +221,9 @@ def request_data(data, source):
 def compact_request(data, source):
     """Lossless column encoding: one record per source passage.
 
-    Repeating "id/text/bbox/page/unit_id" keys on every line of a long
-    document costs a lot of input tokens. So the columns are declared once and
-    each block just carries rows of values. Page and block membership move up
-    to the parent. Nothing about the text or geometry changes.
+    Columns are declared once; page, block and section membership are inherited.
+    Common metadata is declared once with explicit per-line exceptions, including
+    OCR/visual anchors and unreliable extraction. Text and geometry never change.
     """
     result = dict(data)
     if 'passages' not in result:
@@ -237,7 +236,10 @@ def compact_request(data, source):
     result['source_order'] = list(passages)
     units = result.pop('reading_units')
 
-    columns = ['id', 'text', 'bbox', 'source_kind', 'unreliable', 'section_role']
+    columns = ['id', 'text', 'bbox']
+    defaults = {key: Counter(p[key] for p in passages.values()).most_common(1)[0][0]
+                for key in ('source_kind', 'unreliable')}
+    result['source_defaults'] = defaults
     selectors, _ = registry(source)
 
     result['source_columns'] = columns
@@ -251,16 +253,29 @@ def compact_request(data, source):
             for key in columns:
                 row.append(passages[passage_id][key])
             rows.append(row)
-        result['source_blocks'].append({
+        overrides = {}
+        for passage_id in unit['passage_ids']:
+            passage = passages[passage_id]
+            inherited = {**defaults, 'section_role': unit['role']}
+            changed = {key: passage[key] for key, value in inherited.items()
+                       if passage[key] != value}
+            if changed:
+                overrides[str(passage_id)] = changed
+        block = {
             'source': unit['id'],
             'label': selectors[unit['id']],
             'page': unit['page'],
             'role': unit['role'],
             'lines': rows,
-        })
+        }
+        if overrides:
+            block['line_overrides'] = overrides
+        result['source_blocks'].append(block)
 
     result['source_encoding'] = (
-        'Each line follows source_columns. Its page and unit_id come from the containing block. '
+        'Each line follows source_columns. Its page and unit_id come from the containing block; '
+        'section_role inherits block.role. source_defaults apply to every line unless replaced '
+        'by block.line_overrides keyed by the line selector. '
         'Block source selects ALL its lines. Its label matches ledger-* validation diagnostics; '
         'select the numeric source, never the label. Text and coordinates are unchanged; '
         'geometric_rows retain cross-block cell relationships.')

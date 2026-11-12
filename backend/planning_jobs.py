@@ -33,7 +33,11 @@ async def run_planning(*, pid, source, base, provider, details, operation, check
     async def call(schema, instruction, data, stage, label=None):
         # Verification repeats the same paragraph many times. Reuse the block
         # selectors the plan already has instead of resending the text.
-        if 'plan' in data:
+        semantic = (getattr(provider, 'semantic_plan_protocol', False)
+                    and schema in (Plan, PlanPatch))
+        # The semantic adapter builds its own compact snapshot and wording
+        # questions below. Do not resolve and compact that same plan twice.
+        if 'plan' in data and not semantic:
             from .source_interpretation import questions as wording_questions
             review_rev, _ = resolve(Plan.model_validate(data['plan']), source, base, assign=False)
             data = {**data, 'wording_questions': wording_questions(review_rev, source)}
@@ -67,8 +71,7 @@ async def run_planning(*, pid, source, base, provider, details, operation, check
 
         try:
             async with asyncio.timeout(timeout):
-                if (getattr(provider, 'semantic_plan_protocol', False)
-                        and schema in (Plan, PlanPatch)):
+                if semantic:
                     result = await _semantic_call(
                         schema, instruction, data, source, base, provider, details,
                         parse, entry)
