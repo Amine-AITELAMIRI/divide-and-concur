@@ -252,7 +252,7 @@ def test_compaction_preserves_every_source_field_for_document_types(category):
     from pathlib import Path
     from backend.pdf import extract
     from tests.category_fixtures import category_pdf
-    pdf = (Path('frontend/public/samples/midnight-shuttle.pdf').read_bytes()
+    pdf = ((Path(__file__).resolve().parents[1] / 'frontend/public/samples/midnight-shuttle.pdf').read_bytes()
            if category == 'sample' else category_pdf(category))
     source = extract(pdf)
     original = request_data(payload(source), source)
