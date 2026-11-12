@@ -1,0 +1,5888 @@
+{
+  "project_type": "academic",
+  "project_description": "",
+  "project_deadline": null,
+  "source_interpretations": [
+    {
+      "finding_id": "local-obligation-4ca6e159ad3dfc6391d1b9d7",
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936",
+      "plan_fingerprint": "ef41212a8d342afbe0863f62da8b82f1b30b1f407d5fcae69db0d65dc8d2272e",
+      "outcome": "covered",
+      "reason": "The final recommendation now explicitly addresses usability, budget fit and evaluation after the four-week pilot.",
+      "evidence": [
+        {
+          "passage_id": "p1-b3-l0",
+          "start": 0,
+          "end": 101
+        },
+        {
+          "passage_id": "p1-b3-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b3-l2",
+          "start": 0,
+          "end": 41
+        },
+        {
+          "passage_id": "p1-b4-l0",
+          "start": 0,
+          "end": 119
+        },
+        {
+          "passage_id": "p1-b4-l1",
+          "start": 0,
+          "end": 111
+        },
+        {
+          "passage_id": "p1-b4-l2",
+          "start": 0,
+          "end": 32
+        }
+      ],
+      "requirement_refs": [
+        {
+          "passage_id": "p1-b3-l0",
+          "start": 0,
+          "end": 101
+        },
+        {
+          "passage_id": "p1-b3-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b3-l2",
+          "start": 0,
+          "end": 41
+        }
+      ]
+    },
+    {
+      "finding_id": "local-submission-beed3253ba169812a4580c7f",
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936",
+      "plan_fingerprint": "ef41212a8d342afbe0863f62da8b82f1b30b1f407d5fcae69db0d65dc8d2272e",
+      "outcome": "covered",
+      "reason": "The required substantive content is owned by the tasks; the shared report, calculation-sheet and presentation constraints are cited within that work, not made separate deliverables.",
+      "evidence": [
+        {
+          "passage_id": "p1-b14-l0",
+          "start": 0,
+          "end": 23
+        },
+        {
+          "passage_id": "p1-b15-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b15-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l2",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l3",
+          "start": 0,
+          "end": 24
+        }
+      ],
+      "requirement_refs": [
+        {
+          "passage_id": "p1-b15-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b15-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l2",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l3",
+          "start": 0,
+          "end": 24
+        }
+      ]
+    }
+  ],
+  "visual_assessments": [
+    {
+      "finding_id": "layout-table-1",
+      "outcome": "clear",
+      "observation": "The visible header row aligns destination, requests/night and return-loop duration; each of the North, Riverside and Hill rows has its own request count and loop time.",
+      "page": 1,
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936"
+    },
+    {
+      "finding_id": "extraction-0",
+      "outcome": "clear",
+      "observation": "The original page’s only relevant visual region is the legible demand table; its headers and all three rows are readable, with no separate image-only requirement.",
+      "page": 1,
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936"
+    },
+    {
+      "finding_id": "layout-table-2",
+      "outcome": "clear",
+      "observation": "The visible headers align with both complete rows: Shuttle bus—1 vehicle, 24 seats, $145/vehicle-hour; Accessible vans—2 vehicles, 8 seats, $55/vehicle-hour.",
+      "page": 2,
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936"
+    },
+    {
+      "finding_id": "extraction-1",
+      "outcome": "clear",
+      "observation": "The original page’s relevant visual region is the readable operating-model table; its two model rows and all four headers are visible, with no separate image-only requirement.",
+      "page": 2,
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936"
+    },
+    {
+      "finding_id": "layout-table-3",
+      "outcome": "clear",
+      "observation": "The visible headers are Rider comment and Constraint to consider. Each complete row aligns one comment with its constraint: last departure/publish last departures; wheelchair/step-free identifiable stops; battery/no app or smartphone; trip-history privacy/collect only needed evaluation data.",
+      "page": 3,
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936"
+    },
+    {
+      "finding_id": "layout-columns-3",
+      "outcome": "clear",
+      "observation": "The original shows two clearly headed table columns, not ambiguous parallel text: all four comment rows align horizontally with their corresponding constraints.",
+      "page": 3,
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936"
+    },
+    {
+      "finding_id": "extraction-2",
+      "outcome": "clear",
+      "observation": "The original page’s relevant visual region is the readable four-row rider-evidence table; headers and wrapped cells are legible, with no separate image-only requirement.",
+      "page": 3,
+      "source_sha256": "561c05d631808b081bc993e73ffa6278b34bc0b87c5e2201cbc80d337b43a936"
+    }
+  ],
+  "format_version": 3,
+  "classifications": [
+    {
+      "id": "ledger-p1-b1",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b1-l0",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "passage_id": "p1-b1-l1",
+          "start": 0,
+          "end": 18
+        },
+        {
+          "passage_id": "p1-b1-l2",
+          "start": 0,
+          "end": 22
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b2",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b2-l0",
+          "start": 0,
+          "end": 57
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b3",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p1-b3-l0",
+          "start": 0,
+          "end": 101
+        },
+        {
+          "passage_id": "p1-b3-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b3-l2",
+          "start": 0,
+          "end": 41
+        }
+      ],
+      "task_ids": [
+        "task-006-001"
+      ],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b4",
+      "category": "shared",
+      "refs": [
+        {
+          "passage_id": "p1-b4-l0",
+          "start": 0,
+          "end": 119
+        },
+        {
+          "passage_id": "p1-b4-l1",
+          "start": 0,
+          "end": 111
+        },
+        {
+          "passage_id": "p1-b4-l2",
+          "start": 0,
+          "end": 32
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b5",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b5-l0",
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b6",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p1-b6-l0",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p1-b6-l1",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p1-b6-l2",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p1-b6-l3",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "task_ids": [
+        "task-002-001",
+        "task-006-001"
+      ],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b7",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b7-l0",
+          "start": 0,
+          "end": 23
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b8",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p1-b8-l0",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b8-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b8-l2",
+          "start": 0,
+          "end": 40
+        }
+      ],
+      "task_ids": [
+        "task-001-001"
+      ],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b100001",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-visual-1",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b9",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b9-l0",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "passage_id": "p1-b9-l1",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "passage_id": "p1-b9-l2",
+          "start": 0,
+          "end": 28
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b10",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b10-l0",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "passage_id": "p1-b10-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b10-l2",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b11",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b11-l0",
+          "start": 0,
+          "end": 20
+        },
+        {
+          "passage_id": "p1-b11-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b11-l2",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b12",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b12-l0",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p1-b12-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b12-l2",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b13",
+      "category": "shared",
+      "refs": [
+        {
+          "passage_id": "p1-b13-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p1-b13-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b13-l2",
+          "start": 0,
+          "end": 62
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b14",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b14-l0",
+          "start": 0,
+          "end": 23
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b15",
+      "category": "shared",
+      "refs": [
+        {
+          "passage_id": "p1-b15-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b15-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l2",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l3",
+          "start": 0,
+          "end": 24
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p1-b0",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p1-b0-l0",
+          "start": 0,
+          "end": 49
+        },
+        {
+          "passage_id": "p1-b0-l1",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 1"
+    },
+    {
+      "id": "ledger-p2-b1",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p2-b1-l0",
+          "start": 0,
+          "end": 28
+        },
+        {
+          "passage_id": "p2-b1-l1",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b100001",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p2-visual-1",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b2",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b2-l0",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p2-b2-l1",
+          "start": 0,
+          "end": 18
+        },
+        {
+          "passage_id": "p2-b2-l2",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p2-b2-l3",
+          "start": 0,
+          "end": 14
+        }
+      ],
+      "task_ids": [
+        "task-002-001",
+        "task-002-002"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b3",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b3-l0",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p2-b3-l1",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "passage_id": "p2-b3-l2",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p2-b3-l3",
+          "start": 0,
+          "end": 19
+        }
+      ],
+      "task_ids": [
+        "task-002-001",
+        "task-002-002"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b4",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b4-l0",
+          "start": 0,
+          "end": 19
+        },
+        {
+          "passage_id": "p2-b4-l1",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "passage_id": "p2-b4-l2",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "passage_id": "p2-b4-l3",
+          "start": 0,
+          "end": 18
+        }
+      ],
+      "task_ids": [
+        "task-002-001",
+        "task-002-002"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b5",
+      "category": "shared",
+      "refs": [
+        {
+          "passage_id": "p2-b5-l0",
+          "start": 0,
+          "end": 108
+        },
+        {
+          "passage_id": "p2-b5-l1",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p2-b5-l2",
+          "start": 0,
+          "end": 80
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b6",
+      "category": "shared",
+      "refs": [
+        {
+          "passage_id": "p2-b6-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p2-b6-l1",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p2-b6-l2",
+          "start": 0,
+          "end": 29
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b7",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p2-b7-l0",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b8",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b8-l0",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p2-b8-l1",
+          "start": 0,
+          "end": 100
+        }
+      ],
+      "task_ids": [
+        "task-001-001",
+        "task-002-002"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b9",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b9-l0",
+          "start": 0,
+          "end": 100
+        },
+        {
+          "passage_id": "p2-b9-l1",
+          "start": 0,
+          "end": 76
+        }
+      ],
+      "task_ids": [
+        "task-001-002",
+        "task-002-002"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b10",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p2-b10-l0",
+          "start": 0,
+          "end": 28
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b11",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b11-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p2-b11-l1",
+          "start": 0,
+          "end": 105
+        },
+        {
+          "passage_id": "p2-b11-l2",
+          "start": 0,
+          "end": 30
+        }
+      ],
+      "task_ids": [
+        "task-002-001"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b12",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b12-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p2-b12-l1",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p2-b12-l2",
+          "start": 0,
+          "end": 89
+        },
+        {
+          "passage_id": "p2-b12-l3",
+          "start": 0,
+          "end": 11
+        }
+      ],
+      "task_ids": [
+        "task-002-002"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b13",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p2-b13-l0",
+          "start": 0,
+          "end": 19
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b14",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b14-l0",
+          "start": 0,
+          "end": 103
+        },
+        {
+          "passage_id": "p2-b14-l1",
+          "start": 0,
+          "end": 101
+        },
+        {
+          "passage_id": "p2-b14-l2",
+          "start": 0,
+          "end": 19
+        }
+      ],
+      "task_ids": [
+        "task-003-001"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b15",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p2-b15-l0",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p2-b15-l1",
+          "start": 0,
+          "end": 105
+        },
+        {
+          "passage_id": "p2-b15-l2",
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "task_ids": [
+        "task-003-002"
+      ],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p2-b0",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p2-b0-l0",
+          "start": 0,
+          "end": 49
+        },
+        {
+          "passage_id": "p2-b0-l1",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 2"
+    },
+    {
+      "id": "ledger-p3-b1",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-b1-l0",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "passage_id": "p3-b1-l1",
+          "start": 0,
+          "end": 24
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b2",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-b2-l0",
+          "start": 0,
+          "end": 14
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b3",
+      "category": "shared",
+      "refs": [
+        {
+          "passage_id": "p3-b3-l0",
+          "start": 0,
+          "end": 93
+        },
+        {
+          "passage_id": "p3-b3-l1",
+          "start": 0,
+          "end": 74
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b100001",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-visual-1",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b4",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-b4-l0",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "passage_id": "p3-b4-l1",
+          "start": 0,
+          "end": 22
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b5",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b5-l0",
+          "start": 0,
+          "end": 66
+        },
+        {
+          "passage_id": "p3-b5-l1",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "task_ids": [
+        "task-004-001",
+        "task-004-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b6",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b6-l0",
+          "start": 0,
+          "end": 45
+        }
+      ],
+      "task_ids": [
+        "task-004-001",
+        "task-004-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b7",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b7-l0",
+          "start": 0,
+          "end": 56
+        },
+        {
+          "passage_id": "p3-b7-l1",
+          "start": 0,
+          "end": 43
+        },
+        {
+          "passage_id": "p3-b7-l2",
+          "start": 0,
+          "end": 21
+        }
+      ],
+      "task_ids": [
+        "task-004-001",
+        "task-004-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b8",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b8-l0",
+          "start": 0,
+          "end": 52
+        },
+        {
+          "passage_id": "p3-b8-l1",
+          "start": 0,
+          "end": 44
+        },
+        {
+          "passage_id": "p3-b8-l2",
+          "start": 0,
+          "end": 11
+        }
+      ],
+      "task_ids": [
+        "task-004-001",
+        "task-004-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b9",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b9-l0",
+          "start": 0,
+          "end": 63
+        },
+        {
+          "passage_id": "p3-b9-l1",
+          "start": 0,
+          "end": 44
+        },
+        {
+          "passage_id": "p3-b9-l2",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "task_ids": [
+        "task-004-001",
+        "task-005-002",
+        "task-004-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b10",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-b10-l0",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b11",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b11-l0",
+          "start": 0,
+          "end": 104
+        },
+        {
+          "passage_id": "p3-b11-l1",
+          "start": 0,
+          "end": 100
+        },
+        {
+          "passage_id": "p3-b11-l2",
+          "start": 0,
+          "end": 69
+        }
+      ],
+      "task_ids": [
+        "task-004-001"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b12",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b12-l0",
+          "start": 0,
+          "end": 90
+        },
+        {
+          "passage_id": "p3-b12-l1",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p3-b12-l2",
+          "start": 0,
+          "end": 97
+        }
+      ],
+      "task_ids": [
+        "task-004-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b13",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-b13-l0",
+          "start": 0,
+          "end": 26
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b14",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b14-l0",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p3-b14-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p3-b14-l2",
+          "start": 0,
+          "end": 23
+        }
+      ],
+      "task_ids": [
+        "task-005-001"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b15",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b15-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p3-b15-l1",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p3-b15-l2",
+          "start": 0,
+          "end": 95
+        }
+      ],
+      "task_ids": [
+        "task-005-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b16",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-b16-l0",
+          "start": 0,
+          "end": 26
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b17",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b17-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b17-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p3-b17-l2",
+          "start": 0,
+          "end": 88
+        }
+      ],
+      "task_ids": [
+        "task-006-001"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b18",
+      "category": "required",
+      "refs": [
+        {
+          "passage_id": "p3-b18-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b18-l1",
+          "start": 0,
+          "end": 79
+        }
+      ],
+      "task_ids": [
+        "task-006-002"
+      ],
+      "summary": "Source page 3"
+    },
+    {
+      "id": "ledger-p3-b0",
+      "category": "context",
+      "refs": [
+        {
+          "passage_id": "p3-b0-l0",
+          "start": 0,
+          "end": 49
+        },
+        {
+          "passage_id": "p3-b0-l1",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "task_ids": [],
+      "summary": "Source page 3"
+    }
+  ],
+  "planning_issues": [
+    {
+      "allocation_impact": "advisory",
+      "impact_reason": "Schedule design has a clear owner and specified loop durations; operational timing assumptions can be stated and checked within that task.",
+      "id": "issue-001",
+      "kind": "assumption",
+      "severity": "review",
+      "message": "The brief gives return-loop durations but does not specify boarding dwell or other timing conventions. The schedule owner should state any operational timing assumptions used while ensuring every trip returns by 2 a.m.; this uncertainty does not prevent coherent assignment.",
+      "task_ids": [
+        "task-002-001",
+        "task-002-002"
+      ],
+      "refs": [
+        {
+          "passage_id": "p1-b13-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p1-b13-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b13-l2",
+          "start": 0,
+          "end": 62
+        },
+        {
+          "passage_id": "p2-b11-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p2-b11-l1",
+          "start": 0,
+          "end": 105
+        },
+        {
+          "passage_id": "p2-b11-l2",
+          "start": 0,
+          "end": 30
+        }
+      ],
+      "resolution": ""
+    },
+    {
+      "allocation_impact": "advisory",
+      "impact_reason": "The pilot-measure task explicitly asks for proposed targets, so the owner can label choices as proposals rather than instructor-specified values.",
+      "id": "issue-002",
+      "kind": "assumption",
+      "severity": "review",
+      "message": "No numerical success targets or exact continuing/adjusting/stopping thresholds are supplied. The owners of Tasks 5a and 5b must propose and label workable values and decision rules, rather than present them as facts from the brief.",
+      "task_ids": [
+        "task-005-001",
+        "task-005-002"
+      ],
+      "refs": [
+        {
+          "passage_id": "p3-b14-l0",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p3-b14-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p3-b14-l2",
+          "start": 0,
+          "end": 23
+        },
+        {
+          "passage_id": "p3-b15-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p3-b15-l1",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p3-b15-l2",
+          "start": 0,
+          "end": 95
+        }
+      ],
+      "resolution": ""
+    }
+  ],
+  "rubric_version": "relative-effort-v2",
+  "prompt_version": "planning-v7-project-types",
+  "planning_check_stale": false,
+  "allocation": {
+    "method": "exhaustive",
+    "optimal": true,
+    "eligible_assignments": 729,
+    "tolerance_points": 5,
+    "within_tolerance": true,
+    "handoffs": 6,
+    "max_incoming_handoffs": 4,
+    "explanation": "Fixed likely scores; within 5 percentage points, minimize handoffs, then incoming handoff concentration, then deviation.",
+    "stale": false
+  },
+  "assumptions": [
+    "Equal experience and access to resources; effort points are estimates, not hours.",
+    "The supplied synthetic case is the sole evidence base; no external datasets, interviews or coding are required.",
+    "Shared submission rules and common constraints are followed within substantive work, with no separately scored compliance or assembly task.",
+    "Task 4b may be drafted with marked schedule-dependent fields before the recommendation, then finalized using the recommended model’s actual times.",
+    "Task 5a targets and Task 5b decision thresholds are proposed by the team because the brief does not prescribe numerical values."
+  ],
+  "members": [
+    {
+      "id": "sample-member-1",
+      "name": "Maya",
+      "target": 33.33,
+      "color": "#6254CC"
+    },
+    {
+      "id": "sample-member-2",
+      "name": "Noah",
+      "target": 33.33,
+      "color": "#256B57"
+    },
+    {
+      "id": "sample-member-3",
+      "name": "Lina",
+      "target": 33.34,
+      "color": "#80591E"
+    }
+  ],
+  "requirements": [
+    {
+      "tasks": [
+        {
+          "id": "task-001-001",
+          "title": "1a. Summarize demand",
+          "origin": "stated",
+          "necessity": "Required demand calculations, chart and interpretation.",
+          "refs": [
+            {
+              "passage_id": "p2-b8-l0",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p2-b8-l1",
+              "start": 0,
+              "end": 100
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Calculate total nightly requests, each destination’s share and average requests per hour; present one clear chart and state what the aggregate view cannot show about waiting times or demand peaks.",
+              "refs": [
+                {
+                  "passage_id": "p2-b8-l0",
+                  "start": 0,
+                  "end": 102
+                },
+                {
+                  "passage_id": "p2-b8-l1",
+                  "start": 0,
+                  "end": 100
+                }
+              ]
+            },
+            {
+              "text": "Use the supplied average one-way requests per night and travel times; assume demand is evenly distributed over the four-hour window for an initial estimate and explain why that assumption may fail around closing time.",
+              "refs": [
+                {
+                  "passage_id": "p1-b8-l0",
+                  "start": 0,
+                  "end": 95
+                },
+                {
+                  "passage_id": "p1-b8-l1",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p1-b8-l2",
+                  "start": 0,
+                  "end": 40
+                },
+                {
+                  "passage_id": "p1-b9-l0",
+                  "start": 0,
+                  "end": 24
+                },
+                {
+                  "passage_id": "p1-b9-l1",
+                  "start": 0,
+                  "end": 16
+                },
+                {
+                  "passage_id": "p1-b9-l2",
+                  "start": 0,
+                  "end": 28
+                },
+                {
+                  "passage_id": "p1-b10-l0",
+                  "start": 0,
+                  "end": 16
+                },
+                {
+                  "passage_id": "p1-b10-l1",
+                  "start": 0,
+                  "end": 2
+                },
+                {
+                  "passage_id": "p1-b10-l2",
+                  "start": 0,
+                  "end": 10
+                },
+                {
+                  "passage_id": "p1-b11-l0",
+                  "start": 0,
+                  "end": 20
+                },
+                {
+                  "passage_id": "p1-b11-l1",
+                  "start": 0,
+                  "end": 2
+                },
+                {
+                  "passage_id": "p1-b11-l2",
+                  "start": 0,
+                  "end": 10
+                },
+                {
+                  "passage_id": "p1-b12-l0",
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "passage_id": "p1-b12-l1",
+                  "start": 0,
+                  "end": 2
+                },
+                {
+                  "passage_id": "p1-b12-l2",
+                  "start": 0,
+                  "end": 10
+                }
+              ]
+            },
+            {
+              "text": "Use visible formulas in the calculation sheet, label assumptions and units, and show how the calculations support conclusions; do not imply estimated capacity guarantees an individual rider a seat.",
+              "refs": [
+                {
+                  "passage_id": "p1-b15-l0",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p1-b15-l1",
+                  "start": 0,
+                  "end": 95
+                },
+                {
+                  "passage_id": "p1-b15-l2",
+                  "start": 0,
+                  "end": 95
+                },
+                {
+                  "passage_id": "p1-b15-l3",
+                  "start": 0,
+                  "end": 24
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Routine arithmetic and chart preparation."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No experiment or data collection."
+            },
+            "analysis_writing": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Interpret aggregate limitations."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 1,
+              "high": 2,
+              "rationale": "Check totals, shares and units."
+            },
+            "integration": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No separate integration deliverable."
+            }
+          },
+          "compute": {
+            "factors": [],
+            "unit": "Spreadsheet calculations",
+            "dimensions": "Three destinations; demand inputs are the supplied nightly averages.",
+            "sequential": "Simple calculations can be performed independently.",
+            "reuse": "Reuse these demand results in Tasks 1b, 2b and 3b.",
+            "assumptions": "Human-scale spreadsheet work; no substantial compute burden."
+          },
+          "compute_count_confirmed": false
+        },
+        {
+          "id": "task-001-002",
+          "title": "1b. Compare normal and stress demand",
+          "origin": "stated",
+          "necessity": "Required comparison of normal demand with the specified 25% stress increase.",
+          "refs": [
+            {
+              "passage_id": "p2-b9-l0",
+              "start": 0,
+              "end": 100
+            },
+            {
+              "passage_id": "p2-b9-l1",
+              "start": 0,
+              "end": 76
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Show normal-night and stress-scenario figures with demand at every destination increased by 25%; keep travel times and vehicle capacity unchanged.",
+              "refs": [
+                {
+                  "passage_id": "p2-b9-l0",
+                  "start": 0,
+                  "end": 100
+                },
+                {
+                  "passage_id": "p2-b9-l1",
+                  "start": 0,
+                  "end": 76
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Apply the specified increase to each destination."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "Scenario calculation, not an experiment."
+            },
+            "analysis_writing": {
+              "low": 1,
+              "likely": 1,
+              "high": 2,
+              "rationale": "Present and explain both sets of figures."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 1,
+              "high": 2,
+              "rationale": "Check the increase and unchanged inputs."
+            },
+            "integration": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No separate integration deliverable."
+            }
+          },
+          "compute": {
+            "factors": [
+              {
+                "label": "Destinations",
+                "value": 3
+              },
+              {
+                "label": "Demand scenarios",
+                "value": 2
+              }
+            ],
+            "unit": "Destination-scenario figures",
+            "dimensions": "Three destinations by normal and 25%-increase scenarios.",
+            "sequential": "The stress figures derive from the normal demand inputs.",
+            "reuse": "Reuse Task 1a inputs and results; no new data or fitting.",
+            "assumptions": "Only the stated scenario arithmetic is needed."
+          },
+          "compute_count_confirmed": false
+        }
+      ],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "1. Map demand",
+      "description": "Calculate the supplied demand summaries and compare normal and stress scenarios.",
+      "deliverables": [
+        {
+          "text": "Calculate total nightly requests, each destination’s share and average requests per hour; present one clear chart and state what the aggregate view cannot show about waiting times or demand peaks.",
+          "refs": [
+            {
+              "passage_id": "p2-b8-l0",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p2-b8-l1",
+              "start": 0,
+              "end": 100
+            }
+          ]
+        },
+        {
+          "text": "Use the supplied average one-way requests per night and travel times; assume demand is evenly distributed over the four-hour window for an initial estimate and explain why that assumption may fail around closing time.",
+          "refs": [
+            {
+              "passage_id": "p1-b8-l0",
+              "start": 0,
+              "end": 95
+            },
+            {
+              "passage_id": "p1-b8-l1",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p1-b8-l2",
+              "start": 0,
+              "end": 40
+            },
+            {
+              "passage_id": "p1-b9-l0",
+              "start": 0,
+              "end": 24
+            },
+            {
+              "passage_id": "p1-b9-l1",
+              "start": 0,
+              "end": 16
+            },
+            {
+              "passage_id": "p1-b9-l2",
+              "start": 0,
+              "end": 28
+            },
+            {
+              "passage_id": "p1-b10-l0",
+              "start": 0,
+              "end": 16
+            },
+            {
+              "passage_id": "p1-b10-l1",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "passage_id": "p1-b10-l2",
+              "start": 0,
+              "end": 10
+            },
+            {
+              "passage_id": "p1-b11-l0",
+              "start": 0,
+              "end": 20
+            },
+            {
+              "passage_id": "p1-b11-l1",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "passage_id": "p1-b11-l2",
+              "start": 0,
+              "end": 10
+            },
+            {
+              "passage_id": "p1-b12-l0",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "passage_id": "p1-b12-l1",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "passage_id": "p1-b12-l2",
+              "start": 0,
+              "end": 10
+            }
+          ]
+        },
+        {
+          "text": "Use visible formulas in the calculation sheet, label assumptions and units, and show how the calculations support conclusions; do not imply estimated capacity guarantees an individual rider a seat.",
+          "refs": [
+            {
+              "passage_id": "p1-b15-l0",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p1-b15-l1",
+              "start": 0,
+              "end": 95
+            },
+            {
+              "passage_id": "p1-b15-l2",
+              "start": 0,
+              "end": 95
+            },
+            {
+              "passage_id": "p1-b15-l3",
+              "start": 0,
+              "end": 24
+            }
+          ]
+        },
+        {
+          "text": "Show normal-night and stress-scenario figures with demand at every destination increased by 25%; keep travel times and vehicle capacity unchanged.",
+          "refs": [
+            {
+              "passage_id": "p2-b9-l0",
+              "start": 0,
+              "end": 100
+            },
+            {
+              "passage_id": "p2-b9-l1",
+              "start": 0,
+              "end": 76
+            }
+          ]
+        }
+      ],
+      "id": "pkg-001",
+      "refs": [
+        {
+          "passage_id": "p2-b8-l0",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p2-b8-l1",
+          "start": 0,
+          "end": 100
+        },
+        {
+          "passage_id": "p1-b8-l0",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b8-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b8-l2",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "passage_id": "p1-b9-l0",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "passage_id": "p1-b9-l1",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "passage_id": "p1-b9-l2",
+          "start": 0,
+          "end": 28
+        },
+        {
+          "passage_id": "p1-b10-l0",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "passage_id": "p1-b10-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b10-l2",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "passage_id": "p1-b11-l0",
+          "start": 0,
+          "end": 20
+        },
+        {
+          "passage_id": "p1-b11-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b11-l2",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "passage_id": "p1-b12-l0",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p1-b12-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b12-l2",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "passage_id": "p1-b15-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b15-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l2",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l3",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "passage_id": "p2-b9-l0",
+          "start": 0,
+          "end": 100
+        },
+        {
+          "passage_id": "p2-b9-l1",
+          "start": 0,
+          "end": 76
+        }
+      ],
+      "context_refs": [],
+      "category": "assignable",
+      "owner": "sample-member-3",
+      "effort": 9,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [
+        {
+          "id": "task-002-001",
+          "title": "2a. Schedule both operating models",
+          "origin": "stated",
+          "necessity": "Required repeating route sequences and departure and return times for both models.",
+          "refs": [
+            {
+              "passage_id": "p2-b11-l0",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p2-b11-l1",
+              "start": 0,
+              "end": 105
+            },
+            {
+              "passage_id": "p2-b11-l2",
+              "start": 0,
+              "end": 30
+            }
+          ],
+          "criteria": [
+            {
+              "text": "For each operating model, provide a repeating route sequence and departure and return times for every available vehicle throughout the four-hour shift. No trip may return after 2 a.m.; explain how the schedule covers all three destinations.",
+              "refs": [
+                {
+                  "passage_id": "p2-b11-l0",
+                  "start": 0,
+                  "end": 96
+                },
+                {
+                  "passage_id": "p2-b11-l1",
+                  "start": 0,
+                  "end": 105
+                },
+                {
+                  "passage_id": "p2-b11-l2",
+                  "start": 0,
+                  "end": 30
+                }
+              ]
+            },
+            {
+              "text": "Use the supplied vehicle counts, capacities and operating-model alternatives. Do not combine models or add vehicles; include the complete return journey when determining trip duration.",
+              "refs": [
+                {
+                  "passage_id": "p1-b6-l0",
+                  "start": 0,
+                  "end": 102
+                },
+                {
+                  "passage_id": "p1-b6-l1",
+                  "start": 0,
+                  "end": 97
+                },
+                {
+                  "passage_id": "p1-b6-l2",
+                  "start": 0,
+                  "end": 97
+                },
+                {
+                  "passage_id": "p1-b6-l3",
+                  "start": 0,
+                  "end": 10
+                },
+                {
+                  "passage_id": "p1-b13-l0",
+                  "start": 0,
+                  "end": 96
+                },
+                {
+                  "passage_id": "p1-b13-l1",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p1-b13-l2",
+                  "start": 0,
+                  "end": 62
+                },
+                {
+                  "passage_id": "p2-b2-l0",
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "passage_id": "p2-b2-l1",
+                  "start": 0,
+                  "end": 18
+                },
+                {
+                  "passage_id": "p2-b2-l2",
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "passage_id": "p2-b2-l3",
+                  "start": 0,
+                  "end": 14
+                },
+                {
+                  "passage_id": "p2-b3-l0",
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "passage_id": "p2-b3-l1",
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "passage_id": "p2-b3-l2",
+                  "start": 0,
+                  "end": 2
+                },
+                {
+                  "passage_id": "p2-b3-l3",
+                  "start": 0,
+                  "end": 19
+                },
+                {
+                  "passage_id": "p2-b4-l0",
+                  "start": 0,
+                  "end": 19
+                },
+                {
+                  "passage_id": "p2-b4-l1",
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "passage_id": "p2-b4-l2",
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "passage_id": "p2-b4-l3",
+                  "start": 0,
+                  "end": 18
+                },
+                {
+                  "passage_id": "p2-b5-l0",
+                  "start": 0,
+                  "end": 108
+                },
+                {
+                  "passage_id": "p2-b5-l1",
+                  "start": 0,
+                  "end": 102
+                },
+                {
+                  "passage_id": "p2-b5-l2",
+                  "start": 0,
+                  "end": 80
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 3,
+              "likely": 5,
+              "high": 8,
+              "rationale": "Construct and reconcile schedules for both models."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No experiment or data collection."
+            },
+            "analysis_writing": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Explain coverage and route sequence."
+            },
+            "verification": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Check vehicle conflicts and return deadlines."
+            },
+            "integration": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Reconcile times across each repeating schedule."
+            }
+          },
+          "compute": {
+            "factors": [
+              {
+                "label": "Operating models",
+                "value": 2
+              },
+              {
+                "label": "Destinations to cover",
+                "value": 3
+              }
+            ],
+            "unit": "Model schedule",
+            "dimensions": "Two model alternatives, with all available vehicles and three destinations.",
+            "sequential": "Timing and return checks constrain later departures within each schedule.",
+            "reuse": "The completed schedules feed Task 2b, Task 3b and Task 4b.",
+            "assumptions": "Schedules use the supplied loop durations; any further operational timing convention remains a design assumption."
+          },
+          "compute_count_confirmed": false
+        },
+        {
+          "id": "task-002-002",
+          "title": "2b. Calculate capacity and unmet demand",
+          "origin": "stated",
+          "necessity": "Required route-specific seats offered, unmet demand and service equity comparison.",
+          "refs": [
+            {
+              "passage_id": "p2-b12-l0",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p2-b12-l1",
+              "start": 0,
+              "end": 99
+            },
+            {
+              "passage_id": "p2-b12-l2",
+              "start": 0,
+              "end": 89
+            },
+            {
+              "passage_id": "p2-b12-l3",
+              "start": 0,
+              "end": 11
+            }
+          ],
+          "criteria": [
+            {
+              "text": "For both schedules, calculate seats offered per destination per night. Using Task 1 demand figures, report unmet demand for normal and stress scenarios; do not transfer spare seats between routes. Identify who would be least well served and justify any compromise.",
+              "refs": [
+                {
+                  "passage_id": "p2-b12-l0",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p2-b12-l1",
+                  "start": 0,
+                  "end": 99
+                },
+                {
+                  "passage_id": "p2-b12-l2",
+                  "start": 0,
+                  "end": 89
+                },
+                {
+                  "passage_id": "p2-b12-l3",
+                  "start": 0,
+                  "end": 11
+                },
+                {
+                  "passage_id": "p2-b8-l0",
+                  "start": 0,
+                  "end": 102
+                },
+                {
+                  "passage_id": "p2-b8-l1",
+                  "start": 0,
+                  "end": 100
+                },
+                {
+                  "passage_id": "p2-b9-l0",
+                  "start": 0,
+                  "end": 100
+                },
+                {
+                  "passage_id": "p2-b9-l1",
+                  "start": 0,
+                  "end": 76
+                }
+              ]
+            },
+            {
+              "text": "Use the supplied usable seats per vehicle, including the wheelchair space; do not subtract seats again. A vehicle serves only one destination loop at a time.",
+              "refs": [
+                {
+                  "passage_id": "p1-b13-l0",
+                  "start": 0,
+                  "end": 96
+                },
+                {
+                  "passage_id": "p1-b13-l1",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p1-b13-l2",
+                  "start": 0,
+                  "end": 62
+                },
+                {
+                  "passage_id": "p2-b2-l0",
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "passage_id": "p2-b2-l1",
+                  "start": 0,
+                  "end": 18
+                },
+                {
+                  "passage_id": "p2-b2-l2",
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "passage_id": "p2-b2-l3",
+                  "start": 0,
+                  "end": 14
+                },
+                {
+                  "passage_id": "p2-b3-l0",
+                  "start": 0,
+                  "end": 15
+                },
+                {
+                  "passage_id": "p2-b3-l1",
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "passage_id": "p2-b3-l2",
+                  "start": 0,
+                  "end": 2
+                },
+                {
+                  "passage_id": "p2-b3-l3",
+                  "start": 0,
+                  "end": 19
+                },
+                {
+                  "passage_id": "p2-b4-l0",
+                  "start": 0,
+                  "end": 19
+                },
+                {
+                  "passage_id": "p2-b4-l1",
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "passage_id": "p2-b4-l2",
+                  "start": 0,
+                  "end": 1
+                },
+                {
+                  "passage_id": "p2-b4-l3",
+                  "start": 0,
+                  "end": 18
+                },
+                {
+                  "passage_id": "p2-b5-l0",
+                  "start": 0,
+                  "end": 108
+                },
+                {
+                  "passage_id": "p2-b5-l1",
+                  "start": 0,
+                  "end": 102
+                },
+                {
+                  "passage_id": "p2-b5-l2",
+                  "start": 0,
+                  "end": 80
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Calculate capacity and unmet demand by route."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No experiment or data collection."
+            },
+            "analysis_writing": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Compare scenarios and explain compromise."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Check route-level arithmetic and constraints."
+            },
+            "integration": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Combine schedule and demand results."
+            }
+          },
+          "compute": {
+            "factors": [
+              {
+                "label": "Operating models",
+                "value": 2
+              },
+              {
+                "label": "Destinations",
+                "value": 3
+              },
+              {
+                "label": "Demand scenarios",
+                "value": 2
+              }
+            ],
+            "unit": "Model-destination-scenario results",
+            "dimensions": "Two model alternatives, three destinations and two demand scenarios.",
+            "sequential": "Capacity follows the schedules; unmet demand then compares capacity with demand.",
+            "reuse": "Reuse Task 1 results and Task 2a schedules.",
+            "assumptions": "Count the scenario results once; do not treat reused inputs as new calculations."
+          },
+          "compute_count_confirmed": false
+        }
+      ],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "2. Design a feasible service",
+      "description": "Develop the required schedules for both operating models, then calculate route-specific capacity and unmet demand.",
+      "deliverables": [
+        {
+          "text": "For each operating model, provide a repeating route sequence and departure and return times for every available vehicle throughout the four-hour shift. No trip may return after 2 a.m.; explain how the schedule covers all three destinations.",
+          "refs": [
+            {
+              "passage_id": "p2-b11-l0",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p2-b11-l1",
+              "start": 0,
+              "end": 105
+            },
+            {
+              "passage_id": "p2-b11-l2",
+              "start": 0,
+              "end": 30
+            }
+          ]
+        },
+        {
+          "text": "Use the supplied vehicle counts, capacities and operating-model alternatives. Do not combine models or add vehicles; include the complete return journey when determining trip duration.",
+          "refs": [
+            {
+              "passage_id": "p1-b6-l0",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p1-b6-l1",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p1-b6-l2",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p1-b6-l3",
+              "start": 0,
+              "end": 10
+            },
+            {
+              "passage_id": "p1-b13-l0",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p1-b13-l1",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p1-b13-l2",
+              "start": 0,
+              "end": 62
+            },
+            {
+              "passage_id": "p2-b2-l0",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "passage_id": "p2-b2-l1",
+              "start": 0,
+              "end": 18
+            },
+            {
+              "passage_id": "p2-b2-l2",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "passage_id": "p2-b2-l3",
+              "start": 0,
+              "end": 14
+            },
+            {
+              "passage_id": "p2-b3-l0",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "passage_id": "p2-b3-l1",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "passage_id": "p2-b3-l2",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "passage_id": "p2-b3-l3",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "passage_id": "p2-b4-l0",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "passage_id": "p2-b4-l1",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "passage_id": "p2-b4-l2",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "passage_id": "p2-b4-l3",
+              "start": 0,
+              "end": 18
+            },
+            {
+              "passage_id": "p2-b5-l0",
+              "start": 0,
+              "end": 108
+            },
+            {
+              "passage_id": "p2-b5-l1",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p2-b5-l2",
+              "start": 0,
+              "end": 80
+            }
+          ]
+        },
+        {
+          "text": "For both schedules, calculate seats offered per destination per night. Using Task 1 demand figures, report unmet demand for normal and stress scenarios; do not transfer spare seats between routes. Identify who would be least well served and justify any compromise.",
+          "refs": [
+            {
+              "passage_id": "p2-b12-l0",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p2-b12-l1",
+              "start": 0,
+              "end": 99
+            },
+            {
+              "passage_id": "p2-b12-l2",
+              "start": 0,
+              "end": 89
+            },
+            {
+              "passage_id": "p2-b12-l3",
+              "start": 0,
+              "end": 11
+            },
+            {
+              "passage_id": "p2-b8-l0",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p2-b8-l1",
+              "start": 0,
+              "end": 100
+            },
+            {
+              "passage_id": "p2-b9-l0",
+              "start": 0,
+              "end": 100
+            },
+            {
+              "passage_id": "p2-b9-l1",
+              "start": 0,
+              "end": 76
+            }
+          ]
+        },
+        {
+          "text": "Use the supplied usable seats per vehicle, including the wheelchair space; do not subtract seats again. A vehicle serves only one destination loop at a time.",
+          "refs": [
+            {
+              "passage_id": "p1-b13-l0",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p1-b13-l1",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p1-b13-l2",
+              "start": 0,
+              "end": 62
+            },
+            {
+              "passage_id": "p2-b2-l0",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "passage_id": "p2-b2-l1",
+              "start": 0,
+              "end": 18
+            },
+            {
+              "passage_id": "p2-b2-l2",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "passage_id": "p2-b2-l3",
+              "start": 0,
+              "end": 14
+            },
+            {
+              "passage_id": "p2-b3-l0",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "passage_id": "p2-b3-l1",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "passage_id": "p2-b3-l2",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "passage_id": "p2-b3-l3",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "passage_id": "p2-b4-l0",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "passage_id": "p2-b4-l1",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "passage_id": "p2-b4-l2",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "passage_id": "p2-b4-l3",
+              "start": 0,
+              "end": 18
+            },
+            {
+              "passage_id": "p2-b5-l0",
+              "start": 0,
+              "end": 108
+            },
+            {
+              "passage_id": "p2-b5-l1",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p2-b5-l2",
+              "start": 0,
+              "end": 80
+            }
+          ]
+        }
+      ],
+      "id": "pkg-002",
+      "refs": [
+        {
+          "passage_id": "p2-b11-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p2-b11-l1",
+          "start": 0,
+          "end": 105
+        },
+        {
+          "passage_id": "p2-b11-l2",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "passage_id": "p1-b6-l0",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p1-b6-l1",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p1-b6-l2",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p1-b6-l3",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "passage_id": "p1-b13-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p1-b13-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b13-l2",
+          "start": 0,
+          "end": 62
+        },
+        {
+          "passage_id": "p2-b2-l0",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p2-b2-l1",
+          "start": 0,
+          "end": 18
+        },
+        {
+          "passage_id": "p2-b2-l2",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p2-b2-l3",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "passage_id": "p2-b3-l0",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p2-b3-l1",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "passage_id": "p2-b3-l2",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p2-b3-l3",
+          "start": 0,
+          "end": 19
+        },
+        {
+          "passage_id": "p2-b4-l0",
+          "start": 0,
+          "end": 19
+        },
+        {
+          "passage_id": "p2-b4-l1",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "passage_id": "p2-b4-l2",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "passage_id": "p2-b4-l3",
+          "start": 0,
+          "end": 18
+        },
+        {
+          "passage_id": "p2-b5-l0",
+          "start": 0,
+          "end": 108
+        },
+        {
+          "passage_id": "p2-b5-l1",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p2-b5-l2",
+          "start": 0,
+          "end": 80
+        },
+        {
+          "passage_id": "p2-b12-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p2-b12-l1",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p2-b12-l2",
+          "start": 0,
+          "end": 89
+        },
+        {
+          "passage_id": "p2-b12-l3",
+          "start": 0,
+          "end": 11
+        },
+        {
+          "passage_id": "p2-b8-l0",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p2-b8-l1",
+          "start": 0,
+          "end": 100
+        },
+        {
+          "passage_id": "p2-b9-l0",
+          "start": 0,
+          "end": 100
+        },
+        {
+          "passage_id": "p2-b9-l1",
+          "start": 0,
+          "end": 76
+        }
+      ],
+      "context_refs": [],
+      "category": "assignable",
+      "owner": "sample-member-1",
+      "effort": 22,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [
+        {
+          "id": "task-003-001",
+          "title": "3a. Calculate model costs and budget fit",
+          "origin": "stated",
+          "necessity": "Required independent comparison of both models’ pilot costs against the budget.",
+          "refs": [
+            {
+              "passage_id": "p2-b14-l0",
+              "start": 0,
+              "end": 103
+            },
+            {
+              "passage_id": "p2-b14-l1",
+              "start": 0,
+              "end": 101
+            },
+            {
+              "passage_id": "p2-b14-l2",
+              "start": 0,
+              "end": 19
+            }
+          ],
+          "criteria": [
+            {
+              "text": "For both models calculate operating cost, contingency and total pilot cost; state which meet the $12,000 limit and show remaining budget or shortfall. Keep this comparison independent of the final model choice.",
+              "refs": [
+                {
+                  "passage_id": "p2-b14-l0",
+                  "start": 0,
+                  "end": 103
+                },
+                {
+                  "passage_id": "p2-b14-l1",
+                  "start": 0,
+                  "end": 101
+                },
+                {
+                  "passage_id": "p2-b14-l2",
+                  "start": 0,
+                  "end": 19
+                }
+              ]
+            },
+            {
+              "text": "Use the stated full-shift, 12-night vehicle costs, 10% operating-cost contingency and one-time $900 signage and communications reserve; no other compulsory costs are assumed.",
+              "refs": [
+                {
+                  "passage_id": "p2-b5-l0",
+                  "start": 0,
+                  "end": 108
+                },
+                {
+                  "passage_id": "p2-b5-l1",
+                  "start": 0,
+                  "end": 102
+                },
+                {
+                  "passage_id": "p2-b5-l2",
+                  "start": 0,
+                  "end": 80
+                },
+                {
+                  "passage_id": "p2-b6-l0",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p2-b6-l1",
+                  "start": 0,
+                  "end": 97
+                },
+                {
+                  "passage_id": "p2-b6-l2",
+                  "start": 0,
+                  "end": 29
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Apply the supplied cost formula to both models."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No experiment or data collection."
+            },
+            "analysis_writing": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Explain budget fit and comparison."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Check formula, units and budget balance."
+            },
+            "integration": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "Comparison is explicitly independent of choice."
+            }
+          },
+          "compute": {
+            "factors": [
+              {
+                "label": "Operating models",
+                "value": 2
+              }
+            ],
+            "unit": "Model pilot-cost calculation",
+            "dimensions": "Two models; each cost covers all vehicles and 12 full four-hour shifts.",
+            "sequential": "Apply the stated operating-cost formula, then contingency and reserve.",
+            "reuse": "Reuse supplied rates and vehicle counts; Task 3b reuses these total costs.",
+            "assumptions": "Only costs specified in the brief are included."
+          },
+          "compute_count_confirmed": false
+        },
+        {
+          "id": "task-003-002",
+          "title": "3b. Estimate cost per served ride",
+          "origin": "stated",
+          "necessity": "Required cost-per-served-ride estimate for each destination and scenario.",
+          "refs": [
+            {
+              "passage_id": "p2-b15-l0",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p2-b15-l1",
+              "start": 0,
+              "end": 105
+            },
+            {
+              "passage_id": "p2-b15-l2",
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Using Task 2 schedules, estimate cost per served ride over the pilot for each destination. Served rides per night equal the smaller of requests and seats offered. State that the result is an estimate, not measured ridership, and compare normal and stress demand.",
+              "refs": [
+                {
+                  "passage_id": "p2-b15-l0",
+                  "start": 0,
+                  "end": 97
+                },
+                {
+                  "passage_id": "p2-b15-l1",
+                  "start": 0,
+                  "end": 105
+                },
+                {
+                  "passage_id": "p2-b15-l2",
+                  "start": 0,
+                  "end": 60
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Calculate destination-specific served rides and cost."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "Uses estimates; no pilot data collection."
+            },
+            "analysis_writing": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Compare the scenarios and qualify estimates."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Check served-ride rule and units."
+            },
+            "integration": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Combine cost, demand and schedule results."
+            }
+          },
+          "compute": {
+            "factors": [
+              {
+                "label": "Operating models",
+                "value": 2
+              },
+              {
+                "label": "Destinations",
+                "value": 3
+              },
+              {
+                "label": "Demand scenarios",
+                "value": 2
+              }
+            ],
+            "unit": "Model-destination-scenario estimate",
+            "dimensions": "Both model schedules, three destinations and normal and stress demand.",
+            "sequential": "Use Task 2 capacity and demand before estimating served rides and cost.",
+            "reuse": "Reuse Task 1 demand, Task 2 schedules and Task 3a costs.",
+            "assumptions": "No measured ridership or additional cost inputs are implied."
+          },
+          "compute_count_confirmed": false
+        }
+      ],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "3. Build the budget",
+      "description": "Compare both models against the pilot budget and estimate cost per served ride using the schedules.",
+      "deliverables": [
+        {
+          "text": "For both models calculate operating cost, contingency and total pilot cost; state which meet the $12,000 limit and show remaining budget or shortfall. Keep this comparison independent of the final model choice.",
+          "refs": [
+            {
+              "passage_id": "p2-b14-l0",
+              "start": 0,
+              "end": 103
+            },
+            {
+              "passage_id": "p2-b14-l1",
+              "start": 0,
+              "end": 101
+            },
+            {
+              "passage_id": "p2-b14-l2",
+              "start": 0,
+              "end": 19
+            }
+          ]
+        },
+        {
+          "text": "Use the stated full-shift, 12-night vehicle costs, 10% operating-cost contingency and one-time $900 signage and communications reserve; no other compulsory costs are assumed.",
+          "refs": [
+            {
+              "passage_id": "p2-b5-l0",
+              "start": 0,
+              "end": 108
+            },
+            {
+              "passage_id": "p2-b5-l1",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p2-b5-l2",
+              "start": 0,
+              "end": 80
+            },
+            {
+              "passage_id": "p2-b6-l0",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p2-b6-l1",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p2-b6-l2",
+              "start": 0,
+              "end": 29
+            }
+          ]
+        },
+        {
+          "text": "Using Task 2 schedules, estimate cost per served ride over the pilot for each destination. Served rides per night equal the smaller of requests and seats offered. State that the result is an estimate, not measured ridership, and compare normal and stress demand.",
+          "refs": [
+            {
+              "passage_id": "p2-b15-l0",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p2-b15-l1",
+              "start": 0,
+              "end": 105
+            },
+            {
+              "passage_id": "p2-b15-l2",
+              "start": 0,
+              "end": 60
+            }
+          ]
+        }
+      ],
+      "id": "pkg-003",
+      "refs": [
+        {
+          "passage_id": "p2-b14-l0",
+          "start": 0,
+          "end": 103
+        },
+        {
+          "passage_id": "p2-b14-l1",
+          "start": 0,
+          "end": 101
+        },
+        {
+          "passage_id": "p2-b14-l2",
+          "start": 0,
+          "end": 19
+        },
+        {
+          "passage_id": "p2-b5-l0",
+          "start": 0,
+          "end": 108
+        },
+        {
+          "passage_id": "p2-b5-l1",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p2-b5-l2",
+          "start": 0,
+          "end": 80
+        },
+        {
+          "passage_id": "p2-b6-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p2-b6-l1",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p2-b6-l2",
+          "start": 0,
+          "end": 29
+        },
+        {
+          "passage_id": "p2-b15-l0",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p2-b15-l1",
+          "start": 0,
+          "end": 105
+        },
+        {
+          "passage_id": "p2-b15-l2",
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "context_refs": [],
+      "category": "assignable",
+      "owner": "sample-member-1",
+      "effort": 15,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [
+        {
+          "id": "task-004-001",
+          "title": "4a. Describe the rider journey",
+          "origin": "stated",
+          "necessity": "Required storyboard or flow diagram addressing all four comments and disruption cases.",
+          "refs": [
+            {
+              "passage_id": "p3-b11-l0",
+              "start": 0,
+              "end": 104
+            },
+            {
+              "passage_id": "p3-b11-l1",
+              "start": 0,
+              "end": 100
+            },
+            {
+              "passage_id": "p3-b11-l2",
+              "start": 0,
+              "end": 69
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Describe steps from finding the service through boarding and arrival in a simple storyboard or flow diagram. Address all four rider comments and show what a rider does when a departure is full or missed. Do not promise vehicles or services outside the budget.",
+              "refs": [
+                {
+                  "passage_id": "p3-b11-l0",
+                  "start": 0,
+                  "end": 104
+                },
+                {
+                  "passage_id": "p3-b11-l1",
+                  "start": 0,
+                  "end": 100
+                },
+                {
+                  "passage_id": "p3-b11-l2",
+                  "start": 0,
+                  "end": 69
+                },
+                {
+                  "passage_id": "p3-b5-l0",
+                  "start": 0,
+                  "end": 66
+                },
+                {
+                  "passage_id": "p3-b5-l1",
+                  "start": 0,
+                  "end": 6
+                },
+                {
+                  "passage_id": "p3-b6-l0",
+                  "start": 0,
+                  "end": 45
+                },
+                {
+                  "passage_id": "p3-b7-l0",
+                  "start": 0,
+                  "end": 56
+                },
+                {
+                  "passage_id": "p3-b7-l1",
+                  "start": 0,
+                  "end": 43
+                },
+                {
+                  "passage_id": "p3-b7-l2",
+                  "start": 0,
+                  "end": 21
+                },
+                {
+                  "passage_id": "p3-b8-l0",
+                  "start": 0,
+                  "end": 52
+                },
+                {
+                  "passage_id": "p3-b8-l1",
+                  "start": 0,
+                  "end": 44
+                },
+                {
+                  "passage_id": "p3-b8-l2",
+                  "start": 0,
+                  "end": 11
+                },
+                {
+                  "passage_id": "p3-b9-l0",
+                  "start": 0,
+                  "end": 63
+                },
+                {
+                  "passage_id": "p3-b9-l1",
+                  "start": 0,
+                  "end": 44
+                },
+                {
+                  "passage_id": "p3-b9-l2",
+                  "start": 0,
+                  "end": 6
+                }
+              ]
+            },
+            {
+              "text": "Treat comments as fictional design prompts, not a representative survey; do not invent interview results or claim the comments establish prevalence.",
+              "refs": [
+                {
+                  "passage_id": "p3-b3-l0",
+                  "start": 0,
+                  "end": 93
+                },
+                {
+                  "passage_id": "p3-b3-l1",
+                  "start": 0,
+                  "end": 74
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Develop the end-to-end journey and contingencies."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No rider study is required."
+            },
+            "analysis_writing": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Address four distinct constraints clearly."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Check each comment and budget boundary."
+            },
+            "integration": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Connect journey stages and contingencies."
+            }
+          },
+          "compute": {
+            "factors": [],
+            "unit": "Design work",
+            "dimensions": "Four supplied rider prompts and the stated full-or-missed departure cases.",
+            "sequential": "Journey stages are organized from finding the service to arrival.",
+            "reuse": "Reuse the supplied rider comments and design constraints.",
+            "assumptions": "No external rider evidence or research is required."
+          },
+          "compute_count_confirmed": false
+        }
+      ],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "4. Design the rider journey",
+      "description": "Develop the required rider journey storyboard or flow diagram, addressing the supplied comments and full-or-missed departure cases.",
+      "deliverables": [
+        {
+          "text": "Describe steps from finding the service through boarding and arrival in a simple storyboard or flow diagram. Address all four rider comments and show what a rider does when a departure is full or missed. Do not promise vehicles or services outside the budget.",
+          "refs": [
+            {
+              "passage_id": "p3-b11-l0",
+              "start": 0,
+              "end": 104
+            },
+            {
+              "passage_id": "p3-b11-l1",
+              "start": 0,
+              "end": 100
+            },
+            {
+              "passage_id": "p3-b11-l2",
+              "start": 0,
+              "end": 69
+            },
+            {
+              "passage_id": "p3-b5-l0",
+              "start": 0,
+              "end": 66
+            },
+            {
+              "passage_id": "p3-b5-l1",
+              "start": 0,
+              "end": 6
+            },
+            {
+              "passage_id": "p3-b6-l0",
+              "start": 0,
+              "end": 45
+            },
+            {
+              "passage_id": "p3-b7-l0",
+              "start": 0,
+              "end": 56
+            },
+            {
+              "passage_id": "p3-b7-l1",
+              "start": 0,
+              "end": 43
+            },
+            {
+              "passage_id": "p3-b7-l2",
+              "start": 0,
+              "end": 21
+            },
+            {
+              "passage_id": "p3-b8-l0",
+              "start": 0,
+              "end": 52
+            },
+            {
+              "passage_id": "p3-b8-l1",
+              "start": 0,
+              "end": 44
+            },
+            {
+              "passage_id": "p3-b8-l2",
+              "start": 0,
+              "end": 11
+            },
+            {
+              "passage_id": "p3-b9-l0",
+              "start": 0,
+              "end": 63
+            },
+            {
+              "passage_id": "p3-b9-l1",
+              "start": 0,
+              "end": 44
+            },
+            {
+              "passage_id": "p3-b9-l2",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        },
+        {
+          "text": "Treat comments as fictional design prompts, not a representative survey; do not invent interview results or claim the comments establish prevalence.",
+          "refs": [
+            {
+              "passage_id": "p3-b3-l0",
+              "start": 0,
+              "end": 93
+            },
+            {
+              "passage_id": "p3-b3-l1",
+              "start": 0,
+              "end": 74
+            }
+          ]
+        }
+      ],
+      "id": "pkg-004",
+      "refs": [
+        {
+          "passage_id": "p3-b11-l0",
+          "start": 0,
+          "end": 104
+        },
+        {
+          "passage_id": "p3-b11-l1",
+          "start": 0,
+          "end": 100
+        },
+        {
+          "passage_id": "p3-b11-l2",
+          "start": 0,
+          "end": 69
+        },
+        {
+          "passage_id": "p3-b5-l0",
+          "start": 0,
+          "end": 66
+        },
+        {
+          "passage_id": "p3-b5-l1",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "passage_id": "p3-b6-l0",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "passage_id": "p3-b7-l0",
+          "start": 0,
+          "end": 56
+        },
+        {
+          "passage_id": "p3-b7-l1",
+          "start": 0,
+          "end": 43
+        },
+        {
+          "passage_id": "p3-b7-l2",
+          "start": 0,
+          "end": 21
+        },
+        {
+          "passage_id": "p3-b8-l0",
+          "start": 0,
+          "end": 52
+        },
+        {
+          "passage_id": "p3-b8-l1",
+          "start": 0,
+          "end": 44
+        },
+        {
+          "passage_id": "p3-b8-l2",
+          "start": 0,
+          "end": 11
+        },
+        {
+          "passage_id": "p3-b9-l0",
+          "start": 0,
+          "end": 63
+        },
+        {
+          "passage_id": "p3-b9-l1",
+          "start": 0,
+          "end": 44
+        },
+        {
+          "passage_id": "p3-b9-l2",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "passage_id": "p3-b3-l0",
+          "start": 0,
+          "end": 93
+        },
+        {
+          "passage_id": "p3-b3-l1",
+          "start": 0,
+          "end": 74
+        }
+      ],
+      "context_refs": [],
+      "category": "assignable",
+      "owner": "sample-member-2",
+      "effort": 10,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [
+        {
+          "id": "task-005-001",
+          "title": "5a. Define four success measures",
+          "origin": "stated",
+          "necessity": "Required measures for demand served, waiting, accessibility and cost.",
+          "refs": [
+            {
+              "passage_id": "p3-b14-l0",
+              "start": 0,
+              "end": 99
+            },
+            {
+              "passage_id": "p3-b14-l1",
+              "start": 0,
+              "end": 95
+            },
+            {
+              "passage_id": "p3-b14-l2",
+              "start": 0,
+              "end": 23
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Define four success measures covering demand served, waiting, accessibility and cost. For each provide a measurement method, proposed target and one limitation; distinguish proposed targets from facts supplied in the brief.",
+              "refs": [
+                {
+                  "passage_id": "p3-b14-l0",
+                  "start": 0,
+                  "end": 99
+                },
+                {
+                  "passage_id": "p3-b14-l1",
+                  "start": 0,
+                  "end": 95
+                },
+                {
+                  "passage_id": "p3-b14-l2",
+                  "start": 0,
+                  "end": 23
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Specify methods and targets for four measures."
+            },
+            "experiment_preparation": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Plan feasible measurement for a four-week pilot."
+            },
+            "analysis_writing": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Explain targets and limitations."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Check coverage of all four required domains."
+            },
+            "integration": {
+              "low": 0,
+              "likely": 1,
+              "high": 2,
+              "rationale": "Relate measures to the proposed service."
+            }
+          },
+          "compute": {
+            "factors": [
+              {
+                "label": "Success-measure domains",
+                "value": 4
+              }
+            ],
+            "unit": "Proposed pilot measure",
+            "dimensions": "Four specified domains; the brief supplies no fixed numerical targets.",
+            "sequential": "Each measure needs its own method, proposed target and limitation.",
+            "reuse": "Measures inform the Task 5b review process and Task 6 recommendation.",
+            "assumptions": "Targets are proposals, not facts mandated by the brief."
+          },
+          "compute_count_confirmed": false
+        },
+        {
+          "id": "task-005-002",
+          "title": "5b. Design data collection and weekly review",
+          "origin": "stated",
+          "necessity": "Required minimal collection sheet, access and deletion rules, weekly review and decision rule.",
+          "refs": [
+            {
+              "passage_id": "p3-b15-l0",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p3-b15-l1",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p3-b15-l2",
+              "start": 0,
+              "end": 95
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Design a minimal data-collection sheet and weekly review process. Specify fields collected, who needs access, when individual-level data is deleted, and a rule for continuing, adjusting or stopping the pilot. Do not collect names or trip histories by default.",
+              "refs": [
+                {
+                  "passage_id": "p3-b15-l0",
+                  "start": 0,
+                  "end": 96
+                },
+                {
+                  "passage_id": "p3-b15-l1",
+                  "start": 0,
+                  "end": 96
+                },
+                {
+                  "passage_id": "p3-b15-l2",
+                  "start": 0,
+                  "end": 95
+                }
+              ]
+            },
+            {
+              "text": "Collect only data needed to evaluate the pilot; do not claim fictional comments are representative evidence.",
+              "refs": [
+                {
+                  "passage_id": "p3-b3-l0",
+                  "start": 0,
+                  "end": 93
+                },
+                {
+                  "passage_id": "p3-b3-l1",
+                  "start": 0,
+                  "end": 74
+                },
+                {
+                  "passage_id": "p3-b9-l0",
+                  "start": 0,
+                  "end": 63
+                },
+                {
+                  "passage_id": "p3-b9-l1",
+                  "start": 0,
+                  "end": 44
+                },
+                {
+                  "passage_id": "p3-b9-l2",
+                  "start": 0,
+                  "end": 6
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 3,
+              "likely": 5,
+              "high": 8,
+              "rationale": "Design linked fields, access, deletion and review rules."
+            },
+            "experiment_preparation": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Prepare a practical four-week pilot process."
+            },
+            "analysis_writing": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Explain review cadence and decision rule."
+            },
+            "verification": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Check data minimization and privacy constraints."
+            },
+            "integration": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Link collected fields to success measures."
+            }
+          },
+          "compute": {
+            "factors": [],
+            "unit": "Pilot process design",
+            "dimensions": "A minimal collection sheet and weekly review for the four-week pilot.",
+            "sequential": "Collection feeds weekly review and the continue-adjust-stop decision.",
+            "reuse": "Align the fields and review with Task 5a measures.",
+            "assumptions": "No actual data collection or external research is required."
+          },
+          "compute_count_confirmed": false
+        }
+      ],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "5. Plan a measurable pilot",
+      "description": "Define four measurable success indicators and a minimal, privacy-conscious data and review plan.",
+      "deliverables": [
+        {
+          "text": "Define four success measures covering demand served, waiting, accessibility and cost. For each provide a measurement method, proposed target and one limitation; distinguish proposed targets from facts supplied in the brief.",
+          "refs": [
+            {
+              "passage_id": "p3-b14-l0",
+              "start": 0,
+              "end": 99
+            },
+            {
+              "passage_id": "p3-b14-l1",
+              "start": 0,
+              "end": 95
+            },
+            {
+              "passage_id": "p3-b14-l2",
+              "start": 0,
+              "end": 23
+            }
+          ]
+        },
+        {
+          "text": "Design a minimal data-collection sheet and weekly review process. Specify fields collected, who needs access, when individual-level data is deleted, and a rule for continuing, adjusting or stopping the pilot. Do not collect names or trip histories by default.",
+          "refs": [
+            {
+              "passage_id": "p3-b15-l0",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p3-b15-l1",
+              "start": 0,
+              "end": 96
+            },
+            {
+              "passage_id": "p3-b15-l2",
+              "start": 0,
+              "end": 95
+            }
+          ]
+        },
+        {
+          "text": "Collect only data needed to evaluate the pilot; do not claim fictional comments are representative evidence.",
+          "refs": [
+            {
+              "passage_id": "p3-b3-l0",
+              "start": 0,
+              "end": 93
+            },
+            {
+              "passage_id": "p3-b3-l1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "passage_id": "p3-b9-l0",
+              "start": 0,
+              "end": 63
+            },
+            {
+              "passage_id": "p3-b9-l1",
+              "start": 0,
+              "end": 44
+            },
+            {
+              "passage_id": "p3-b9-l2",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "id": "pkg-005",
+      "refs": [
+        {
+          "passage_id": "p3-b14-l0",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p3-b14-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p3-b14-l2",
+          "start": 0,
+          "end": 23
+        },
+        {
+          "passage_id": "p3-b15-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p3-b15-l1",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p3-b15-l2",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p3-b3-l0",
+          "start": 0,
+          "end": 93
+        },
+        {
+          "passage_id": "p3-b3-l1",
+          "start": 0,
+          "end": 74
+        },
+        {
+          "passage_id": "p3-b9-l0",
+          "start": 0,
+          "end": 63
+        },
+        {
+          "passage_id": "p3-b9-l1",
+          "start": 0,
+          "end": 44
+        },
+        {
+          "passage_id": "p3-b9-l2",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "context_refs": [],
+      "category": "assignable",
+      "owner": "sample-member-2",
+      "effort": 27,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [
+        {
+          "id": "task-006-001",
+          "title": "6a. Compare models and recommend one",
+          "origin": "stated",
+          "necessity": "Required decision table, recommendation, drawback and reconciliation of prior claims.",
+          "refs": [
+            {
+              "passage_id": "p3-b17-l0",
+              "start": 0,
+              "end": 94
+            },
+            {
+              "passage_id": "p3-b17-l1",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p3-b17-l2",
+              "start": 0,
+              "end": 88
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Compare both models in a short decision table using capacity, budget, accessibility and reliability. Recommend one model and explain its main drawback. Use results from Tasks 1–3 and proposals from Tasks 4–5; resolve schedule, cost or claim inconsistencies. Make the choice consistent with the brief’s goal of a student-usable service within budget and evaluable after the four-week pilot.",
+              "refs": [
+                {
+                  "passage_id": "p3-b17-l0",
+                  "start": 0,
+                  "end": 94
+                },
+                {
+                  "passage_id": "p3-b17-l1",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p3-b17-l2",
+                  "start": 0,
+                  "end": 88
+                },
+                {
+                  "passage_id": "p1-b6-l0",
+                  "start": 0,
+                  "end": 102
+                },
+                {
+                  "passage_id": "p1-b6-l1",
+                  "start": 0,
+                  "end": 97
+                },
+                {
+                  "passage_id": "p1-b6-l2",
+                  "start": 0,
+                  "end": 97
+                },
+                {
+                  "passage_id": "p1-b6-l3",
+                  "start": 0,
+                  "end": 10
+                },
+                {
+                  "passage_id": "p1-b3-l0",
+                  "start": 0,
+                  "end": 101
+                },
+                {
+                  "passage_id": "p1-b3-l1",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p1-b3-l2",
+                  "start": 0,
+                  "end": 41
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Build a concise comparison from completed work."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No experiment or data collection."
+            },
+            "analysis_writing": {
+              "low": 3,
+              "likely": 5,
+              "high": 8,
+              "rationale": "Weigh four criteria and justify a choice."
+            },
+            "verification": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Resolve cross-task inconsistencies and claims."
+            },
+            "integration": {
+              "low": 3,
+              "likely": 5,
+              "high": 8,
+              "rationale": "Synthesize results and proposals from Tasks 1–5."
+            }
+          },
+          "compute": {
+            "factors": [],
+            "unit": "Decision synthesis",
+            "dimensions": "Two model alternatives compared across four named criteria.",
+            "sequential": "Requires the results and proposals from Tasks 1–5.",
+            "reuse": "Reuse completed analyses; do not recalculate or treat them as new fits.",
+            "assumptions": "The comparison uses the assignment’s stated criteria."
+          },
+          "compute_count_confirmed": false
+        },
+        {
+          "id": "task-006-002",
+          "title": "6b. Write the decision memo",
+          "origin": "stated",
+          "necessity": "Required 150-word final memo with model, total cost, expected demand served and revisit conditions.",
+          "refs": [
+            {
+              "passage_id": "p3-b18-l0",
+              "start": 0,
+              "end": 94
+            },
+            {
+              "passage_id": "p3-b18-l1",
+              "start": 0,
+              "end": 79
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Write a 150-word decision memo stating the chosen model, total pilot cost, expected demand served and conditions for revisiting the decision. Finalize it after Tasks 1–5. Follow the shared submission format: one report of at most six pages plus a calculation sheet with visible formulas; label assumptions and units, show how conclusions were reached, and do not claim estimated capacity guarantees an individual rider a seat.",
+              "refs": [
+                {
+                  "passage_id": "p3-b18-l0",
+                  "start": 0,
+                  "end": 94
+                },
+                {
+                  "passage_id": "p3-b18-l1",
+                  "start": 0,
+                  "end": 79
+                },
+                {
+                  "passage_id": "p1-b15-l0",
+                  "start": 0,
+                  "end": 98
+                },
+                {
+                  "passage_id": "p1-b15-l1",
+                  "start": 0,
+                  "end": 95
+                },
+                {
+                  "passage_id": "p1-b15-l2",
+                  "start": 0,
+                  "end": 95
+                },
+                {
+                  "passage_id": "p1-b15-l3",
+                  "start": 0,
+                  "end": 24
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 1,
+              "likely": 1,
+              "high": 2,
+              "rationale": "Compose the specified concise memo."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No experiment or data collection."
+            },
+            "analysis_writing": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "State the decision and required evidence concisely."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 1,
+              "high": 2,
+              "rationale": "Check length and consistency with final results."
+            },
+            "integration": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Reuse the final decision and Task 1–5 results."
+            }
+          },
+          "compute": {
+            "factors": [],
+            "unit": "Decision memo",
+            "dimensions": "One 150-word memo containing four specified elements.",
+            "sequential": "Finalize after Tasks 1–5 as instructed.",
+            "reuse": "Reuse the selected model and completed cost and demand results.",
+            "assumptions": "No separate submission-assembly work is implied."
+          },
+          "compute_count_confirmed": false
+        },
+        {
+          "id": "task-004-002",
+          "title": "4b. Draft stop sign and service announcement",
+          "origin": "stated",
+          "necessity": "Required public-facing drafts with schedule-dependent fields, risk mitigations and recommended-model times.",
+          "refs": [
+            {
+              "passage_id": "p3-b12-l0",
+              "start": 0,
+              "end": 90
+            },
+            {
+              "passage_id": "p3-b12-l1",
+              "start": 0,
+              "end": 99
+            },
+            {
+              "passage_id": "p3-b12-l2",
+              "start": 0,
+              "end": 97
+            }
+          ],
+          "criteria": [
+            {
+              "text": "Draft essential information for a stop sign and short service announcement. Mark schedule-dependent fields clearly until Task 2 is complete; then use the recommended model’s actual times. Explain one accessibility risk and one privacy risk, with a practical mitigation for each.",
+              "refs": [
+                {
+                  "passage_id": "p3-b12-l0",
+                  "start": 0,
+                  "end": 90
+                },
+                {
+                  "passage_id": "p3-b12-l1",
+                  "start": 0,
+                  "end": 99
+                },
+                {
+                  "passage_id": "p3-b12-l2",
+                  "start": 0,
+                  "end": 97
+                },
+                {
+                  "passage_id": "p3-b5-l0",
+                  "start": 0,
+                  "end": 66
+                },
+                {
+                  "passage_id": "p3-b5-l1",
+                  "start": 0,
+                  "end": 6
+                },
+                {
+                  "passage_id": "p3-b6-l0",
+                  "start": 0,
+                  "end": 45
+                },
+                {
+                  "passage_id": "p3-b7-l0",
+                  "start": 0,
+                  "end": 56
+                },
+                {
+                  "passage_id": "p3-b7-l1",
+                  "start": 0,
+                  "end": 43
+                },
+                {
+                  "passage_id": "p3-b7-l2",
+                  "start": 0,
+                  "end": 21
+                },
+                {
+                  "passage_id": "p3-b8-l0",
+                  "start": 0,
+                  "end": 52
+                },
+                {
+                  "passage_id": "p3-b8-l1",
+                  "start": 0,
+                  "end": 44
+                },
+                {
+                  "passage_id": "p3-b8-l2",
+                  "start": 0,
+                  "end": 11
+                },
+                {
+                  "passage_id": "p3-b9-l0",
+                  "start": 0,
+                  "end": 63
+                },
+                {
+                  "passage_id": "p3-b9-l1",
+                  "start": 0,
+                  "end": 44
+                },
+                {
+                  "passage_id": "p3-b9-l2",
+                  "start": 0,
+                  "end": 6
+                }
+              ]
+            }
+          ],
+          "scores": {
+            "implementation": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Draft two concise rider-facing artifacts."
+            },
+            "experiment_preparation": {
+              "low": 0,
+              "likely": 0,
+              "high": 0,
+              "rationale": "No experiment or data collection."
+            },
+            "analysis_writing": {
+              "low": 2,
+              "likely": 3,
+              "high": 5,
+              "rationale": "Explain risks and practical mitigations."
+            },
+            "verification": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Check accessibility, privacy and final times."
+            },
+            "integration": {
+              "low": 1,
+              "likely": 2,
+              "high": 3,
+              "rationale": "Replace marked fields with final schedule times."
+            }
+          },
+          "compute": {
+            "factors": [],
+            "unit": "Content drafting",
+            "dimensions": "One stop sign draft and one short service announcement.",
+            "sequential": "Finalize schedule-dependent information after the recommendation and schedule are known.",
+            "reuse": "Reuse the rider constraints and chosen model’s actual schedule.",
+            "assumptions": "Drafting can begin with clearly marked unresolved time fields."
+          },
+          "compute_count_confirmed": false
+        }
+      ],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "6. Make the recommendation",
+      "description": "Integrate prior analyses and proposals into the model comparison, recommendation, final public-facing information and 150-word decision memo.",
+      "deliverables": [
+        {
+          "text": "Compare both models in a short decision table using capacity, budget, accessibility and reliability. Recommend one model and explain its main drawback. Use results from Tasks 1–3 and proposals from Tasks 4–5; resolve schedule, cost or claim inconsistencies. Make the choice consistent with the brief’s goal of a student-usable service within budget and evaluable after the four-week pilot.",
+          "refs": [
+            {
+              "passage_id": "p3-b17-l0",
+              "start": 0,
+              "end": 94
+            },
+            {
+              "passage_id": "p3-b17-l1",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p3-b17-l2",
+              "start": 0,
+              "end": 88
+            },
+            {
+              "passage_id": "p1-b6-l0",
+              "start": 0,
+              "end": 102
+            },
+            {
+              "passage_id": "p1-b6-l1",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p1-b6-l2",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p1-b6-l3",
+              "start": 0,
+              "end": 10
+            },
+            {
+              "passage_id": "p1-b3-l0",
+              "start": 0,
+              "end": 101
+            },
+            {
+              "passage_id": "p1-b3-l1",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p1-b3-l2",
+              "start": 0,
+              "end": 41
+            }
+          ]
+        },
+        {
+          "text": "Write a 150-word decision memo stating the chosen model, total pilot cost, expected demand served and conditions for revisiting the decision. Finalize it after Tasks 1–5. Follow the shared submission format: one report of at most six pages plus a calculation sheet with visible formulas; label assumptions and units, show how conclusions were reached, and do not claim estimated capacity guarantees an individual rider a seat.",
+          "refs": [
+            {
+              "passage_id": "p3-b18-l0",
+              "start": 0,
+              "end": 94
+            },
+            {
+              "passage_id": "p3-b18-l1",
+              "start": 0,
+              "end": 79
+            },
+            {
+              "passage_id": "p1-b15-l0",
+              "start": 0,
+              "end": 98
+            },
+            {
+              "passage_id": "p1-b15-l1",
+              "start": 0,
+              "end": 95
+            },
+            {
+              "passage_id": "p1-b15-l2",
+              "start": 0,
+              "end": 95
+            },
+            {
+              "passage_id": "p1-b15-l3",
+              "start": 0,
+              "end": 24
+            }
+          ]
+        },
+        {
+          "text": "Draft essential information for a stop sign and short service announcement. Mark schedule-dependent fields clearly until Task 2 is complete; then use the recommended model’s actual times. Explain one accessibility risk and one privacy risk, with a practical mitigation for each.",
+          "refs": [
+            {
+              "passage_id": "p3-b12-l0",
+              "start": 0,
+              "end": 90
+            },
+            {
+              "passage_id": "p3-b12-l1",
+              "start": 0,
+              "end": 99
+            },
+            {
+              "passage_id": "p3-b12-l2",
+              "start": 0,
+              "end": 97
+            },
+            {
+              "passage_id": "p3-b5-l0",
+              "start": 0,
+              "end": 66
+            },
+            {
+              "passage_id": "p3-b5-l1",
+              "start": 0,
+              "end": 6
+            },
+            {
+              "passage_id": "p3-b6-l0",
+              "start": 0,
+              "end": 45
+            },
+            {
+              "passage_id": "p3-b7-l0",
+              "start": 0,
+              "end": 56
+            },
+            {
+              "passage_id": "p3-b7-l1",
+              "start": 0,
+              "end": 43
+            },
+            {
+              "passage_id": "p3-b7-l2",
+              "start": 0,
+              "end": 21
+            },
+            {
+              "passage_id": "p3-b8-l0",
+              "start": 0,
+              "end": 52
+            },
+            {
+              "passage_id": "p3-b8-l1",
+              "start": 0,
+              "end": 44
+            },
+            {
+              "passage_id": "p3-b8-l2",
+              "start": 0,
+              "end": 11
+            },
+            {
+              "passage_id": "p3-b9-l0",
+              "start": 0,
+              "end": 63
+            },
+            {
+              "passage_id": "p3-b9-l1",
+              "start": 0,
+              "end": 44
+            },
+            {
+              "passage_id": "p3-b9-l2",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        }
+      ],
+      "id": "pkg-006",
+      "refs": [
+        {
+          "passage_id": "p3-b17-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b17-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p3-b17-l2",
+          "start": 0,
+          "end": 88
+        },
+        {
+          "passage_id": "p1-b6-l0",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p1-b6-l1",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p1-b6-l2",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p1-b6-l3",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "passage_id": "p1-b3-l0",
+          "start": 0,
+          "end": 101
+        },
+        {
+          "passage_id": "p1-b3-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b3-l2",
+          "start": 0,
+          "end": 41
+        },
+        {
+          "passage_id": "p3-b18-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b18-l1",
+          "start": 0,
+          "end": 79
+        },
+        {
+          "passage_id": "p1-b15-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b15-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l2",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l3",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "passage_id": "p3-b12-l0",
+          "start": 0,
+          "end": 90
+        },
+        {
+          "passage_id": "p3-b12-l1",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p3-b12-l2",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p3-b5-l0",
+          "start": 0,
+          "end": 66
+        },
+        {
+          "passage_id": "p3-b5-l1",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "passage_id": "p3-b6-l0",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "passage_id": "p3-b7-l0",
+          "start": 0,
+          "end": 56
+        },
+        {
+          "passage_id": "p3-b7-l1",
+          "start": 0,
+          "end": 43
+        },
+        {
+          "passage_id": "p3-b7-l2",
+          "start": 0,
+          "end": 21
+        },
+        {
+          "passage_id": "p3-b8-l0",
+          "start": 0,
+          "end": 52
+        },
+        {
+          "passage_id": "p3-b8-l1",
+          "start": 0,
+          "end": 44
+        },
+        {
+          "passage_id": "p3-b8-l2",
+          "start": 0,
+          "end": 11
+        },
+        {
+          "passage_id": "p3-b9-l0",
+          "start": 0,
+          "end": 63
+        },
+        {
+          "passage_id": "p3-b9-l1",
+          "start": 0,
+          "end": 44
+        },
+        {
+          "passage_id": "p3-b9-l2",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "context_refs": [],
+      "category": "assignable",
+      "owner": "sample-member-3",
+      "effort": 32,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b1",
+      "refs": [
+        {
+          "passage_id": "p1-b1-l0",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "passage_id": "p1-b1-l1",
+          "start": 0,
+          "end": 18
+        },
+        {
+          "passage_id": "p1-b1-l2",
+          "start": 0,
+          "end": 22
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b2",
+      "refs": [
+        {
+          "passage_id": "p1-b2-l0",
+          "start": 0,
+          "end": 57
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b4",
+      "refs": [
+        {
+          "passage_id": "p1-b4-l0",
+          "start": 0,
+          "end": 119
+        },
+        {
+          "passage_id": "p1-b4-l1",
+          "start": 0,
+          "end": 111
+        },
+        {
+          "passage_id": "p1-b4-l2",
+          "start": 0,
+          "end": 32
+        }
+      ],
+      "context_refs": [],
+      "category": "shared",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b5",
+      "refs": [
+        {
+          "passage_id": "p1-b5-l0",
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b7",
+      "refs": [
+        {
+          "passage_id": "p1-b7-l0",
+          "start": 0,
+          "end": 23
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b100001",
+      "refs": [
+        {
+          "passage_id": "p1-visual-1",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b9",
+      "refs": [
+        {
+          "passage_id": "p1-b9-l0",
+          "start": 0,
+          "end": 24
+        },
+        {
+          "passage_id": "p1-b9-l1",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "passage_id": "p1-b9-l2",
+          "start": 0,
+          "end": 28
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b10",
+      "refs": [
+        {
+          "passage_id": "p1-b10-l0",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "passage_id": "p1-b10-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b10-l2",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b11",
+      "refs": [
+        {
+          "passage_id": "p1-b11-l0",
+          "start": 0,
+          "end": 20
+        },
+        {
+          "passage_id": "p1-b11-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b11-l2",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b12",
+      "refs": [
+        {
+          "passage_id": "p1-b12-l0",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "passage_id": "p1-b12-l1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "passage_id": "p1-b12-l2",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b13",
+      "refs": [
+        {
+          "passage_id": "p1-b13-l0",
+          "start": 0,
+          "end": 96
+        },
+        {
+          "passage_id": "p1-b13-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b13-l2",
+          "start": 0,
+          "end": 62
+        }
+      ],
+      "context_refs": [],
+      "category": "shared",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b14",
+      "refs": [
+        {
+          "passage_id": "p1-b14-l0",
+          "start": 0,
+          "end": 23
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b15",
+      "refs": [
+        {
+          "passage_id": "p1-b15-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p1-b15-l1",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l2",
+          "start": 0,
+          "end": 95
+        },
+        {
+          "passage_id": "p1-b15-l3",
+          "start": 0,
+          "end": 24
+        }
+      ],
+      "context_refs": [],
+      "category": "shared",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 1",
+      "description": "Source page 1",
+      "deliverables": [],
+      "id": "source-ledger-p1-b0",
+      "refs": [
+        {
+          "passage_id": "p1-b0-l0",
+          "start": 0,
+          "end": 49
+        },
+        {
+          "passage_id": "p1-b0-l1",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b1",
+      "refs": [
+        {
+          "passage_id": "p2-b1-l0",
+          "start": 0,
+          "end": 28
+        },
+        {
+          "passage_id": "p2-b1-l1",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b100001",
+      "refs": [
+        {
+          "passage_id": "p2-visual-1",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b5",
+      "refs": [
+        {
+          "passage_id": "p2-b5-l0",
+          "start": 0,
+          "end": 108
+        },
+        {
+          "passage_id": "p2-b5-l1",
+          "start": 0,
+          "end": 102
+        },
+        {
+          "passage_id": "p2-b5-l2",
+          "start": 0,
+          "end": 80
+        }
+      ],
+      "context_refs": [],
+      "category": "shared",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b6",
+      "refs": [
+        {
+          "passage_id": "p2-b6-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p2-b6-l1",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p2-b6-l2",
+          "start": 0,
+          "end": 29
+        }
+      ],
+      "context_refs": [],
+      "category": "shared",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b7",
+      "refs": [
+        {
+          "passage_id": "p2-b7-l0",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b10",
+      "refs": [
+        {
+          "passage_id": "p2-b10-l0",
+          "start": 0,
+          "end": 28
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b13",
+      "refs": [
+        {
+          "passage_id": "p2-b13-l0",
+          "start": 0,
+          "end": 19
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 2",
+      "description": "Source page 2",
+      "deliverables": [],
+      "id": "source-ledger-p2-b0",
+      "refs": [
+        {
+          "passage_id": "p2-b0-l0",
+          "start": 0,
+          "end": 49
+        },
+        {
+          "passage_id": "p2-b0-l1",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b1",
+      "refs": [
+        {
+          "passage_id": "p3-b1-l0",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "passage_id": "p3-b1-l1",
+          "start": 0,
+          "end": 24
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b2",
+      "refs": [
+        {
+          "passage_id": "p3-b2-l0",
+          "start": 0,
+          "end": 14
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b3",
+      "refs": [
+        {
+          "passage_id": "p3-b3-l0",
+          "start": 0,
+          "end": 93
+        },
+        {
+          "passage_id": "p3-b3-l1",
+          "start": 0,
+          "end": 74
+        }
+      ],
+      "context_refs": [],
+      "category": "shared",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b100001",
+      "refs": [
+        {
+          "passage_id": "p3-visual-1",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b4",
+      "refs": [
+        {
+          "passage_id": "p3-b4-l0",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "passage_id": "p3-b4-l1",
+          "start": 0,
+          "end": 22
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b10",
+      "refs": [
+        {
+          "passage_id": "p3-b10-l0",
+          "start": 0,
+          "end": 27
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b13",
+      "refs": [
+        {
+          "passage_id": "p3-b13-l0",
+          "start": 0,
+          "end": 26
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b16",
+      "refs": [
+        {
+          "passage_id": "p3-b16-l0",
+          "start": 0,
+          "end": 26
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    },
+    {
+      "tasks": [],
+      "scope": "required",
+      "selected": true,
+      "alternative_group": null,
+      "owner_locked": false,
+      "estimate_stale": false,
+      "title": "Source page 3",
+      "description": "Source page 3",
+      "deliverables": [],
+      "id": "source-ledger-p3-b0",
+      "refs": [
+        {
+          "passage_id": "p3-b0-l0",
+          "start": 0,
+          "end": 49
+        },
+        {
+          "passage_id": "p3-b0-l1",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "context_refs": [],
+      "category": "context",
+      "owner": null,
+      "effort": 0,
+      "rationale": "",
+      "inseparable": false,
+      "needs_review": false
+    }
+  ],
+  "dependencies": [
+    {
+      "blocking": true,
+      "source": "pkg-001",
+      "target": "pkg-002",
+      "kind": "stated",
+      "explanation": "Task 2b requires the demand figures from Task 1. Schedule design can begin before that handoff.",
+      "refs": [
+        {
+          "passage_id": "p2-b12-l0",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p2-b12-l1",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p2-b12-l2",
+          "start": 0,
+          "end": 89
+        },
+        {
+          "passage_id": "p2-b12-l3",
+          "start": 0,
+          "end": 11
+        }
+      ],
+      "artifact": "Destination-level normal and stress demand figures."
+    },
+    {
+      "blocking": true,
+      "source": "pkg-002",
+      "target": "pkg-003",
+      "kind": "stated",
+      "explanation": "Task 3b uses Task 2 schedules; Task 3a can proceed before the schedule handoff.",
+      "refs": [
+        {
+          "passage_id": "p2-b15-l0",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p2-b15-l1",
+          "start": 0,
+          "end": 105
+        },
+        {
+          "passage_id": "p2-b15-l2",
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "artifact": "Both model schedules and route-specific seats offered per night."
+    },
+    {
+      "blocking": true,
+      "source": "pkg-001",
+      "target": "pkg-003",
+      "kind": "inferred",
+      "explanation": "Task 3b also requires demand inputs for its served-ride calculation; early cost work can proceed first.",
+      "refs": [
+        {
+          "passage_id": "p2-b15-l0",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p2-b15-l1",
+          "start": 0,
+          "end": 105
+        },
+        {
+          "passage_id": "p2-b15-l2",
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "artifact": "Destination-level normal and stress demand figures."
+    },
+    {
+      "blocking": true,
+      "source": "pkg-001",
+      "target": "pkg-006",
+      "kind": "stated",
+      "explanation": "Tasks 6a and 6b use demand results from Tasks 1–3.",
+      "refs": [
+        {
+          "passage_id": "p3-b17-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b17-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p3-b17-l2",
+          "start": 0,
+          "end": 88
+        },
+        {
+          "passage_id": "p3-b18-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b18-l1",
+          "start": 0,
+          "end": 79
+        }
+      ],
+      "artifact": "Demand summaries and normal/stress scenario figures."
+    },
+    {
+      "blocking": true,
+      "source": "pkg-002",
+      "target": "pkg-006",
+      "kind": "stated",
+      "explanation": "The decision table and public-facing information use the completed schedules and capacity results.",
+      "refs": [
+        {
+          "passage_id": "p3-b12-l0",
+          "start": 0,
+          "end": 90
+        },
+        {
+          "passage_id": "p3-b12-l1",
+          "start": 0,
+          "end": 99
+        },
+        {
+          "passage_id": "p3-b12-l2",
+          "start": 0,
+          "end": 97
+        },
+        {
+          "passage_id": "p3-b17-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b17-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p3-b17-l2",
+          "start": 0,
+          "end": 88
+        },
+        {
+          "passage_id": "p3-b18-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b18-l1",
+          "start": 0,
+          "end": 79
+        }
+      ],
+      "artifact": "Both model schedules and destination-level capacity results."
+    },
+    {
+      "blocking": true,
+      "source": "pkg-003",
+      "target": "pkg-006",
+      "kind": "stated",
+      "explanation": "The comparison and memo require model costs and served-ride estimates.",
+      "refs": [
+        {
+          "passage_id": "p3-b17-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b17-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p3-b17-l2",
+          "start": 0,
+          "end": 88
+        },
+        {
+          "passage_id": "p3-b18-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b18-l1",
+          "start": 0,
+          "end": 79
+        }
+      ],
+      "artifact": "Both model budget comparisons and cost-per-served-ride estimates."
+    },
+    {
+      "blocking": true,
+      "source": "pkg-004",
+      "target": "pkg-006",
+      "kind": "stated",
+      "explanation": "The model comparison uses the rider-journey proposal; schedule-dependent public-facing fields are finalized in this package after the model is selected.",
+      "refs": [
+        {
+          "passage_id": "p3-b17-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b17-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p3-b17-l2",
+          "start": 0,
+          "end": 88
+        }
+      ],
+      "artifact": "Rider journey storyboard or flow diagram."
+    },
+    {
+      "blocking": true,
+      "source": "pkg-005",
+      "target": "pkg-006",
+      "kind": "stated",
+      "explanation": "The model comparison uses the pilot proposals from Task 5.",
+      "refs": [
+        {
+          "passage_id": "p3-b17-l0",
+          "start": 0,
+          "end": 94
+        },
+        {
+          "passage_id": "p3-b17-l1",
+          "start": 0,
+          "end": 98
+        },
+        {
+          "passage_id": "p3-b17-l2",
+          "start": 0,
+          "end": 88
+        }
+      ],
+      "artifact": "Success measures, data-collection plan and review decision rule."
+    }
+  ],
+  "notes": [
+    "AI visual review, page 1: The page is readable. The demand table has three aligned headers (destination, requests per night, return loop) and three complete rows: North 72/20 minutes, Riverside 48/30 minutes, Hill 24/40 minutes. The subsequent paragraph clearly states that loops start and end at the library and that full return journeys count.",
+    "AI visual review, page 2: The page is readable. The operating-model table aligns vehicle count, seats per vehicle and hourly rate for the shuttle bus and accessible vans. The cost instructions and numbered Tasks 1a–3b are legible, including the wrapped stress scenario, schedule, capacity and budget criteria.",
+    "AI visual review, page 3: The page is readable. The rider-evidence table has two aligned columns, and each of its four complete rows pairs a comment with the corresponding constraint. The remaining numbered instructions and wrapped continuation lines are legible.",
+    "Planning check: Covered the core brief objective and shared submission constraints in substantive criteria. Moved schedule-dependent public-facing drafts into the recommendation package to remove the dependency cycle."
+  ],
+  "extraction_acknowledged": false,
+  "review_decisions": {}
+}

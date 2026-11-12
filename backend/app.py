@@ -385,6 +385,21 @@ def create_app(data_dir=None, provider_factory=None, operation_timeout=None, aut
         result['management_url'] = f'/#/manage/{pid}/{token}'
         return result
 
+    @app.post('/api/samples/midnight-shuttle', status_code=201, response_model=ProjectRecord)
+    def create_sample(request: Request, response: Response):
+        from .sample import sample_project
+        # Use the upload quota too: samples still consume storage, not AI.
+        access.limit(
+            'upload:' + (request.client.host if request.client else 'unknown'),
+            int(os.environ.get('ORGANIZER_UPLOADS_PER_HOUR', '10')))
+        pdf, source, revision = sample_project()
+        pid = store.create('The Midnight Shuttle Challenge', pdf, source, revision)
+        token = access.issue(pid)
+        access.cookie(response, pid, token)
+        result = project(pid)
+        result['management_url'] = f'/#/manage/{pid}/{token}'
+        return result
+
     @app.get("/api/projects/{pid}", response_model=ProjectRecord)
     def get_project(pid: str):
         return project(pid)
